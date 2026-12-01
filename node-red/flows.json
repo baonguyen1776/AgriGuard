@@ -1,0 +1,970 @@
+[
+    {
+        "id": "37ae78da1aa81861",
+        "type": "tab",
+        "label": "Wireframe AgriGuard",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c57a48a1a4652870",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "03bf2651a5319164",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#8cb99c",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "6c5447ce1bc52b7c",
+        "type": "ui-page",
+        "name": "Dashboard",
+        "ui": "c57a48a1a4652870",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "03bf2651a5319164",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "d31a2dd84c142a6f",
+        "type": "ui-group",
+        "name": "Nhiệt độ",
+        "page": "6c5447ce1bc52b7c",
+        "width": "4",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "42d4dd2524fa9791",
+        "type": "ui-group",
+        "name": "Độ ẩm",
+        "page": "6c5447ce1bc52b7c",
+        "width": "4",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "6161f9136513d254",
+        "type": "ui-group",
+        "name": "Trạng thái mái",
+        "page": "6c5447ce1bc52b7c",
+        "width": "4",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "839a9780e86cce10",
+        "type": "ui-group",
+        "name": "Điều khiển còi",
+        "page": "6c5447ce1bc52b7c",
+        "width": "12",
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0a2a4fce924c95a3",
+        "type": "ui-group",
+        "name": "Biểu đồ",
+        "page": "6c5447ce1bc52b7c",
+        "width": "12",
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0293aa18053e2ecf",
+        "type": "ui-group",
+        "name": "Chatbot",
+        "page": "6c5447ce1bc52b7c",
+        "width": "6",
+        "height": 1,
+        "order": 7,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "2f1dc0206d4eee4f",
+        "type": "ui-page",
+        "name": "Sign Up",
+        "ui": "c57a48a1a4652870",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "03bf2651a5319164",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "a472afce3718cf53",
+        "type": "ui-group",
+        "name": "Đăng kí",
+        "page": "2f1dc0206d4eee4f",
+        "width": "6",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "signup-centered",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "f49f6b490d778143",
+        "type": "ui-page",
+        "name": "Sign In",
+        "ui": "c57a48a1a4652870",
+        "path": "/page3",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "03bf2651a5319164",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "25b4bb4d33557fad",
+        "type": "ui-group",
+        "name": "Đăng nhập",
+        "page": "f49f6b490d778143",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "signin-centered",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "1f24d53e4dbbbc30",
+        "type": "ui-group",
+        "name": "Thông báo",
+        "page": "6c5447ce1bc52b7c",
+        "width": 6,
+        "height": 1,
+        "order": 6,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "3de2c9357640000d",
+        "type": "ui-theme",
+        "name": "AgriGuard",
+        "colors": {
+            "surface": "#225744",
+            "primary": "#28634B",
+            "bgPage": "#F1F5F2",
+            "groupBg": "#FFFFFF",
+            "groupOutline": "#DAE6DE"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "12px",
+            "groupBorderRadius": "8px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "6840d6f7608b64a5",
+        "type": "ui-text",
+        "z": "37ae78da1aa81861",
+        "group": "d31a2dd84c142a6f",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "temperature-value",
+        "label": "20 °C",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 530,
+        "y": 1480,
+        "wires": []
+    },
+    {
+        "id": "60e07eb1c90a5f7d",
+        "type": "ui-text",
+        "z": "37ae78da1aa81861",
+        "group": "42d4dd2524fa9791",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "humidnity-value",
+        "label": "65%",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 740,
+        "y": 1480,
+        "wires": []
+    },
+    {
+        "id": "71f8bd66702e91df",
+        "type": "ui-text",
+        "z": "37ae78da1aa81861",
+        "group": "6161f9136513d254",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "roof-status",
+        "label": "Đóng",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 930,
+        "y": 1480,
+        "wires": []
+    },
+    {
+        "id": "bd5626ae175982ed",
+        "type": "ui-button",
+        "z": "37ae78da1aa81861",
+        "group": "839a9780e86cce10",
+        "name": "alert-btn",
+        "label": "Cảnh báo",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 500,
+        "y": 1620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b5b592e71a0ba739",
+        "type": "ui-chart",
+        "z": "37ae78da1aa81861",
+        "group": "0a2a4fce924c95a3",
+        "name": "temp-history-chart",
+        "label": "Nhiệt độ (°C)",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "timestamp",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "temperature",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "0",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "6",
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 990,
+        "y": 1720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7eef3fe320e7b87a",
+        "type": "ui-text-input",
+        "z": "37ae78da1aa81861",
+        "group": "0293aa18053e2ecf",
+        "name": "message-input",
+        "label": "Aa",
+        "order": 2,
+        "width": "5",
+        "height": "1",
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 840,
+        "y": 1900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a1441ed3645c2280",
+        "type": "ui-button",
+        "z": "37ae78da1aa81861",
+        "group": "0293aa18053e2ecf",
+        "name": "send-btn",
+        "label": "Gửi",
+        "order": 3,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1040,
+        "y": 1900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "56de7abc8f2e5710",
+        "type": "ui-form",
+        "z": "37ae78da1aa81861",
+        "name": "signup-form",
+        "group": "a472afce3718cf53",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Email",
+                "key": "email",
+                "type": "email",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Mật khẩu",
+                "key": "password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Xác nhận lại mật khẩu",
+                "key": "confirm-password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "email": "",
+            "password": "",
+            "confirm-password": ""
+        },
+        "payload": "",
+        "submit": "Đăng kí",
+        "cancel": "Hủy",
+        "resetOnSubmit": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 1350,
+        "y": 1480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3ee28142a507650f",
+        "type": "ui-template",
+        "z": "37ae78da1aa81861",
+        "group": "",
+        "page": "2f1dc0206d4eee4f",
+        "ui": "",
+        "name": "signup-form-centered",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "/* Căn khung giữa vùng bên dưới thanh Sign In /\n.nrdb-layout--grid:has(> .signup-centered) {\n  box-sizing: border-box;\n  min-height: calc(100dvh - var(--v-layout-top, 64px) - var(--v-layout-bottom, 0px));\n  align-content: center;\n}\n\n.nrdb-layout--grid>.signup-centered {\n  grid-column: 1 / -1 !important;\n  justify-self: center;\n  width: 100%;\n  max-width: 600px;\n}\n\n/ Căn hai nút giữa khung /\n.signup-centered div:has(> button.v-btn ~ button.v-btn) {\n  display: flex;\n  justify-content: center !important;\n  flex-wrap: wrap;\n}\n\n/ Đổi chữ trên nút Đăng kí sang trắng */\n.signup-centered button[type=\"submit\"],\n.signup-centered button.v-btn:has(+ button.v-btn) {\n  color: #fff !important;\n}",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "page:style",
+        "className": "",
+        "x": 1600,
+        "y": 1480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4d5ea22dce70b27a",
+        "type": "ui-form",
+        "z": "37ae78da1aa81861",
+        "name": "signin-form",
+        "group": "25b4bb4d33557fad",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Email",
+                "key": "email",
+                "type": "email",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Mật khẩu",
+                "key": "password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "email": "",
+            "password": ""
+        },
+        "payload": "",
+        "submit": "Đăng nhập",
+        "cancel": "Hủy",
+        "resetOnSubmit": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 1350,
+        "y": 1620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6c99057bb37b7740",
+        "type": "ui-template",
+        "z": "37ae78da1aa81861",
+        "group": "",
+        "page": "f49f6b490d778143",
+        "ui": "",
+        "name": "signin-form-centered",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "/* Căn khung giữa vùng bên dưới thanh Sign In /\n.nrdb-layout--grid:has(> .signin-centered) {\n  box-sizing: border-box;\n  min-height: calc(100dvh - var(--v-layout-top, 64px) - var(--v-layout-bottom, 0px));\n  align-content: center;\n}\n\n.nrdb-layout--grid>.signin-centered {\n  grid-column: 1 / -1 !important;\n  justify-self: center;\n  width: 100%;\n  max-width: 600px;\n}\n\n/ Căn hai nút giữa khung /\n.signin-centered div:has(> button.v-btn ~ button.v-btn) {\n  display: flex;\n  justify-content: center !important;\n  flex-wrap: wrap;\n}\n\n/ Đổi chữ trên nút Đăng kí sang trắng */\n.signin-centered button[type=\"submit\"],\n.signup-centered button.v-btn:has(+ button.v-btn) {\n  color: #fff !important;\n}",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "page:style",
+        "className": "",
+        "x": 1600,
+        "y": 1620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6245f4b7161dfd2e",
+        "type": "ui-template",
+        "z": "37ae78da1aa81861",
+        "group": "0293aa18053e2ecf",
+        "page": "",
+        "ui": "",
+        "name": "wireframe-message-container",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"chatbot-messages\" role=\"region\" aria-label=\"Lịch sử tin nhắn\">\n    <div class=\"chat-bubble chat-bubble--bot\">\n      Chào bạn! Bạn muốn kiểm tra thông tin gì về nhà kính?\n    </div>\n\n    <div class=\"chat-bubble chat-bubble--user\">\n      Nhiệt độ hiện tại là bao nhiêu?\n    </div>\n\n    <div class=\"chat-bubble chat-bubble--bot\">\n      Nhiệt độ hiện tại là 20 °C, độ ẩm là 65%.\n    </div>\n  </div>\n</template>\n\n<style>\n.chatbot-messages {\n  box-sizing: border-box;\n  min-height: 260px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding: 16px;\n  border: 1px solid #d1d5db;\n  border-radius: 6px;\n  background: #f9fafb;\n}\n\n.chatbot-messages .chat-bubble {\n  max-width: 80%;\n  padding: 10px 14px;\n  border-radius: 12px;\n  color: #1f2937;\n  line-height: 1.45;\n  overflow-wrap: anywhere;\n}\n\n.chatbot-messages .chat-bubble--bot {\n  align-self: flex-start;\n  background: #f3f4f6;\n  border: 1px solid #e5e7eb;\n  border-bottom-left-radius: 4px;\n}\n\n.chatbot-messages .chat-bubble--user {\n  align-self: flex-end;\n  background: #dcfce7;\n  border: 1px solid #bbf7d0;\n  border-bottom-right-radius: 4px;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 570,
+        "y": 1900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "06ab18c341ad2b9e",
+        "type": "comment",
+        "z": "37ae78da1aa81861",
+        "name": "info-section",
+        "info": "",
+        "x": 510,
+        "y": 1420,
+        "wires": []
+    },
+    {
+        "id": "756e7a26553d6bb3",
+        "type": "comment",
+        "z": "37ae78da1aa81861",
+        "name": "alert-section",
+        "info": "",
+        "x": 510,
+        "y": 1560,
+        "wires": []
+    },
+    {
+        "id": "90da862ea24627c8",
+        "type": "comment",
+        "z": "37ae78da1aa81861",
+        "name": "chart-section",
+        "info": "",
+        "x": 510,
+        "y": 1700,
+        "wires": []
+    },
+    {
+        "id": "a3ecaf1bc85c2d2d",
+        "type": "comment",
+        "z": "37ae78da1aa81861",
+        "name": "chatbot-section",
+        "info": "",
+        "x": 520,
+        "y": 1840,
+        "wires": []
+    },
+    {
+        "id": "5c74c7835649fb60",
+        "type": "comment",
+        "z": "37ae78da1aa81861",
+        "name": "signup-section",
+        "info": "",
+        "x": 1350,
+        "y": 1420,
+        "wires": []
+    },
+    {
+        "id": "4be1f6e6385821ca",
+        "type": "comment",
+        "z": "37ae78da1aa81861",
+        "name": "signin-section",
+        "info": "",
+        "x": 1350,
+        "y": 1560,
+        "wires": []
+    },
+    {
+        "id": "a8a27b43fcd9769f",
+        "type": "ui-template",
+        "z": "37ae78da1aa81861",
+        "group": "1f24d53e4dbbbc30",
+        "page": "",
+        "ui": "",
+        "name": "wireframe-notifications",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <ul class=\"notification-list\">\n    <li>\n      <strong>Thông báo 1</strong>\n      <p>Nội dung thông báo 1</p>\n    </li>\n    <li>\n      <strong>Thông báo 2</strong>\n      <p>Nội dung thông báo 2</p>\n    </li>\n    <li>\n      <strong>Thông báo 3</strong>\n      <p>Nội dung thông báo 3</p>\n    </li>\n  </ul>\n</template>\n\n<style>\n.notification-list {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}\n\n.notification-list li {\n  padding: 12px 0;\n}\n\n.notification-list li + li {\n  border-top: 1px solid #d1d5db;\n}\n\n.notification-list p {\n  margin: 4px 0 0;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 540,
+        "y": 2040,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "35abd9eef4751296",
+        "type": "comment",
+        "z": "37ae78da1aa81861",
+        "name": "notifications-section",
+        "info": "",
+        "x": 530,
+        "y": 1980,
+        "wires": []
+    },
+    {
+        "id": "013c325cff0dd705",
+        "type": "ui-chart",
+        "z": "37ae78da1aa81861",
+        "group": "0a2a4fce924c95a3",
+        "name": "hum-history-chart",
+        "label": "Độ ẩm (%)",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "timestamp",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "humidity",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "0",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "6",
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 990,
+        "y": 1800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0b96f877fe561b83",
+        "type": "ui-button-group",
+        "z": "37ae78da1aa81861",
+        "name": "duration-toggle",
+        "group": "0a2a4fce924c95a3",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "label": "Khoảng thời gian",
+        "className": "",
+        "rounded": true,
+        "useThemeColors": true,
+        "passthru": true,
+        "options": [
+            {
+                "label": "1 giờ qua",
+                "icon": "",
+                "value": "1",
+                "valueType": "num",
+                "color": "#009933"
+            },
+            {
+                "label": "24 giờ qua",
+                "icon": "",
+                "value": "24",
+                "valueType": "num",
+                "color": "#999999"
+            }
+        ],
+        "topic": "Dữ liệu mẫu",
+        "topicType": "str",
+        "x": 520,
+        "y": 1760,
+        "wires": [
+            [
+                "084581a3a530c64c"
+            ]
+        ]
+    },
+    {
+        "id": "084581a3a530c64c",
+        "type": "change",
+        "z": "37ae78da1aa81861",
+        "name": "sample-data",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "(   $end := $floor($millis() / 60000) * 60000;   $minutes := payload * 60;   $samples := [     [1440, 30.1, 73], [1080, 28.9, 77], [720, 25.3, 84],     [480, 24.2, 88], [240, 27.1, 80], [120, 28.5, 77],     [60, 29.2, 75], [50, 29.5, 74], [40, 29.8, 73],     [30, 30.1, 72], [20, 30.4, 71], [10, 30.3, 72], [0, 30.1, 73]   ];   $map($samples, function($point) {     $point[0] <= $minutes ? {       \"timestamp\": $end - $point[0] * 60000,       \"temperature\": $point[1],       \"humidity\": $point[2]     }   }) )",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 730,
+        "y": 1760,
+        "wires": [
+            [
+                "b5b592e71a0ba739",
+                "013c325cff0dd705"
+            ]
+        ]
+    },
+    {
+        "id": "49a80c87dd68a655",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.36.0"
+        }
+    }
+]

@@ -1,0 +1,35 @@
+#pragma once
+
+#include <Arduino.h>
+
+#include "actuators/BuzzerActuator.h"
+#include "actuators/ServoActuator.h"
+#include "comm/MqttService.h"
+#include "controllers/BuzzerController.h"
+#include "controllers/RoofController.h"
+#include "sensors/DhtSensor.h"
+#include "sensors/RainSensor.h"
+
+// [Bộ điều phối trung tâm - Composition Root]
+// Hợp thành (Composition) các cảm biến, cơ cấu chấp hành, bộ điều khiển và MQTT;
+// không nhồi logic phần cứng vào `main.cpp`.
+class AgriGuardApp {
+public:
+    explicit AgriGuardApp(Print& log);
+
+    void begin();
+    void update();
+
+private:
+    static void onMqttMessage(const char* topic, const uint8_t* payload, size_t length, void* ctx);
+    void handleInboundMessage(const char* topic, const uint8_t* payload, size_t length);
+
+    Print& log_;
+    DhtSensor dhtSensor_;
+    RainSensor rainSensor_;
+    BuzzerActuator buzzerActuator_;
+    ServoActuator servoActuator_;
+    BuzzerController buzzerController_;
+    RoofController roofController_;
+    MqttService mqtt_;
+};
