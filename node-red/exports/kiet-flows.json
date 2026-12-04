@@ -1,0 +1,114 @@
+[
+    {
+        "id": "35c5bc958d1cd7a2",
+        "type": "tab",
+        "label": "[Kiệt] Dev Simulator",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "8785e9cc837fd3f2",
+        "type": "inject",
+        "z": "35c5bc958d1cd7a2",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/telemetry/dht11",
+        "payload": "{\"tempC\":30.5,\"humPct\":72.0,\"seq\":1}",
+        "payloadType": "json",
+        "x": 190,
+        "y": 280,
+        "wires": [
+            [
+                "a710697b0a7eda91"
+            ]
+        ]
+    },
+    {
+        "id": "d0413fd49f2b9343",
+        "type": "inject",
+        "z": "35c5bc958d1cd7a2",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/roof",
+        "payload": "{\"state\":\"CLOSED\",\"commandedAngleDeg\":0,\"isWet\":true}",
+        "payloadType": "json",
+        "x": 190,
+        "y": 340,
+        "wires": [
+            [
+                "a710697b0a7eda91"
+            ]
+        ]
+    },
+    {
+        "id": "a3233a7a759cd36c",
+        "type": "inject",
+        "z": "35c5bc958d1cd7a2",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": "{\"ringing\":false,\"reason\":\"CMD_ACCEPTED\"}",
+        "payloadType": "json",
+        "x": 190,
+        "y": 400,
+        "wires": [
+            [
+                "a710697b0a7eda91"
+            ]
+        ]
+    },
+    {
+        "id": "a710697b0a7eda91",
+        "type": "debug",
+        "z": "35c5bc958d1cd7a2",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 340,
+        "wires": []
+    }
+]
