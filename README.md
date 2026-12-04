@@ -23,6 +23,7 @@ AgriGuard/
 │   └── README.md                   # Hướng dẫn tổ chức Tab, biến môi trường và bản đồ node
 ├── docs/
 │   ├── setup-guide.md              # Quy trình làm việc nhóm online, ghép bài & bàn giao
+│   ├── tech-stack.md               # Tổng hợp Tech Stack, lý do chọn, ưu nhược điểm & khắc phục
 │   ├── feature-map.md              # Bản đồ chức năng, phân công & ánh xạ lớp OOP
 │   ├── mqtt-contract.md            # Khung hợp đồng topic & JSON giữa ESP32 và Node-RED
 │   ├── demo-guide.md               # Hướng dẫn chuẩn bị kịch bản vấn đáp
@@ -33,6 +34,7 @@ AgriGuard/
 ## Bắt đầu nhanh theo vai trò
 
 - **Quy trình làm chung 2 máy:** đọc ngay [setup-guide.md](docs/setup-guide.md) để biết cách làm online không đụng file và cách gộp Tab Node-RED.
+- **Kiến trúc & Công nghệ:** xem [tech-stack.md](docs/tech-stack.md) để nắm lý do chọn, ưu/nhược điểm và cách xử lý giới hạn của từng công nghệ (phục vụ báo cáo & vấn đáp).
 - **Firmware ESP32:** xem [firmware/README.md](firmware/README.md).
 - **Node-RED & Dashboard:** xem [node-red/README.md](node-red/README.md).
 - **Phân công & Vấn đáp:** đối chiếu [feature-map.md](docs/feature-map.md) và [demo-guide.md](docs/demo-guide.md).

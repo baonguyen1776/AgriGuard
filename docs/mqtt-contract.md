@@ -4,7 +4,7 @@ Trước khi bắt tay viết code cho từng nhánh, **Bảo và Kiệt** rà s
 
 ## 1. Quy ước kết nối & Client ID
 
-- **Broker dự kiến:** *(Thống nhất chọn HiveMQ Cloud / EMQX / Mosquitto và ghi host + port vào đây; mật khẩu lưu riêng trong `Secrets.h` và `.env`)*
+- **Broker dự kiến:** **EMQX Cloud Serverless** (cổng `8883` TLS, đặt `Spend Limit = 0`; ghi `Host` thật đuôi `.emqxsl.com` vào đây sau khi tạo, còn mật khẩu lưu riêng trong `Secrets.h` và `.env`).
 - **Client ID bắt buộc khác nhau:**
   - ESP32 thật: `agriguard-esp32-main`
   - Node-RED máy Bảo: `agriguard-nodered-bao`

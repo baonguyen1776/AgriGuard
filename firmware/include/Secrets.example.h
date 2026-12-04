@@ -9,7 +9,7 @@ namespace Secrets {
 constexpr const char* kWifiSsid = "YOUR_WIFI_SSID";
 constexpr const char* kWifiPassword = "YOUR_WIFI_PASSWORD";
 
-constexpr const char* kMqttHost = "your-broker.s1.eu.hivemq.cloud";
+constexpr const char* kMqttHost = "your-deployment.emqxsl.com";
 constexpr uint16_t kMqttPort = 8883;
 constexpr const char* kMqttUsername = "YOUR_MQTT_USERNAME";
 constexpr const char* kMqttPassword = "YOUR_MQTT_PASSWORD";
