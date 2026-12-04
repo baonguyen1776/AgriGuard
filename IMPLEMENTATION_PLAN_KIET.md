@@ -15,6 +15,24 @@ Tuân thủ quy tắc nhóm:
 - Giữ GPIO ở `-1` đến khi xác minh mạch thật. Phân biệt “logic đã kiểm thử”, “build thành công” và “phần cứng đã kiểm chứng”.
 - Không đọc hoặc đưa `docs/PROPOSAL.PDF` vào commit của công việc này.
 
+### 1.1. Quy tắc đặt tên bắt buộc
+
+- Topic, tên trường JSON và Client ID lấy theo [mqtt-contract.md](docs/mqtt-contract.md). Nếu nội dung trong plan khác contract, sửa plan theo contract; không tự tạo namespace khác.
+- Topic thử nghiệm của Kiệt được tạo bằng cách thêm `dev-kiet/` vào **trước toàn bộ topic chính**. Chỉ thêm tiền tố topic, giữ nguyên tên trường JSON và giá trị trạng thái theo contract.
+
+| Chức năng | Topic chính | Topic thử nghiệm của Kiệt |
+|---|---|---|
+| DHT11 | `agriguard/telemetry/dht11` | `dev-kiet/agriguard/telemetry/dht11` |
+| Lệnh còi | `agriguard/cmd/buzzer` | `dev-kiet/agriguard/cmd/buzzer` |
+| Trạng thái còi | `agriguard/status/buzzer` | `dev-kiet/agriguard/status/buzzer` |
+| Trạng thái mái | `agriguard/status/roof` | `dev-kiet/agriguard/status/roof` |
+
+- Giữ Client ID `agriguard-nodered-kiet` cho Node-RED máy Kiệt và `agriguard-esp32-main` cho ESP32 thật.
+- Giữ các tên tab trong plan: `[Kiệt] Dev Simulator`, `[Kiệt] CB2 & NC1`, `[Kiệt] NC4`, `[Kiệt] NC8`.
+- Giữ tên node giao diện theo [node-red/README.md](node-red/README.md): `alert-btn`, `roof-status`, `message-input`, `send-btn`, `wireframe-message-container`. Khi cần dùng node nhiệt/ẩm có sẵn, giữ nguyên `temperature-value`, `humidnity-value`, kể cả cách viết tên gốc.
+- Giữ tên branch tại mục 2.1 và file export `node-red/exports/kiet-flows.json` theo [quy ước export](node-red/exports/README.md).
+- Tên lớp và file firmware hiện có được giữ nguyên; tên biến môi trường dùng đúng `node-red/.env.example`. Tên node phụ trợ, page/group/path Dashboard, file mới hoặc biến môi trường bổ sung chưa có quy ước phải được Kiệt xác nhận trước khi tạo, không tự xem tên ví dụ là tên đã chốt.
+
 ## 2. Git/GitHub và nền tảng dùng chung
 
 ### 2.1. Tách branch và thứ tự bàn giao
@@ -47,7 +65,7 @@ Contract hiện tại được xem là **đã chốt theo xác nhận của Ki�
 - Giữ các topic và trường JSON hiện có; bổ sung `action: "OFF"` và TTL mặc định `5000ms`.
 - `issuedAtMs` dùng Unix epoch milliseconds; bộ đếm tự tắt còi dùng `millis()`. ESP32 cần đồng bộ giờ trước khi nhận ON; chưa có giờ hợp lệ thì từ chối ON, vẫn cho phép OFF hợp lệ.
 - Chốt phản hồi còi cho các trường hợp nhận ON/OFF, tự tắt, lệnh hết hạn và chưa đồng bộ giờ; giữ cấu trúc `ringing` và `reason`.
-- Mô phỏng dùng `agriguard/dev-kiet/...`; topic tích hợp giữ `agriguard/...`. Client ID Node-RED của Kiệt là `agriguard-nodered-kiet`.
+- Mô phỏng dùng `dev-kiet/agriguard/...`; topic tích hợp giữ `agriguard/...`, theo bảng tại mục 1.1. Client ID Node-RED của Kiệt là `agriguard-nodered-kiet`.
 - Lệnh còi không retain; mô phỏng phải tắt trước khi chuyển sang thiết bị thật.
 - Xác nhận mapping ThingSpeak để Bảo dùng cho NC5:
 
@@ -64,7 +82,7 @@ Góc mái tiếp tục nằm ở `commandedAngleDeg` trong MQTT.
 ### 2.3. Nền kiểm thử và phần dùng chung
 
 - Tạo tab `[Kiệt] Dev Simulator` bằng Inject/Function/Debug, phát telemetry và trạng thái đúng contract, nhận lệnh còi và mô phỏng phản hồi. Gắn nhãn mô phỏng rõ trên Dashboard phát triển.
-- Tạo trang Dashboard riêng cho Kiệt trong cùng `ui-base`, dùng các node cần thiết từ wireframe thông qua Editor; tránh thay đổi trang chung khi chưa tích hợp.
+- Tạo trang Dashboard riêng cho Kiệt trong cùng `ui-base`, dùng các node cần thiết từ wireframe thông qua Editor; chốt tên page/group/path với Kiệt trước khi tạo theo mục 1.1, tránh thay đổi trang chung khi chưa tích hợp.
 - Thêm môi trường test C++ chạy trên máy, dùng lớp thay thế tối thiểu cho API Arduino/phần cứng. Kiểm thử trực tiếp controller sản xuất; không coi bản mô phỏng JavaScript là kiểm chứng C++.
 - Kiệt chuẩn bị đề xuất phần chung: Wi-Fi/MQTT TLS, subscribe lệnh, publish JSON, đồng bộ giờ, reconnect có khoảng chờ và điều phối ứng dụng. Không dùng vòng lặp chờ mạng làm dừng logic còi/mái.
 - Bảo tiếp tục cung cấp phần DHT11. Các thay đổi chung chỉ ghép sau mốc thống nhất, rồi kiểm tra chung bằng PlatformIO.
@@ -131,7 +149,7 @@ Góc mái tiếp tục nằm ở `commandedAngleDeg` trong MQTT.
 
 - Tab `[Kiệt] NC8` nhận câu hỏi, gom telemetry và trạng thái mái mới nhất kèm timestamp.
 - Đọc lịch sử ThingSpeak của `1h` gần nhất để tạo tóm tắt; nếu truy vấn lỗi hoặc không có dữ liệu thì ghi rõ trong ngữ cảnh.
-- Sử dụng key hiện có; chọn một model khả dụng trong tài khoản ở bước kiểm tra kết nối, lưu tên model qua biến môi trường `GEMINI_MODEL`.
+- Sử dụng key hiện có qua `GEMINI_API_KEY`; chọn một model khả dụng trong tài khoản ở bước kiểm tra kết nối. `GEMINI_MODEL` là tên biến cấu hình đề xuất, chưa có trong `.env.example`; xác nhận với Kiệt trước khi bổ sung.
 - Prompt giới hạn vai trò hỏi đáp giám sát, yêu cầu dùng số liệu được cung cấp, nêu thời điểm và tình trạng dữ liệu cũ/thiếu.
 - Không nối đầu ra chatbot vào luồng phát lệnh MQTT.
 - Hội thoại tách theo client Dashboard; mỗi client chỉ có một yêu cầu đang xử lý. Chặn câu rỗng, giới hạn câu hỏi `1000` ký tự và giữ tối đa `20` tin nhắn mỗi client.
