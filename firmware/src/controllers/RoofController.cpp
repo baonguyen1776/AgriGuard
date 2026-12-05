@@ -14,17 +14,25 @@ RoofController::RoofController(RainSensor& rainSensor,
       openAngleDeg_(openAngleDeg) {}
 
 void RoofController::begin() {
-    // TODO (Kiệt - NC1): Đưa mái về trạng thái khởi động an toàn sau khi kiểm tra cơ khí.
+    isClosed_ = true;
+    hasSample_ = false;
+    servo_.writeAngle(closedAngleDeg_);
 }
 
 bool RoofController::update(uint32_t nowMs) {
-    // TODO (Kiệt - NC1): Theo dõi `rainSensor_.isWet()` bằng `nowMs`:
-    // - Ướt liên tục >= `wetDebounceMs_` (500ms) -> đóng mái (`closedAngleDeg_`)
-    // - Khô liên tục >= `dryDebounceMs_` (30000ms) -> mở mái (`openAngleDeg_`)
-    (void)nowMs;
-    (void)wetDebounceMs_;
-    (void)dryDebounceMs_;
-    (void)closedAngleDeg_;
-    (void)openAngleDeg_;
-    return false;
+    const bool wet = rainSensor_.isWet();
+    if (!hasSample_ || wet != wasWet_) {
+        hasSample_ = true;
+        wasWet_ = wet;
+        signalSinceMs_ = nowMs;
+    }
+    const uint32_t debounceMs = wet ? wetDebounceMs_ : dryDebounceMs_;
+    if (wet == isClosed_ || (nowMs - signalSinceMs_) < debounceMs) {
+        return false;
+    }
+    if (!servo_.writeAngle(wet ? closedAngleDeg_ : openAngleDeg_)) {
+        return false;
+    }
+    isClosed_ = wet;
+    return true;
 }

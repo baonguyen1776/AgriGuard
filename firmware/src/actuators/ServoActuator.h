@@ -7,12 +7,13 @@ public:
     ServoActuator(int pin, int minAngleDeg, int maxAngleDeg);
 
     void begin();
-    void writeAngle(int angleDeg);
+    bool writeAngle(int angleDeg);
     int commandedAngle() const { return commandedAngleDeg_; }
 
 private:
     int pin_;
     int minAngleDeg_;
     int maxAngleDeg_;
-    int commandedAngleDeg_ = 0;
+    int commandedAngleDeg_ = -1;
+    bool initialized_ = false;
 };

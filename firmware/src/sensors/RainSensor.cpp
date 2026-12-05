@@ -9,13 +9,12 @@ void RainSensor::begin() {
     if (doPin_ < 0) {
         return;
     }
-    // TODO (Kiệt - NC1): Cấu hình `pinMode(doPin_, INPUT)` sau khi xác minh mạch bo xử lý mưa.
+    pinMode(doPin_, INPUT);
 }
 
 bool RainSensor::isWet() const {
     if (doPin_ < 0) {
-        return false;
+        return true;
     }
-    // TODO (Kiệt - NC1): Đọc `digitalRead(doPin_)` và đối chiếu mức logic activeLow_ thực tế.
-    return false;
+    return digitalRead(doPin_) == (activeLow_ ? LOW : HIGH);
 }

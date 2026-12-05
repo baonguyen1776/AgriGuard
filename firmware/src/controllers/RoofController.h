@@ -30,5 +30,8 @@ private:
     uint32_t dryDebounceMs_;
     int closedAngleDeg_;
     int openAngleDeg_;
-    bool isClosed_ = false;
+    bool isClosed_ = true;
+    bool hasSample_ = false;
+    bool wasWet_ = false;
+    uint32_t signalSinceMs_ = 0;
 };
