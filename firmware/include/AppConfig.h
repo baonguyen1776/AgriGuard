@@ -12,9 +12,9 @@ constexpr unsigned long kLoopDelayMs = 10UL;
 
 namespace Pins {
 constexpr int kDhtPin = -1;     // Draft CAD: IO23 (Bảo xác nhận thực tế trước khi gán)
-constexpr int kBuzzerPin = -1;  // Draft CAD: IO25 (Kiệt xác nhận thực tế trước khi gán)
-constexpr int kServoPin = -1;   // Draft CAD: IO26 (Kiệt xác nhận thực tế trước khi gán)
-constexpr int kRainDoPin = -1;  // Draft CAD: IO27 (Kiệt xác nhận thực tế trước khi gán)
+constexpr int kBuzzerPin = 25;  // Draft CAD: IO25 (Kiệt xác nhận thực tế trước khi gán)
+constexpr int kServoPin = 26;   // Draft CAD: IO26 (Kiệt xác nhận thực tế trước khi gán)
+constexpr int kRainDoPin = 27;  // Draft CAD: IO27 (Kiệt xác nhận thực tế trước khi gán)
 }  // namespace Pins
 
 namespace Timing {

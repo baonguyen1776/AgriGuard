@@ -3,6 +3,25 @@
     { "name": "AgriGuard", "path": "." }
   ],
   "settings": {
+    "C_Cpp.default.compilerPath": "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/toolchain-xtensa-esp-elf/bin/xtensa-esp32-elf-g++",
+    "C_Cpp.default.cppStandard": "gnu++20",
+    "C_Cpp.default.includePath": [
+      "${workspaceFolder:AgriGuard}/firmware/include",
+      "${workspaceFolder:AgriGuard}/firmware/src",
+      "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/framework-arduinoespressif32/cores/esp32",
+      "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/framework-arduinoespressif32/variants/esp32",
+      "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/framework-arduinoespressif32-esp32-libs/dio_qspi/include",
+      "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/framework-arduinoespressif32-esp32-libs/include/**"
+    ],
+    "C_Cpp.default.defines": [
+      "ARDUINO=10812",
+      "ARDUINO_ARCH_ESP32",
+      "ESP32",
+      "ESP_PLATFORM",
+      "F_CPU=240000000L",
+      "ARDUINO_BOARD=\"Espressif ESP32 Dev Module\"",
+      "ARDUINO_VARIANT=\"esp32\""
+    ],
     "files.exclude": {
       "**/.pio": true,
       "**/node_modules": true
