@@ -1,28 +1,27 @@
 #pragma once
 
 #include <stdint.h>
+#include <DHT.h>
 
 struct DhtReading {
-    float temperatureC = 0.0f;
-    float humidityPct = 0.0f;
-    uint32_t readAtMs = 0;
+    float temp = 0.0f;
+    float hum = 0.0f;
+    uint32_t readAt = 0;
+    uint32_t seq = 0;
     bool valid = false;
 };
 
-// [CB1 - Bảo phụ trách]
-// Trách nhiệm duy nhất (SRP): Giao tiếp phần cứng DHT11 theo chu kỳ và kiểm tra giá trị hợp lệ.
 class DhtSensor {
-public:
-    explicit DhtSensor(int pin, uint32_t intervalMs);
-
-    void begin();
-    // Trả về true khi vừa đến chu kỳ đọc mới (dữ liệu nằm trong `latest()`).
-    bool poll(uint32_t nowMs);
-    const DhtReading& latest() const { return latest_; }
-
 private:
-    int pin_;
-    uint32_t intervalMs_;
-    uint32_t lastPollMs_ = 0;
-    DhtReading latest_{};
+    int _pin;
+    uint32_t _interval;
+    uint32_t _lastRead = 0;
+    DHT _dht;
+    DhtReading _latest{};
+
+public:
+    DhtSensor(int pin, uint32_t interval);
+    void begin();
+    bool poll(uint32_t now);
+    const DhtReading& latest() const { return _latest; }
 };

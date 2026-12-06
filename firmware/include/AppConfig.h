@@ -11,10 +11,23 @@ constexpr unsigned long kSerialBaud = 115200UL;
 constexpr unsigned long kLoopDelayMs = 10UL;
 
 namespace Pins {
-constexpr int kDhtPin = -1;     // Draft CAD: IO23 (Bảo xác nhận thực tế trước khi gán)
+constexpr int kDhtPin = 27;
 constexpr int kBuzzerPin = -1;  // Draft CAD: IO25 (Kiệt xác nhận thực tế trước khi gán)
 constexpr int kServoPin = -1;   // Draft CAD: IO26 (Kiệt xác nhận thực tế trước khi gán)
 constexpr int kRainDoPin = -1;  // Draft CAD: IO27 (Kiệt xác nhận thực tế trước khi gán)
+
+constexpr bool arePinsUnique() {
+    const int p[] = {kDhtPin, kBuzzerPin, kServoPin, kRainDoPin};
+    for (int i = 0; i < 4; ++i) {
+        if (p[i] < 0) continue;
+        for (int j = i + 1; j < 4; ++j) {
+            if (p[i] == p[j]) return false;
+        }
+    }
+    return true;
+}
+
+static_assert(arePinsUnique(), "Error: co 2 thiet bi dang khi bao TRUNG chan");
 }  // namespace Pins
 
 namespace Timing {
