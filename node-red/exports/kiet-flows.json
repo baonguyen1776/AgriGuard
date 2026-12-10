@@ -110,5 +110,1462 @@
         "x": 440,
         "y": 340,
         "wires": []
+    },
+    {
+        "id": "2c4decc5e5305694",
+        "type": "tab",
+        "label": "[Kiệt] Dev Simulator",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b1ea4ea45aaa0c61",
+        "type": "comment",
+        "z": "2c4decc5e5305694",
+        "name": "info-section",
+        "info": "",
+        "x": 510,
+        "y": 1420,
+        "wires": []
+    },
+    {
+        "id": "87104bfb7931b1dc",
+        "type": "comment",
+        "z": "2c4decc5e5305694",
+        "name": "alert-section",
+        "info": "CB2 — Điều khiển còi qua MQTT, đang dùng topic dev-kiet/.\nHai Function nhỏ tạo lệnh và kiểm tra trạng thái; các bước còn lại dùng node có sẵn.\nLệnh ON/OFF không cập nhật trạng thái còi. Chỉ trạng thái MQTT hợp lệ, không retained, mới cập nhật UI.\nChờ phản hồi 5 giây; báo dữ liệu cũ sau 10 giây. Im lặng không chứng minh ESP32 mất kết nối.\nKhông có mã đối chiếu lệnh trong hợp đồng MQTT nên thông báo nhận trạng thái không xác nhận riêng lệnh mới nhất.\nInject chỉ thử đường MQTT và UI; tự ngắt còi 3 giây thuộc firmware ESP32.\nChạy thật: đổi topic trong buzzer-command và buzzer-status-in sang agriguard/..., vô hiệu hóa các Inject buzzer-test-*.\nBroker dùng ${MQTT_BROKER_HOST}, ${MQTT_BROKER_PORT}, ${MQTT_CLIENT_ID}; Security dùng ${MQTT_USERNAME}, ${MQTT_PASSWORD}.\nNode-RED phải được khởi động với các biến môi trường này. Credentials và chứng chỉ cục bộ không nằm trong JSON export.",
+        "x": 1280,
+        "y": 1420,
+        "wires": []
+    },
+    {
+        "id": "0809e22a8e0a7a75",
+        "type": "comment",
+        "z": "2c4decc5e5305694",
+        "name": "chart-section",
+        "info": "",
+        "x": 510,
+        "y": 1840,
+        "wires": []
+    },
+    {
+        "id": "a8d2ccb34408a8a4",
+        "type": "comment",
+        "z": "2c4decc5e5305694",
+        "name": "chatbot-section",
+        "info": "",
+        "x": 520,
+        "y": 1980,
+        "wires": []
+    },
+    {
+        "id": "c406f1b227afb23b",
+        "type": "comment",
+        "z": "2c4decc5e5305694",
+        "name": "notifications-section",
+        "info": "",
+        "x": 530,
+        "y": 2120,
+        "wires": []
+    },
+    {
+        "id": "68cc6b0070cc9547",
+        "type": "change",
+        "z": "2c4decc5e5305694",
+        "name": "sample-data",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "(   $end := $floor($millis() / 60000) * 60000;   $minutes := payload * 60;   $samples := [     [1440, 30.1, 73], [1080, 28.9, 77], [720, 25.3, 84],     [480, 24.2, 88], [240, 27.1, 80], [120, 28.5, 77],     [60, 29.2, 75], [50, 29.5, 74], [40, 29.8, 73],     [30, 30.1, 72], [20, 30.4, 71], [10, 30.3, 72], [0, 30.1, 73]   ];   $map($samples, function($point) {     $point[0] <= $minutes ? {       \"timestamp\": $end - $point[0] * 60000,       \"temperature\": $point[1],       \"humidity\": $point[2]     }   }) )",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 730,
+        "y": 1900,
+        "wires": [
+            [
+                "df599a5b81cffe41",
+                "cba8361da8fe0aeb"
+            ]
+        ]
+    },
+    {
+        "id": "47aa77f047307241",
+        "type": "ui-text-input",
+        "z": "2c4decc5e5305694",
+        "group": "0293aa18053e2ecf",
+        "name": "message-input",
+        "label": "Aa",
+        "order": 3,
+        "width": "5",
+        "height": "1",
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 840,
+        "y": 2040,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8d9ce965a0488ce7",
+        "type": "ui-button",
+        "z": "2c4decc5e5305694",
+        "group": "0d0699571c141e97",
+        "name": "alert-btn",
+        "label": "Cảnh báo",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1260,
+        "y": 1500,
+        "wires": [
+            [
+                "0a285db8d89a17f3"
+            ]
+        ]
+    },
+    {
+        "id": "cfb56b15ed4d2655",
+        "type": "ui-button",
+        "z": "2c4decc5e5305694",
+        "group": "0293aa18053e2ecf",
+        "name": "send-btn",
+        "label": "Gửi",
+        "order": 4,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1040,
+        "y": 2040,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9ab0389fc7d7e31e",
+        "type": "ui-button-group",
+        "z": "2c4decc5e5305694",
+        "name": "duration-toggle",
+        "group": "0a2a4fce924c95a3",
+        "order": 2,
+        "width": "0",
+        "height": "0",
+        "label": "Khoảng thời gian",
+        "className": "",
+        "rounded": true,
+        "useThemeColors": true,
+        "passthru": true,
+        "options": [
+            {
+                "label": "1 giờ qua",
+                "icon": "",
+                "value": "1",
+                "valueType": "num",
+                "color": "#009933"
+            },
+            {
+                "label": "24 giờ qua",
+                "icon": "",
+                "value": "24",
+                "valueType": "num",
+                "color": "#999999"
+            }
+        ],
+        "topic": "Dữ liệu mẫu",
+        "topicType": "str",
+        "x": 520,
+        "y": 1900,
+        "wires": [
+            [
+                "68cc6b0070cc9547"
+            ]
+        ]
+    },
+    {
+        "id": "cbd616a45de57677",
+        "type": "ui-text",
+        "z": "2c4decc5e5305694",
+        "group": "d31a2dd84c142a6f",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "temperature-value",
+        "label": "20 °C",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 530,
+        "y": 1480,
+        "wires": []
+    },
+    {
+        "id": "63d7afdcd5059694",
+        "type": "ui-text",
+        "z": "2c4decc5e5305694",
+        "group": "42d4dd2524fa9791",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "humidnity-value",
+        "label": "65%",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 740,
+        "y": 1480,
+        "wires": []
+    },
+    {
+        "id": "5bbc0932faf268e8",
+        "type": "ui-text",
+        "z": "2c4decc5e5305694",
+        "group": "6161f9136513d254",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "roof-status",
+        "label": "Đóng",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 930,
+        "y": 1480,
+        "wires": []
+    },
+    {
+        "id": "df599a5b81cffe41",
+        "type": "ui-chart",
+        "z": "2c4decc5e5305694",
+        "group": "0a2a4fce924c95a3",
+        "name": "temp-history-chart",
+        "label": "Nhiệt độ (°C)",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "timestamp",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "temperature",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "0",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "6",
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 990,
+        "y": 1860,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cba8361da8fe0aeb",
+        "type": "ui-chart",
+        "z": "2c4decc5e5305694",
+        "group": "0a2a4fce924c95a3",
+        "name": "hum-history-chart",
+        "label": "Độ ẩm (%)",
+        "order": 4,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "timestamp",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "humidity",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "0",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "6",
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 990,
+        "y": 1940,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b30ca7af779c3f24",
+        "type": "ui-template",
+        "z": "2c4decc5e5305694",
+        "group": "0293aa18053e2ecf",
+        "page": "",
+        "ui": "",
+        "name": "wireframe-message-container",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"chatbot-messages\" role=\"region\" aria-label=\"Lịch sử tin nhắn\">\n    <div class=\"chat-bubble chat-bubble--bot\">\n      Chào bạn! Bạn muốn kiểm tra thông tin gì về nhà kính?\n    </div>\n\n    <div class=\"chat-bubble chat-bubble--user\">\n      Nhiệt độ hiện tại là bao nhiêu?\n    </div>\n\n    <div class=\"chat-bubble chat-bubble--bot\">\n      Nhiệt độ hiện tại là 20 °C, độ ẩm là 65%.\n    </div>\n  </div>\n</template>\n\n<style>\n.chatbot-messages {\n  box-sizing: border-box;\n  min-height: 260px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding: 16px;\n  border: 1px solid #d1d5db;\n  border-radius: 6px;\n  background: #f9fafb;\n}\n\n.chatbot-messages .chat-bubble {\n  max-width: 80%;\n  padding: 10px 14px;\n  border-radius: 12px;\n  color: #1f2937;\n  line-height: 1.45;\n  overflow-wrap: anywhere;\n}\n\n.chatbot-messages .chat-bubble--bot {\n  align-self: flex-start;\n  background: #f3f4f6;\n  border: 1px solid #e5e7eb;\n  border-bottom-left-radius: 4px;\n}\n\n.chatbot-messages .chat-bubble--user {\n  align-self: flex-end;\n  background: #dcfce7;\n  border: 1px solid #bbf7d0;\n  border-bottom-right-radius: 4px;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 570,
+        "y": 2040,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "aae92e88a6b09012",
+        "type": "ui-template",
+        "z": "2c4decc5e5305694",
+        "group": "1f24d53e4dbbbc30",
+        "page": "",
+        "ui": "",
+        "name": "wireframe-notifications",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <ul class=\"notification-list\">\n    <li>\n      <strong>Thông báo 1</strong>\n      <p>Nội dung thông báo 1</p>\n    </li>\n    <li>\n      <strong>Thông báo 2</strong>\n      <p>Nội dung thông báo 2</p>\n    </li>\n    <li>\n      <strong>Thông báo 3</strong>\n      <p>Nội dung thông báo 3</p>\n    </li>\n  </ul>\n</template>\n\n<style>\n.notification-list {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}\n\n.notification-list li {\n  padding: 12px 0;\n}\n\n.notification-list li + li {\n  border-top: 1px solid #d1d5db;\n}\n\n.notification-list p {\n  margin: 4px 0 0;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 540,
+        "y": 2180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dd00d0bbe5199a3d",
+        "type": "ui-button",
+        "z": "2c4decc5e5305694",
+        "group": "0d0699571c141e97",
+        "name": "alert-stop-btn",
+        "label": "Dừng còi",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1260,
+        "y": 1560,
+        "wires": [
+            [
+                "0a285db8d89a17f3"
+            ]
+        ]
+    },
+    {
+        "id": "2509d72b7403d945",
+        "type": "json",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-command-json",
+        "property": "payload",
+        "action": "str",
+        "pretty": false,
+        "x": 1830,
+        "y": 1500,
+        "wires": [
+            [
+                "93d72959f98afe41"
+            ]
+        ]
+    },
+    {
+        "id": "93d72959f98afe41",
+        "type": "mqtt out",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-command-out",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "08dcd28ef8337939",
+        "x": 2100,
+        "y": 1500,
+        "wires": []
+    },
+    {
+        "id": "0a285db8d89a17f3",
+        "type": "function",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-command",
+        "func": "const action = msg.payload;\n\nif (action !== \"ON\" && action !== \"OFF\") {\n    node.error(\"Lệnh còi phải là ON hoặc OFF\", msg);\n    return null;\n}\n\n// Output 1: message gửi MQTT.\nconst commandMsg = {\n    topic: \"dev-kiet/agriguard/cmd/buzzer\",\n    payload: {\n        action,\n        issuedAtMs: Date.now(),\n        ttlMs: 5000\n    }\n};\n\n// Output 2: thông báo chờ và khởi động timeout.\nconst pendingMsg = {\n    payload: \"Đang chờ trạng thái phản hồi…\"\n};\n\nreturn [commandMsg, pendingMsg];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1560,
+        "y": 1520,
+        "wires": [
+            [
+                "2509d72b7403d945",
+                "157f4448a2d15fd6"
+            ],
+            [
+                "14365793bf708a1c"
+            ]
+        ]
+    },
+    {
+        "id": "157f4448a2d15fd6",
+        "type": "debug",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-command-debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1830,
+        "y": 1440,
+        "wires": []
+    },
+    {
+        "id": "28f35b5040d161b2",
+        "type": "ui-text",
+        "z": "2c4decc5e5305694",
+        "group": "0d0699571c141e97",
+        "order": 3,
+        "width": "12",
+        "height": "1",
+        "name": "buzzer-status",
+        "label": "Trạng thái còi — thử bằng Inject",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "buzzerText",
+        "valueType": "msg",
+        "x": 2100,
+        "y": 2100,
+        "wires": []
+    },
+    {
+        "id": "e84ebb90e1d82511",
+        "type": "ui-text",
+        "z": "2c4decc5e5305694",
+        "group": "0d0699571c141e97",
+        "order": 4,
+        "width": "12",
+        "height": "1",
+        "name": "buzzer-command-status",
+        "label": "Phản hồi",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 2100,
+        "y": 1840,
+        "wires": []
+    },
+    {
+        "id": "41725cf431d96fa3",
+        "type": "ui-text",
+        "z": "2c4decc5e5305694",
+        "group": "0d0699571c141e97",
+        "order": 5,
+        "width": "12",
+        "height": "1",
+        "name": "buzzer-data-status",
+        "label": "Độ mới dữ liệu",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 2100,
+        "y": 2500,
+        "wires": []
+    },
+    {
+        "id": "736cda5c38bee884",
+        "type": "ui-text",
+        "z": "2c4decc5e5305694",
+        "group": "0d0699571c141e97",
+        "order": 6,
+        "width": "12",
+        "height": "1",
+        "name": "buzzer-mqtt-status",
+        "label": "Kết nối MQTT",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1900,
+        "y": 2780,
+        "wires": []
+    },
+    {
+        "id": "0293aa18053e2ecf",
+        "type": "ui-group",
+        "name": "Chatbot",
+        "page": "6c5447ce1bc52b7c",
+        "width": "6",
+        "height": 1,
+        "order": 7,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0d0699571c141e97",
+        "type": "ui-group",
+        "name": "Điều khiển còi",
+        "page": "ef15059393400ac1",
+        "width": "12",
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0a2a4fce924c95a3",
+        "type": "ui-group",
+        "name": "Biểu đồ",
+        "page": "6c5447ce1bc52b7c",
+        "width": "12",
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "d31a2dd84c142a6f",
+        "type": "ui-group",
+        "name": "Nhiệt độ",
+        "page": "6c5447ce1bc52b7c",
+        "width": "4",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "42d4dd2524fa9791",
+        "type": "ui-group",
+        "name": "Độ ẩm",
+        "page": "6c5447ce1bc52b7c",
+        "width": "4",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "6161f9136513d254",
+        "type": "ui-group",
+        "name": "Trạng thái mái",
+        "page": "6c5447ce1bc52b7c",
+        "width": "4",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "1f24d53e4dbbbc30",
+        "type": "ui-group",
+        "name": "Thông báo",
+        "page": "6c5447ce1bc52b7c",
+        "width": 6,
+        "height": 1,
+        "order": 6,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "08dcd28ef8337939",
+        "type": "mqtt-broker",
+        "name": "agriguard-mqtt-broker",
+        "broker": "${MQTT_BROKER_HOST}",
+        "port": "${MQTT_BROKER_PORT}",
+        "tls": "10e67162f0b6bce2",
+        "clientid": "${MQTT_CLIENT_ID}",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "6c5447ce1bc52b7c",
+        "type": "ui-page",
+        "name": "Dashboard",
+        "ui": "c57a48a1a4652870",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "03bf2651a5319164",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ef15059393400ac1",
+        "type": "ui-page",
+        "name": "[Kiet] Dashboard",
+        "ui": "c57a48a1a4652870",
+        "path": "/kiet-dashboard",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "03bf2651a5319164",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 4,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "10e67162f0b6bce2",
+        "type": "tls-config",
+        "name": "agriguard-mqtt-tls",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "emqxsl-ca.crt",
+        "keyname": "",
+        "caname": "",
+        "servername": "${MQTT_BROKER_HOST}",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "c57a48a1a4652870",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "03bf2651a5319164",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#8cb99c",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "5dd33baaf2854af6",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.36.0"
+        }
+    },
+    {
+        "id": "416895647d31d1b3",
+        "type": "trigger",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-command-timeout",
+        "op1": "",
+        "op2": "Chưa nhận được trạng thái phản hồi sau 5 giây",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "5",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 1640,
+        "y": 1900,
+        "wires": [
+            [
+                "e84ebb90e1d82511"
+            ]
+        ]
+    },
+    {
+        "id": "72569f7127b23202",
+        "type": "comment",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-status-section",
+        "info": "Nhận trạng thái MQTT → JSON → kiểm tra ringing/reason. Chỉ dữ liệu hợp lệ và không retained được hiển thị. Output 1 của buzzer-status-process giữ payload để tích hợp NC4 sau này.",
+        "x": 1300,
+        "y": 2040,
+        "wires": []
+    },
+    {
+        "id": "71e1190050e7a3c9",
+        "type": "mqtt in",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-status-in",
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "08dcd28ef8337939",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1260,
+        "y": 2160,
+        "wires": [
+            [
+                "31c73f9ee7c23ed7"
+            ]
+        ]
+    },
+    {
+        "id": "31c73f9ee7c23ed7",
+        "type": "json",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-status-json",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 1480,
+        "y": 2160,
+        "wires": [
+            [
+                "cea6980a8aa5b09f"
+            ]
+        ]
+    },
+    {
+        "id": "cea6980a8aa5b09f",
+        "type": "function",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-status-process",
+        "func": "// Bỏ qua trạng thái retained cũ khi vừa subscribe.\nif (msg.retain === true) {\n    return null;\n}\n\nconst state = msg.payload;\nconst valid =\n    state !== null &&\n    typeof state === \"object\" &&\n    !Array.isArray(state) &&\n    typeof state.ringing === \"boolean\" &&\n    typeof state.reason === \"string\";\n\nif (!valid) {\n    node.error(\"Trạng thái còi sai cấu trúc ringing/reason\", msg);\n    return null;\n}\n\n// Giữ payload gốc để Debug và tích hợp NC4.\ndelete msg._client;\nmsg.receivedAtMs = Date.now();\nmsg.buzzerText = state.ringing ? \"Đang kêu\" : \"Đã tắt\";\n\n// Output 2: báo dữ liệu mới và khởi động bộ đếm 10 giây.\nconst freshMsg = {\n    payload: \"Vừa nhận trạng thái mới\"\n};\n\n// Output 3: báo đã nhận trạng thái và hủy timeout chờ.\nconst receivedMsg = {\n    payload: \"Đã nhận trạng thái hợp lệ\",\n    reset: true\n};\n\nreturn [msg, freshMsg, receivedMsg];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1740,
+        "y": 2160,
+        "wires": [
+            [
+                "28f35b5040d161b2",
+                "b658af834063521a"
+            ],
+            [
+                "79db1174a23d270f"
+            ],
+            [
+                "09316c57827811a2"
+            ]
+        ]
+    },
+    {
+        "id": "b658af834063521a",
+        "type": "debug",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-status-debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2100,
+        "y": 2160,
+        "wires": []
+    },
+    {
+        "id": "bea1600f976522d8",
+        "type": "trigger",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-data-timeout",
+        "op1": "",
+        "op2": "Dữ liệu cũ: hơn 10 giây chưa có cập nhật",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "10",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 1640,
+        "y": 2560,
+        "wires": [
+            [
+                "41725cf431d96fa3"
+            ]
+        ]
+    },
+    {
+        "id": "1c27c938dc33c4b1",
+        "type": "status",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-mqtt-watch",
+        "scope": [
+            "71e1190050e7a3c9"
+        ],
+        "x": 1260,
+        "y": 2780,
+        "wires": [
+            [
+                "de7781afb9e40aad"
+            ]
+        ]
+    },
+    {
+        "id": "de7781afb9e40aad",
+        "type": "change",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-mqtt-text",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "status.text",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1550,
+        "y": 2780,
+        "wires": [
+            [
+                "736cda5c38bee884"
+            ]
+        ]
+    },
+    {
+        "id": "7f01783d558e452c",
+        "type": "catch",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-error-catch",
+        "scope": [
+            "0a285db8d89a17f3",
+            "2509d72b7403d945",
+            "31c73f9ee7c23ed7",
+            "cea6980a8aa5b09f",
+            "503dbffd66d81f14"
+        ],
+        "uncaught": false,
+        "x": 1260,
+        "y": 2860,
+        "wires": [
+            [
+                "ec7c315038748ca4"
+            ]
+        ]
+    },
+    {
+        "id": "ec7c315038748ca4",
+        "type": "debug",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-error-debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1550,
+        "y": 2860,
+        "wires": []
+    },
+    {
+        "id": "c7741976100766c8",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-init",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "buzzerText",
+                "v": "Chưa có dữ liệu / chưa xác nhận",
+                "vt": "str"
+            },
+            {
+                "p": "reset",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Chưa có dữ liệu / chưa xác nhận",
+        "payloadType": "str",
+        "x": 1260,
+        "y": 3060,
+        "wires": [
+            [
+                "f980ec354f3d57f7"
+            ]
+        ]
+    },
+    {
+        "id": "76233e2fd2c70adf",
+        "type": "comment",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-test-section",
+        "info": "Thử thủ công qua MQTT dev-kiet/; không nối tự động từ lệnh sang phản hồi và không chứng minh còi thật hoạt động. Các Inject không tự chạy, không lặp. buzzer-test-invalid-json cố ý bỏ qua JSON serializer để thử Catch. Vô hiệu hóa các Inject này trước khi tích hợp ESP32 thật.",
+        "x": 1300,
+        "y": 3240,
+        "wires": []
+    },
+    {
+        "id": "0b12b2c756b8942a",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-test-on",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": "{\"ringing\":true,\"reason\":\"CMD_ACCEPTED\"}",
+        "payloadType": "json",
+        "x": 1260,
+        "y": 3300,
+        "wires": [
+            [
+                "503dbffd66d81f14"
+            ]
+        ]
+    },
+    {
+        "id": "55fa56078de353c6",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-test-off",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": "{\"ringing\":false,\"reason\":\"CMD_ACCEPTED\"}",
+        "payloadType": "json",
+        "x": 1260,
+        "y": 3360,
+        "wires": [
+            [
+                "503dbffd66d81f14"
+            ]
+        ]
+    },
+    {
+        "id": "503dbffd66d81f14",
+        "type": "json",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-test-json",
+        "property": "payload",
+        "action": "str",
+        "pretty": false,
+        "x": 1530,
+        "y": 3320,
+        "wires": [
+            [
+                "3aba9c90010814e1"
+            ]
+        ]
+    },
+    {
+        "id": "3aba9c90010814e1",
+        "type": "mqtt out",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-test-status-out",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "08dcd28ef8337939",
+        "x": 1810,
+        "y": 3320,
+        "wires": []
+    },
+    {
+        "id": "626181c476edfea9",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-test-invalid-json",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": "{bad-json",
+        "payloadType": "str",
+        "x": 1530,
+        "y": 3420,
+        "wires": [
+            [
+                "3aba9c90010814e1"
+            ]
+        ]
+    },
+    {
+        "id": "14365793bf708a1c",
+        "type": "junction",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-pending-junction",
+        "x": 1830,
+        "y": 1600,
+        "wires": [
+            [
+                "73abf2e94f7f2592"
+            ]
+        ]
+    },
+    {
+        "id": "09316c57827811a2",
+        "type": "junction",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-received-junction",
+        "x": 2030,
+        "y": 2300,
+        "wires": [
+            [
+                "73abf2e94f7f2592"
+            ]
+        ]
+    },
+    {
+        "id": "79db1174a23d270f",
+        "type": "junction",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-fresh-junction",
+        "x": 2030,
+        "y": 2240,
+        "wires": [
+            [
+                "5a2def444d2d8e0d"
+            ]
+        ]
+    },
+    {
+        "id": "f980ec354f3d57f7",
+        "type": "junction",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-init-junction",
+        "x": 1510,
+        "y": 3060,
+        "wires": [
+            [
+                "6f612d0bb5be7813",
+                "73abf2e94f7f2592",
+                "5a2def444d2d8e0d"
+            ]
+        ]
+    },
+    {
+        "id": "73abf2e94f7f2592",
+        "type": "junction",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-feedback-junction",
+        "x": 1330,
+        "y": 1840,
+        "wires": [
+            [
+                "e84ebb90e1d82511",
+                "416895647d31d1b3"
+            ]
+        ]
+    },
+    {
+        "id": "6f612d0bb5be7813",
+        "type": "junction",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-state-junction",
+        "x": 1900,
+        "y": 2040,
+        "wires": [
+            [
+                "28f35b5040d161b2"
+            ]
+        ]
+    },
+    {
+        "id": "5a2def444d2d8e0d",
+        "type": "junction",
+        "z": "2c4decc5e5305694",
+        "name": "buzzer-data-junction",
+        "x": 1330,
+        "y": 2500,
+        "wires": [
+            [
+                "41725cf431d96fa3",
+                "bea1600f976522d8"
+            ]
+        ]
     }
 ]
