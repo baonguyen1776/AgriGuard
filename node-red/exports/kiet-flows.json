@@ -114,7 +114,7 @@
     {
         "id": "2c4decc5e5305694",
         "type": "tab",
-        "label": "[Kiệt] Dev Simulator",
+        "label": "[Kiệt] CB2 & NC1",
         "disabled": false,
         "info": "",
         "env": []
@@ -397,9 +397,9 @@
         "type": "ui-text",
         "z": "2c4decc5e5305694",
         "group": "6161f9136513d254",
-        "order": 2,
-        "width": 0,
-        "height": 0,
+        "order": 1,
+        "width": "12",
+        "height": "2",
         "name": "roof-status",
         "label": "Mái che — thử bằng Inject",
         "format": "{{msg.payload}}",
@@ -412,8 +412,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1430,
-        "y": 3740,
+        "x": 4070,
+        "y": 1560,
         "wires": []
     },
     {
@@ -595,7 +595,7 @@
         "type": "ui-button",
         "z": "2c4decc5e5305694",
         "group": "0d0699571c141e97",
-        "name": "alert-stop-btn",
+        "name": "buzzer-off-btn",
         "label": "Dừng còi",
         "order": 2,
         "width": "6",
@@ -884,10 +884,10 @@
         "id": "6161f9136513d254",
         "type": "ui-group",
         "name": "Trạng thái mái",
-        "page": "6c5447ce1bc52b7c",
-        "width": "4",
+        "page": "ef15059393400ac1",
+        "width": "12",
         "height": 1,
-        "order": 3,
+        "order": 5,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -1115,7 +1115,7 @@
         "type": "comment",
         "z": "2c4decc5e5305694",
         "name": "buzzer-status-section",
-        "info": "Nhận trạng thái MQTT → JSON → kiểm tra ringing/reason. Chỉ dữ liệu hợp lệ và không retained được hiển thị. Output 1 của buzzer-status-process giữ payload để tích hợp NC4 sau này.",
+        "info": "Chỉ chấp nhận topic trạng thái còi, ringing boolean và năm reason đã chốt: CMD_ACCEPTED, AUTO_OFF, CMD_EXPIRED, CMD_INVALID, TIME_NOT_SYNCED. Bỏ retained, lỗi cấu trúc và reason lạ; các gói này không cập nhật UI hoặc reset timeout. ringing luôn là trạng thái thật, kể cả khi từ chối lệnh. UI hiển thị nguyên nhân phản hồi. Contract chưa có mã đối chiếu nên phản hồi không chứng minh đã xử lý riêng lệnh mới nhất.",
         "x": 1300,
         "y": 2040,
         "wires": []
@@ -1162,7 +1162,7 @@
         "type": "function",
         "z": "2c4decc5e5305694",
         "name": "buzzer-status-process",
-        "func": "// Bỏ qua trạng thái retained cũ khi vừa subscribe.\nif (msg.retain === true) {\n    return null;\n}\n\nconst state = msg.payload;\nconst valid =\n    state !== null &&\n    typeof state === \"object\" &&\n    !Array.isArray(state) &&\n    typeof state.ringing === \"boolean\" &&\n    typeof state.reason === \"string\";\n\nif (!valid) {\n    node.error(\"Trạng thái còi sai cấu trúc ringing/reason\", msg);\n    return null;\n}\n\n// Giữ payload gốc để Debug và tích hợp NC4.\ndelete msg._client;\nmsg.receivedAtMs = Date.now();\nmsg.buzzerText = state.ringing ? \"Đang kêu\" : \"Đã tắt\";\n\n// Output 2: báo dữ liệu mới và khởi động bộ đếm 10 giây.\nconst freshMsg = {\n    payload: \"Vừa nhận trạng thái mới\"\n};\n\n// Output 3: báo đã nhận trạng thái và hủy timeout chờ.\nconst receivedMsg = {\n    payload: \"Đã nhận trạng thái hợp lệ\",\n    reset: true\n};\n\nreturn [msg, freshMsg, receivedMsg];",
+        "func": "// Không coi retained là phản hồi mới của thiết bị.\nif (msg.retain === true) return null;\nif (msg.topic !== \"dev-kiet/agriguard/status/buzzer\" &&\n    msg.topic !== \"agriguard/status/buzzer\") {\n    node.error(\"Sai topic trạng thái còi\", msg);\n    return null;\n}\nconst reasons = {\n    CMD_ACCEPTED: \"Đã nhận lệnh hợp lệ\",\n    AUTO_OFF: \"Còi tự tắt sau thời gian giới hạn\",\n    CMD_EXPIRED: \"Từ chối lệnh đã hết hạn\",\n    CMD_INVALID: \"Từ chối lệnh không hợp lệ\",\n    TIME_NOT_SYNCED: \"Từ chối bật còi: ESP32 chưa đồng bộ giờ\"\n};\nconst state = msg.payload;\nif (state === null || typeof state !== \"object\" || Array.isArray(state) ||\n    typeof state.ringing !== \"boolean\" || typeof state.reason !== \"string\" ||\n    !Object.prototype.hasOwnProperty.call(reasons, state.reason)) {\n    node.error(\"Trạng thái còi sai ringing hoặc reason ngoài hợp đồng\", msg);\n    return null;\n}\n// ringing phản ánh trạng thái thực, kể cả khi thiết bị từ chối lệnh.\n// Không suy diễn ringing từ reason, không đổi payload dành cho NC4.\ndelete msg._client;\nmsg.receivedAtMs = Date.now();\nmsg.buzzerText = state.ringing ? \"Đang kêu\" : \"Đã tắt\";\nreturn [msg,\n    {payload: \"Vừa nhận trạng thái mới\"},\n    {payload: reasons[state.reason] + \" (\" + state.reason + \")\", reset: true}\n];",
         "outputs": 3,
         "timeout": 0,
         "noerr": 0,
@@ -1347,7 +1347,7 @@
         "type": "comment",
         "z": "2c4decc5e5305694",
         "name": "buzzer-test-section",
-        "info": "Thử thủ công qua MQTT dev-kiet/; không nối tự động từ lệnh sang phản hồi và không chứng minh còi thật hoạt động. Các Inject không tự chạy, không lặp. buzzer-test-invalid-json cố ý bỏ qua JSON serializer để thử Catch. Vô hiệu hóa các Inject này trước khi tích hợp ESP32 thật.",
+        "info": "Thử thủ công qua MQTT dev-kiet/; không nối tự động từ lệnh sang phản hồi và không chứng minh còi thật hoạt động. Các Inject không tự chạy, không lặp. buzzer-test-invalid-json cố ý bỏ qua JSON serializer để thử Catch. Vô hiệu hóa các Inject này trước khi tích hợp ESP32 thật.\nCác Inject không tên phía dưới lần lượt: AUTO_OFF, CMD_EXPIRED (ringing=true), CMD_INVALID (ringing=true), TIME_NOT_SYNCED, WRONG_REASON. Bốn reason hợp lệ phải hiện đúng nguyên nhân; hai gói từ chối có ringing=true vẫn hiện Đang kêu. WRONG_REASON phải đến buzzer-error-debug và không reset bộ đếm. Tất cả chỉ là gói trạng thái giả lập, không mô phỏng xử lý lệnh của ESP32.",
         "x": 1300,
         "y": 3240,
         "wires": []
@@ -1418,8 +1418,8 @@
         "property": "payload",
         "action": "str",
         "pretty": false,
-        "x": 1530,
-        "y": 3320,
+        "x": 1570,
+        "y": 3560,
         "wires": [
             [
                 "3aba9c90010814e1"
@@ -1440,8 +1440,8 @@
         "correl": "",
         "expiry": "",
         "broker": "08dcd28ef8337939",
-        "x": 1810,
-        "y": 3320,
+        "x": 1920,
+        "y": 3560,
         "wires": []
     },
     {
@@ -1465,8 +1465,8 @@
         "topic": "dev-kiet/agriguard/status/buzzer",
         "payload": "{bad-json",
         "payloadType": "str",
-        "x": 1530,
-        "y": 3420,
+        "x": 1570,
+        "y": 4000,
         "wires": [
             [
                 "3aba9c90010814e1"
@@ -1573,9 +1573,9 @@
         "type": "comment",
         "z": "2c4decc5e5305694",
         "name": "roof-section",
-        "info": "NC1 — Nhận trạng thái mái; tái sử dụng roof-status và broker của CB2.\nĐọc từ trái sang phải: MQTT → JSON → kiểm tra payload → Dashboard / Debug / bộ đếm dữ liệu cũ.\nChỉ NC1 được thay đổi. Không gửi lệnh servo từ Node-RED.\nPayload theo mqtt-contract: state CLOSED/OPEN, commandedAngleDeg 0/50, isWet boolean.\nOPEN + isWet=true hoặc CLOSED + isWet=false có thể xuất hiện trong thời gian lọc mưa; không suy ra trạng thái mái chỉ từ isWet.\nGóc hiển thị là góc đã ra lệnh, không phải số đo vị trí thực tế. receivedAtMs là thời gian Node-RED nhận, không phải thời gian ESP32 phát.\nBỏ qua retained vì payload không có timestamp để chứng minh độ mới. Sau 10 giây không nhận trạng thái hợp lệ, hiển thị dữ liệu cũ; không kết luận thiết bị mất mạng.\nMưa digital: ướt liên tục 500ms → đóng 0°; khô liên tục 30000ms → mở 50°. Bộ lọc và servo chạy trong firmware, không nằm trong flow này.\nCác Inject phía dưới chỉ thử MQTT/UI, không chứng minh bộ lọc thời gian hoặc servo thật.\nChạy thật: vô hiệu hóa toàn bộ roof-test-* trước khi đổi topic roof-status-in sang agriguard/status/roof. Không đổi các node CB2.\nBroker/TLS dùng lại cấu hình hiện có; cấu hình Security cục bộ bằng ${MQTT_USERNAME}, ${MQTT_PASSWORD} nếu cần. Không thêm broker hoặc Dashboard mới.",
-        "x": 330,
-        "y": 3600,
+        "info": "NC1 — Nhận trạng thái mái; tái sử dụng roof-status và broker của CB2.\nĐọc từ trái sang phải: MQTT → JSON → kiểm tra payload → Dashboard / Debug / bộ đếm dữ liệu cũ.\nChỉ NC1 được thay đổi. Không gửi lệnh servo từ Node-RED.\nPayload theo mqtt-contract: state CLOSED/OPEN, commandedAngleDeg 0/50, isWet boolean.\nOPEN + isWet=true hoặc CLOSED + isWet=false có thể xuất hiện trong thời gian lọc mưa; không suy ra trạng thái mái chỉ từ isWet.\nGóc hiển thị là góc đã ra lệnh, không phải số đo vị trí thực tế. receivedAtMs là thời gian Node-RED nhận, không phải thời gian ESP32 phát.\nBỏ qua retained vì payload không có timestamp để chứng minh độ mới. Sau 10 giây không nhận trạng thái hợp lệ, hiển thị dữ liệu cũ; không kết luận thiết bị mất mạng.\nMưa digital: ướt liên tục 500ms → đóng 0°; khô liên tục 30000ms → mở 50°. Bộ lọc và servo chạy trong firmware, không nằm trong flow này.\nCác Inject phía dưới chỉ thử MQTT/UI, không chứng minh bộ lọc thời gian hoặc servo thật.\nChạy thật: vô hiệu hóa toàn bộ roof-test-* trước khi đổi topic roof-status-in sang agriguard/status/roof. Không đổi các node CB2.\nBroker/TLS dùng lại cấu hình hiện có; cấu hình Security cục bộ bằng ${MQTT_USERNAME}, ${MQTT_PASSWORD} nếu cần. Không thêm broker hoặc Dashboard mới.\nGiao diện NC1 dùng cùng /dashboard/kiet-dashboard với CB2 theo yêu cầu mới của Kiệt. Chỉ dùng một roof-status (ID 5bbc0932faf268e8); khi import không giữ thêm bản sao roof-status cũ. Khởi động chưa có dữ liệu; chỉ trạng thái hợp lệ mới cập nhật hiển thị.",
+        "x": 2970,
+        "y": 1420,
         "wires": []
     },
     {
@@ -1591,8 +1591,8 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 300,
-        "y": 3740,
+        "x": 2940,
+        "y": 1560,
         "wires": [
             [
                 "e5e2255e8d2a0b81"
@@ -1607,8 +1607,8 @@
         "property": "payload",
         "action": "obj",
         "pretty": false,
-        "x": 540,
-        "y": 3740,
+        "x": 3180,
+        "y": 1560,
         "wires": [
             [
                 "c181397c75309cf5"
@@ -1632,8 +1632,8 @@
             "Payload hợp lệ cho Debug / NC4",
             "Khởi động lại bộ đếm dữ liệu cũ"
         ],
-        "x": 810,
-        "y": 3740,
+        "x": 3450,
+        "y": 1560,
         "wires": [
             [
                 "5bbc0932faf268e8"
@@ -1659,8 +1659,8 @@
         "targetType": "full",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1120,
-        "y": 3820,
+        "x": 3760,
+        "y": 1640,
         "wires": []
     },
     {
@@ -1680,8 +1680,8 @@
         "bytopic": "all",
         "topic": "topic",
         "outputs": 1,
-        "x": 1120,
-        "y": 3900,
+        "x": 3760,
+        "y": 1720,
         "wires": [
             [
                 "5bbc0932faf268e8"
@@ -1705,8 +1705,8 @@
         "topic": "",
         "payload": "Chưa có dữ liệu mái / chưa xác nhận",
         "payloadType": "str",
-        "x": 1120,
-        "y": 3660,
+        "x": 3760,
+        "y": 1480,
         "wires": [
             [
                 "5bbc0932faf268e8"
@@ -1724,8 +1724,8 @@
             "c2b68c9bdef698f1"
         ],
         "uncaught": false,
-        "x": 300,
-        "y": 3900,
+        "x": 2940,
+        "y": 1720,
         "wires": [
             [
                 "9296f2b89460c4f7"
@@ -1745,8 +1745,8 @@
         "targetType": "full",
         "statusVal": "",
         "statusType": "auto",
-        "x": 540,
-        "y": 3900,
+        "x": 3180,
+        "y": 1720,
         "wires": []
     },
     {
@@ -1755,8 +1755,8 @@
         "z": "2c4decc5e5305694",
         "name": "roof-test-section",
         "info": "Bấm Inject thủ công; tất cả đi qua MQTT dev-kiet/, không tự chạy hoặc lặp.\nroof-test-closed-wet: đóng, ướt. roof-test-open-dry: mở, khô.\nroof-test-closed-dry / roof-test-open-wet: tín hiệu mưa đã đổi nhưng mái đang chờ đủ thời gian lọc ở ESP32. Các Inject không mô phỏng thời gian lọc.\nroof-test-invalid-json và roof-test-invalid-state: phải tới roof-error-debug, không đổi UI hoặc kéo dài thời gian dữ liệu mới.\nSau gói hợp lệ, chờ hơn 10 giây để thấy cảnh báo dữ liệu cũ, rồi gửi gói hợp lệ để phục hồi.\nKhông dùng các Inject này cùng ESP32 thật trên topic production.",
-        "x": 330,
-        "y": 4040,
+        "x": 2970,
+        "y": 1860,
         "wires": []
     },
     {
@@ -1780,8 +1780,8 @@
         "topic": "dev-kiet/agriguard/status/roof",
         "payload": "{\"state\":\"CLOSED\",\"commandedAngleDeg\":0,\"isWet\":true}",
         "payloadType": "json",
-        "x": 310,
-        "y": 4120,
+        "x": 2950,
+        "y": 1940,
         "wires": [
             [
                 "c2b68c9bdef698f1"
@@ -1809,8 +1809,8 @@
         "topic": "dev-kiet/agriguard/status/roof",
         "payload": "{\"state\":\"OPEN\",\"commandedAngleDeg\":50,\"isWet\":false}",
         "payloadType": "json",
-        "x": 310,
-        "y": 4180,
+        "x": 2950,
+        "y": 2000,
         "wires": [
             [
                 "c2b68c9bdef698f1"
@@ -1838,8 +1838,8 @@
         "topic": "dev-kiet/agriguard/status/roof",
         "payload": "{\"state\":\"CLOSED\",\"commandedAngleDeg\":0,\"isWet\":false}",
         "payloadType": "json",
-        "x": 310,
-        "y": 4240,
+        "x": 2950,
+        "y": 2060,
         "wires": [
             [
                 "c2b68c9bdef698f1"
@@ -1867,8 +1867,8 @@
         "topic": "dev-kiet/agriguard/status/roof",
         "payload": "{\"state\":\"OPEN\",\"commandedAngleDeg\":50,\"isWet\":true}",
         "payloadType": "json",
-        "x": 310,
-        "y": 4300,
+        "x": 2950,
+        "y": 2120,
         "wires": [
             [
                 "c2b68c9bdef698f1"
@@ -1896,8 +1896,8 @@
         "topic": "dev-kiet/agriguard/status/roof",
         "payload": "{\"state\":\"OPEN\",\"commandedAngleDeg\":0,\"isWet\":false}",
         "payloadType": "json",
-        "x": 310,
-        "y": 4360,
+        "x": 2950,
+        "y": 2180,
         "wires": [
             [
                 "c2b68c9bdef698f1"
@@ -1912,8 +1912,8 @@
         "property": "payload",
         "action": "str",
         "pretty": false,
-        "x": 620,
-        "y": 4240,
+        "x": 3260,
+        "y": 2060,
         "wires": [
             [
                 "2e3703c8c980ad18"
@@ -1934,8 +1934,8 @@
         "correl": "",
         "expiry": "",
         "broker": "08dcd28ef8337939",
-        "x": 930,
-        "y": 4240,
+        "x": 3570,
+        "y": 2060,
         "wires": []
     },
     {
@@ -1959,11 +1959,156 @@
         "topic": "dev-kiet/agriguard/status/roof",
         "payload": "{bad-json",
         "payloadType": "str",
-        "x": 620,
-        "y": 4440,
+        "x": 3260,
+        "y": 2260,
         "wires": [
             [
                 "2e3703c8c980ad18"
+            ]
+        ]
+    },
+    {
+        "id": "8777162b31253a27",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": "{\"ringing\":false,\"reason\":\"AUTO_OFF\"}",
+        "payloadType": "json",
+        "x": 1260,
+        "y": 3520,
+        "wires": [
+            [
+                "503dbffd66d81f14"
+            ]
+        ]
+    },
+    {
+        "id": "a29bd125df4b550e",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": "{\"ringing\":true,\"reason\":\"CMD_EXPIRED\"}",
+        "payloadType": "json",
+        "x": 1260,
+        "y": 3600,
+        "wires": [
+            [
+                "503dbffd66d81f14"
+            ]
+        ]
+    },
+    {
+        "id": "f1d5e1d33d874431",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": "{\"ringing\":true,\"reason\":\"CMD_INVALID\"}",
+        "payloadType": "json",
+        "x": 1260,
+        "y": 3680,
+        "wires": [
+            [
+                "503dbffd66d81f14"
+            ]
+        ]
+    },
+    {
+        "id": "af68af5d9757e967",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": "{\"ringing\":false,\"reason\":\"TIME_NOT_SYNCED\"}",
+        "payloadType": "json",
+        "x": 1260,
+        "y": 3760,
+        "wires": [
+            [
+                "503dbffd66d81f14"
+            ]
+        ]
+    },
+    {
+        "id": "50d51121726c85cd",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": "{\"ringing\":true,\"reason\":\"WRONG_REASON\"}",
+        "payloadType": "json",
+        "x": 1260,
+        "y": 3840,
+        "wires": [
+            [
+                "503dbffd66d81f14"
             ]
         ]
     }
