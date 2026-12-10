@@ -401,7 +401,7 @@
         "width": 0,
         "height": 0,
         "name": "roof-status",
-        "label": "Đóng",
+        "label": "Mái che — thử bằng Inject",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
         "style": false,
@@ -412,8 +412,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 930,
-        "y": 1480,
+        "x": 1430,
+        "y": 3740,
         "wires": []
     },
     {
@@ -1565,6 +1565,405 @@
             [
                 "41725cf431d96fa3",
                 "bea1600f976522d8"
+            ]
+        ]
+    },
+    {
+        "id": "e41ca204f51306e6",
+        "type": "comment",
+        "z": "2c4decc5e5305694",
+        "name": "roof-section",
+        "info": "NC1 — Nhận trạng thái mái; tái sử dụng roof-status và broker của CB2.\nĐọc từ trái sang phải: MQTT → JSON → kiểm tra payload → Dashboard / Debug / bộ đếm dữ liệu cũ.\nChỉ NC1 được thay đổi. Không gửi lệnh servo từ Node-RED.\nPayload theo mqtt-contract: state CLOSED/OPEN, commandedAngleDeg 0/50, isWet boolean.\nOPEN + isWet=true hoặc CLOSED + isWet=false có thể xuất hiện trong thời gian lọc mưa; không suy ra trạng thái mái chỉ từ isWet.\nGóc hiển thị là góc đã ra lệnh, không phải số đo vị trí thực tế. receivedAtMs là thời gian Node-RED nhận, không phải thời gian ESP32 phát.\nBỏ qua retained vì payload không có timestamp để chứng minh độ mới. Sau 10 giây không nhận trạng thái hợp lệ, hiển thị dữ liệu cũ; không kết luận thiết bị mất mạng.\nMưa digital: ướt liên tục 500ms → đóng 0°; khô liên tục 30000ms → mở 50°. Bộ lọc và servo chạy trong firmware, không nằm trong flow này.\nCác Inject phía dưới chỉ thử MQTT/UI, không chứng minh bộ lọc thời gian hoặc servo thật.\nChạy thật: vô hiệu hóa toàn bộ roof-test-* trước khi đổi topic roof-status-in sang agriguard/status/roof. Không đổi các node CB2.\nBroker/TLS dùng lại cấu hình hiện có; cấu hình Security cục bộ bằng ${MQTT_USERNAME}, ${MQTT_PASSWORD} nếu cần. Không thêm broker hoặc Dashboard mới.",
+        "x": 330,
+        "y": 3600,
+        "wires": []
+    },
+    {
+        "id": "ffe457bba36dff69",
+        "type": "mqtt in",
+        "z": "2c4decc5e5305694",
+        "name": "roof-status-in",
+        "topic": "dev-kiet/agriguard/status/roof",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "08dcd28ef8337939",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 300,
+        "y": 3740,
+        "wires": [
+            [
+                "e5e2255e8d2a0b81"
+            ]
+        ]
+    },
+    {
+        "id": "e5e2255e8d2a0b81",
+        "type": "json",
+        "z": "2c4decc5e5305694",
+        "name": "roof-status-json",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 540,
+        "y": 3740,
+        "wires": [
+            [
+                "c181397c75309cf5"
+            ]
+        ]
+    },
+    {
+        "id": "c181397c75309cf5",
+        "type": "function",
+        "z": "2c4decc5e5305694",
+        "name": "roof-status-process",
+        "func": "// Retained không thể chứng minh độ mới vì contract không có timestamp phát.\nif (msg.retain === true) {\n    return null;\n}\n\nif (msg.topic !== \"dev-kiet/agriguard/status/roof\" &&\n    msg.topic !== \"agriguard/status/roof\") {\n    node.error(\"Sai topic trạng thái mái\", msg);\n    return null;\n}\n\nconst state = msg.payload;\nconst valid = state !== null && typeof state === \"object\" &&\n    !Array.isArray(state) && typeof state.isWet === \"boolean\" &&\n    typeof state.commandedAngleDeg === \"number\" &&\n    ((state.state === \"CLOSED\" && state.commandedAngleDeg === 0) ||\n     (state.state === \"OPEN\" && state.commandedAngleDeg === 50));\n\nif (!valid) {\n    node.error(\"Trạng thái mái sai state/commandedAngleDeg/isWet\", msg);\n    return null;\n}\n\n// Không dùng isWet để đoán mái: tín hiệu có thể đang trong thời gian lọc.\ndelete msg._client;\nmsg.receivedAtMs = Date.now();\nconst received = new Date(msg.receivedAtMs).toLocaleString(\"vi-VN\", {\n    timeZone: \"Asia/Ho_Chi_Minh\", hour12: false\n});\nconst roofText = (state.state === \"CLOSED\" ? \"Đóng\" : \"Mở\") +\n    \" | Góc đã ra lệnh: \" + state.commandedAngleDeg + \"°\" +\n    \" | \" + (state.isWet ? \"Ướt\" : \"Khô\") + \" | Nhận: \" + received;\n\n// 1: văn bản UI. 2: giữ payload contract cho Debug/NC4 về sau.\n// 3: khởi động lại bộ đếm 10s, chỉ khi nhận dữ liệu hợp lệ.\nreturn [{payload: roofText}, msg, {payload: \"Trạng thái mái mới\"}];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "outputLabels": [
+            "Hiển thị mái, mưa, giờ nhận",
+            "Payload hợp lệ cho Debug / NC4",
+            "Khởi động lại bộ đếm dữ liệu cũ"
+        ],
+        "x": 810,
+        "y": 3740,
+        "wires": [
+            [
+                "5bbc0932faf268e8"
+            ],
+            [
+                "1ffc1d5c5b0ccb26"
+            ],
+            [
+                "0216bad60b80ff0e"
+            ]
+        ]
+    },
+    {
+        "id": "1ffc1d5c5b0ccb26",
+        "type": "debug",
+        "z": "2c4decc5e5305694",
+        "name": "roof-status-debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1120,
+        "y": 3820,
+        "wires": []
+    },
+    {
+        "id": "0216bad60b80ff0e",
+        "type": "trigger",
+        "z": "2c4decc5e5305694",
+        "name": "roof-data-timeout",
+        "op1": "",
+        "op2": "Dữ liệu mái cũ: hơn 10 giây chưa có trạng thái hợp lệ",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "10",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 1120,
+        "y": 3900,
+        "wires": [
+            [
+                "5bbc0932faf268e8"
+            ]
+        ]
+    },
+    {
+        "id": "31bd454381823d1c",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "roof-init",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Chưa có dữ liệu mái / chưa xác nhận",
+        "payloadType": "str",
+        "x": 1120,
+        "y": 3660,
+        "wires": [
+            [
+                "5bbc0932faf268e8"
+            ]
+        ]
+    },
+    {
+        "id": "11df3acae6ba65e4",
+        "type": "catch",
+        "z": "2c4decc5e5305694",
+        "name": "roof-error-catch",
+        "scope": [
+            "e5e2255e8d2a0b81",
+            "c181397c75309cf5",
+            "c2b68c9bdef698f1"
+        ],
+        "uncaught": false,
+        "x": 300,
+        "y": 3900,
+        "wires": [
+            [
+                "9296f2b89460c4f7"
+            ]
+        ]
+    },
+    {
+        "id": "9296f2b89460c4f7",
+        "type": "debug",
+        "z": "2c4decc5e5305694",
+        "name": "roof-error-debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 3900,
+        "wires": []
+    },
+    {
+        "id": "d67fd817233e9869",
+        "type": "comment",
+        "z": "2c4decc5e5305694",
+        "name": "roof-test-section",
+        "info": "Bấm Inject thủ công; tất cả đi qua MQTT dev-kiet/, không tự chạy hoặc lặp.\nroof-test-closed-wet: đóng, ướt. roof-test-open-dry: mở, khô.\nroof-test-closed-dry / roof-test-open-wet: tín hiệu mưa đã đổi nhưng mái đang chờ đủ thời gian lọc ở ESP32. Các Inject không mô phỏng thời gian lọc.\nroof-test-invalid-json và roof-test-invalid-state: phải tới roof-error-debug, không đổi UI hoặc kéo dài thời gian dữ liệu mới.\nSau gói hợp lệ, chờ hơn 10 giây để thấy cảnh báo dữ liệu cũ, rồi gửi gói hợp lệ để phục hồi.\nKhông dùng các Inject này cùng ESP32 thật trên topic production.",
+        "x": 330,
+        "y": 4040,
+        "wires": []
+    },
+    {
+        "id": "b1c9914e44c98ccc",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "roof-test-closed-wet",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/roof",
+        "payload": "{\"state\":\"CLOSED\",\"commandedAngleDeg\":0,\"isWet\":true}",
+        "payloadType": "json",
+        "x": 310,
+        "y": 4120,
+        "wires": [
+            [
+                "c2b68c9bdef698f1"
+            ]
+        ]
+    },
+    {
+        "id": "7a2c51883098731f",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "roof-test-open-dry",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/roof",
+        "payload": "{\"state\":\"OPEN\",\"commandedAngleDeg\":50,\"isWet\":false}",
+        "payloadType": "json",
+        "x": 310,
+        "y": 4180,
+        "wires": [
+            [
+                "c2b68c9bdef698f1"
+            ]
+        ]
+    },
+    {
+        "id": "ed6efc2aadbcc3e1",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "roof-test-closed-dry",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/roof",
+        "payload": "{\"state\":\"CLOSED\",\"commandedAngleDeg\":0,\"isWet\":false}",
+        "payloadType": "json",
+        "x": 310,
+        "y": 4240,
+        "wires": [
+            [
+                "c2b68c9bdef698f1"
+            ]
+        ]
+    },
+    {
+        "id": "91526881fb426026",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "roof-test-open-wet",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/roof",
+        "payload": "{\"state\":\"OPEN\",\"commandedAngleDeg\":50,\"isWet\":true}",
+        "payloadType": "json",
+        "x": 310,
+        "y": 4300,
+        "wires": [
+            [
+                "c2b68c9bdef698f1"
+            ]
+        ]
+    },
+    {
+        "id": "bb654a45e4eea7d4",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "roof-test-invalid-state",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/roof",
+        "payload": "{\"state\":\"OPEN\",\"commandedAngleDeg\":0,\"isWet\":false}",
+        "payloadType": "json",
+        "x": 310,
+        "y": 4360,
+        "wires": [
+            [
+                "c2b68c9bdef698f1"
+            ]
+        ]
+    },
+    {
+        "id": "c2b68c9bdef698f1",
+        "type": "json",
+        "z": "2c4decc5e5305694",
+        "name": "roof-test-json",
+        "property": "payload",
+        "action": "str",
+        "pretty": false,
+        "x": 620,
+        "y": 4240,
+        "wires": [
+            [
+                "2e3703c8c980ad18"
+            ]
+        ]
+    },
+    {
+        "id": "2e3703c8c980ad18",
+        "type": "mqtt out",
+        "z": "2c4decc5e5305694",
+        "name": "roof-test-status-out",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "08dcd28ef8337939",
+        "x": 930,
+        "y": 4240,
+        "wires": []
+    },
+    {
+        "id": "9ee6acd81f51567a",
+        "type": "inject",
+        "z": "2c4decc5e5305694",
+        "name": "roof-test-invalid-json",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/roof",
+        "payload": "{bad-json",
+        "payloadType": "str",
+        "x": 620,
+        "y": 4440,
+        "wires": [
+            [
+                "2e3703c8c980ad18"
             ]
         ]
     }
