@@ -11,7 +11,7 @@ constexpr unsigned long kSerialBaud = 115200UL;
 constexpr unsigned long kLoopDelayMs = 10UL;
 
 namespace Pins {
-constexpr int kDhtPin = 27;
+constexpr int kDhtPin = 14;
 constexpr int kBuzzerPin = -1;  // Draft CAD: IO25 (Kiệt xác nhận thực tế trước khi gán)
 constexpr int kServoPin = -1;   // Draft CAD: IO26 (Kiệt xác nhận thực tế trước khi gán)
 constexpr int kRainDoPin = -1;  // Draft CAD: IO27 (Kiệt xác nhận thực tế trước khi gán)
