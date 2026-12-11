@@ -3,7 +3,7 @@
 ## Quy tắc cứng (Đọc kỹ nếu dùng AI hỗ trợ)
 - **KHÔNG** tạo thêm nhánh con (`foundation`, `simulator`...), làm duy nhất trên nhánh **`feat/bao`**.
 - **KHÔNG** tạo thêm file test giả, script phụ, hay Tab Simulator thừa thãi.
-- **KHÔNG** sửa file C++ của Kiệt (`RainSensor`, `Buzzer*`, `Roof*`) và **KHÔNG** commit đè `node-red/flows.json` khi chưa ghép bài cuối. Giữ `kDhtPin = -1` trong `AppConfig.h`.
+- **KHÔNG** sửa file C++ của Kiệt (`RainSensor`, `Buzzer*`, `Roof*`) và **KHÔNG** commit đè `node-red/flows.json` khi chưa ghép bài cuối. CB1 hiện dùng `kDhtPin = 14` trong `AppConfig.h` theo Bảo xác nhận; các chân của Kiệt vẫn `-1`, không tự bật khi chưa chốt dây thật.
 - Mọi secret đọc từ `node-red/.env` (qua `${TEN_BIEN}` hoặc `env.get("TEN_BIEN")`). Pushsafer chỉ còn ~47 lượt free nên **cấm gọi lặp không có cooldown**.
 
 ---
@@ -19,6 +19,10 @@ Trong `@flowfuse/node-red-dashboard`, vị trí hiển thị trên trang `/dashb
 ---
 
 ## Thứ tự làm thẳng 4 chức năng (4 bước cuốn chiếu)
+
+> Cập nhật bàn giao CB1/NC6: dùng topic chạy thật `agriguard/telemetry/dht11` khớp firmware; các topic `bao/dht11`/`dev-bao/...` bên dưới chỉ là lịch sử thử riêng. CB1 + NC6 đã build/test phần mềm và gửi Pushsafer thử thành công, chưa xác nhận phần cứng. Trước khi nạp, điền Wi-Fi cục bộ và đối chiếu `firmware/README.md`. Thứ tự tiếp theo theo Bảo chốt là **NC9 rồi NC5**; chưa triển khai hai chức năng này trong đợt bàn giao CB1/NC6.
+
+> Tiến độ sau đợt bàn giao trên: NC9 đã có luồng tài khoản Firebase REST, hồ sơ Firestore, khôi phục phiên sau F5 trong cùng tab và đăng xuất trong bản export. Chưa hoàn tất quyền lệnh thiết bị/bảo vệ dữ liệu Dashboard; xem `docs/features/NC9.md`. Công việc tiếp theo là NC5, không mở rộng thêm chức năng ngoài phạm vi đã chốt.
 
 ### Bước 1: `CB1` — Đọc nhiệt/ẩm DHT11 & Báo quá hạn 10s (~2h)
 1. **Node-RED (Tab `[Bảo] AgriGuard`):**
