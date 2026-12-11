@@ -23,6 +23,7 @@ public:
 private:
     static void onMqttMessage(const char* topic, const uint8_t* payload, size_t length, void* ctx);
     void handleInboundMessage(const char* topic, const uint8_t* payload, size_t length);
+    void publishBuzzerStatus(uint32_t nowMs);
 
     Print& log_;
     DhtSensor dhtSensor_;
@@ -32,4 +33,8 @@ private:
     BuzzerController buzzerController_;
     RoofController roofController_;
     MqttService mqtt_;
+    const char* pendingBuzzerReason_ = nullptr;
+    uint32_t lastBuzzerStatusMs_ = 0;
+    uint32_t lastBuzzerStatusAttemptMs_ = 0;
+    uint32_t lastConnectionGeneration_ = 0;
 };
