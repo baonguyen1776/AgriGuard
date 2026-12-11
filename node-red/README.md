@@ -4,6 +4,12 @@
 
 `flows.json` hiện là **bản snapshot xuất từ wireframe mẫu**, gồm giao diện Dashboard (`/dashboard`), trang Sign Up, Sign In và các ô hiển thị giả lập. Các biểu đồ, nút bấm và khung đăng nhập hiện chưa nối MQTT hay dịch vụ thật.
 
+**Bản Bảo đang triển khai:** `exports/bao-flows.json` là export **Current flow / Formatted** của tab `[Bảo] AgriGuard`, đã nối CB1 + NC6. Subscribe `agriguard/telemetry/dht11`, nhận `{ tempC, humPct, seq }`; kiểm tra dữ liệu, hiển thị giờ nhận và quá hạn 10s. NC6 có danh sách tối đa 10 cảnh báo, hysteresis và cooldown 600000ms; đường gửi Pushsafer tự động đã nối. Node `CB1 - Chờ cảm biến` chỉ khởi tạo dòng trạng thái, không tạo số đo hoặc gọi API. Các node thử dư đã bỏ. Import bản export này nếu chạy ở máy mới; không ghi đè wireframe gốc để tích hợp thay đồng đội.
+
+**Bằng chứng/giới hạn:** đã thử UI bằng mẫu an toàn và thấy cảnh báo quá hạn; đã gửi Pushsafer thành công lên iPhone đúng một lượt thử cuối. Chưa kiểm thử số đo từ ESP32 thật. Không bấm thử lại khi đường HTTP đang nối vì sẽ dùng quota. Cooldown dùng bộ nhớ context: mốc được giữ qua Deploy lại Function trong cùng tiến trình bằng `flow.nc6LastAlertAt`, nhưng không được bảo đảm sau khi khởi động lại Node-RED.
+
+**NC9 trong cùng bản export:** Firebase Authentication REST và Firestore REST dùng `FIREBASE_WEB_API_KEY` / `FIREBASE_PROJECT_ID` từ môi trường; không dùng Service Account. Có lỗi hiển thị trong form, chuyển trang riêng từng socket, nút đăng xuất trên thanh tiêu đề và mã khôi phục ngẫu nhiên lưu bằng `sessionStorage`. Server lưu bản băm mã trong `flow.nc9SavedSessions`, giữ liên kết socket ở `flow.nc9Sessions`; F5 không gia hạn phiên. Phiên tối đa khoảng 59 phút 30 giây, không tự refresh token; context bộ nhớ mất khi Node-RED restart. Giữ Include Client Data và Accept Client Data cho `ui-template` / `ui-control` để không phát mã phiên cho các trình duyệt khác. Không Debug mật khẩu, token hoặc toàn bộ session context. Điều hướng về Sign In không ngăn dữ liệu Dashboard mặc định broadcast; kiểm tra quyền trước lệnh thiết bị và bảo vệ dữ liệu phía server còn chờ tích hợp. Chi tiết ở [NC9](../docs/features/NC9.md).
+
 - **Node-RED Editor (`http://127.0.0.1:1880`):** nơi kéo nối node, viết JavaScript trong `Function node`, theo dõi `Debug` và bấm **Deploy** *(đây cũng là màn hình mở ra chỉ bài khi vấn đáp)*.
 - **Dashboard (`http://127.0.0.1:1880/dashboard`):** giao diện người dùng chạy trực tiếp từ gói `@flowfuse/node-red-dashboard` (`1.36.0`), không tách project frontend riêng.
 
