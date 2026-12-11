@@ -5,11 +5,16 @@
   "settings": {
     "C_Cpp.default.compilerPath": "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/toolchain-xtensa-esp-elf/bin/xtensa-esp32-elf-g++",
     "C_Cpp.default.cppStandard": "gnu++20",
+    "C_Cpp.default.compileCommands": [
+      "${workspaceFolder:AgriGuard}/firmware/compile_commands.json"
+    ],
     "C_Cpp.default.includePath": [
       "${workspaceFolder:AgriGuard}/firmware/include",
       "${workspaceFolder:AgriGuard}/firmware/src",
       "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/framework-arduinoespressif32/cores/esp32",
       "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/framework-arduinoespressif32/variants/esp32",
+      "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/framework-arduinoespressif32/libraries/WiFi/src",
+      "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/framework-arduinoespressif32/libraries/Network/src",
       "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/framework-arduinoespressif32-esp32-libs/dio_qspi/include",
       "${workspaceFolder:AgriGuard}/firmware/.pio/core/packages/framework-arduinoespressif32-esp32-libs/include/**"
     ],
