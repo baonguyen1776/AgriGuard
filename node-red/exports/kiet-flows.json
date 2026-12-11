@@ -480,7 +480,6 @@
             "68b122261012c479",
             "7f4c3f427272abce",
             "675616f8d3dcf948",
-            "9ee5aac71ede8d1d",
             "c43631a464260ba9"
         ],
         "x": 214,
@@ -514,7 +513,7 @@
             "d76f096a6c0a2978",
             "d4fb1fdd94e5ecac",
             "306f66339f2ce6c2",
-            "daa5c3905c0fb667"
+            "a5e12b87048d63c2"
         ],
         "x": 254,
         "y": 7479,
@@ -674,7 +673,7 @@
         "name": "message-input",
         "label": "Nhập câu hỏi rồi bấm Gửi",
         "order": 2,
-        "width": "10",
+        "width": "5",
         "height": "1",
         "topic": "chatbot-draft",
         "topicType": "str",
@@ -704,7 +703,7 @@
         "type": "ui-button",
         "z": "2018daf54cde9dc2",
         "g": "3f8df89096eef763",
-        "group": "0d0699571c141e97",
+        "group": "839a9780e86cce10",
         "name": "alert-btn",
         "label": "Cảnh báo",
         "order": 1,
@@ -748,7 +747,7 @@
         "name": "send-btn",
         "label": "Gửi",
         "order": 3,
-        "width": "2",
+        "width": "1",
         "height": "1",
         "emulateClick": false,
         "tooltip": "",
@@ -877,12 +876,12 @@
         "g": "efe562981e93d146",
         "group": "6161f9136513d254",
         "order": 1,
-        "width": "12",
+        "width": "4",
         "height": "2",
         "name": "roof-status",
-        "label": "Mái che — thử bằng Inject",
+        "label": "",
         "format": "{{msg.payload}}",
-        "layout": "row-spread",
+        "layout": "row-center",
         "style": false,
         "font": "",
         "fontSize": 16,
@@ -1031,10 +1030,10 @@
         "ui": "",
         "name": "wireframe-message-container",
         "order": 1,
-        "width": "12",
+        "width": "6",
         "height": "7",
         "head": "",
-        "format": "<template>\n  <div ref=\"messages\" class=\"chatbot-messages\" role=\"region\" aria-label=\"Hội thoại giám sát AgriGuard\" aria-live=\"polite\">\n    <p class=\"chatbot-help\">Chỉ hỏi đáp giám sát • Inject trực tiếp — dữ liệu mô phỏng • Không điều khiển thiết bị</p>\n    <div v-if=\"!chat.messages.length\" class=\"chat-bubble chat-bubble--bot\">Bạn muốn kiểm tra thông tin gì về nhà kính? Nhập câu hỏi bên dưới rồi bấm Gửi.</div>\n    <div v-for=\"(item, index) in chat.messages\" :key=\"index\" class=\"chat-bubble\" :class=\"item.role === 'user' ? 'chat-bubble--user' : 'chat-bubble--bot'\">\n      <strong>{{ item.role === 'user' ? 'Bạn' : 'AgriGuard' }}</strong>\n      <div class=\"chatbot-text\">{{ item.text }}</div>\n      <small>{{ formatTime(item.atMs) }}</small>\n    </div>\n    <p v-if=\"chat.busy\" role=\"status\">Đang xử lý câu hỏi…</p>\n    <p v-if=\"chat.notice\" role=\"status\">{{ chat.notice }}</p>\n  </div>\n</template>\n<script>\nexport default {\n  computed: {\n    chat() {\n      const p = this.msg && this.msg.payload;\n      return p && Array.isArray(p.messages) ? p : {messages:[], busy:false, notice:''};\n    }\n  },\n  watch: {\n    msg() { this.$nextTick(() => { const box = this.$refs.messages; if (box) box.scrollTop = box.scrollHeight; }); }\n  },\n  mounted() { this.send({topic:'chatbot-ready'}); },\n  methods: {\n    formatTime(value) {\n      return Number.isFinite(value) ? new Date(value).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh', hour12:false}) : '';\n    }\n  }\n}\n</script>\n<style>\n.chatbot-messages { box-sizing:border-box; min-height:260px; max-height:560px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:16px; border:1px solid #d1d5db; border-radius:6px; background:#f9fafb; color:#1f2937; }\n.chatbot-messages .chatbot-help { margin:0; font-size:0.85rem; }\n.chatbot-messages .chat-bubble { max-width:90%; padding:10px 14px; border-radius:12px; line-height:1.45; overflow-wrap:anywhere; }\n.chatbot-messages .chatbot-text { white-space:pre-wrap; }\n.chatbot-messages .chat-bubble--bot { align-self:flex-start; background:#f3f4f6; border:1px solid #e5e7eb; }\n.chatbot-messages .chat-bubble--user { align-self:flex-end; background:#dcfce7; border:1px solid #bbf7d0; }\n.chatbot-messages small { display:block; margin-top:6px; opacity:0.75; }\n</style>\n",
+        "format": "<template>\n  <div ref=\"messages\" class=\"chatbot-messages\" role=\"region\" aria-label=\"Hội thoại giám sát AgriGuard\" aria-live=\"polite\">\n    <div v-if=\"!chat.messages.length\" class=\"chat-bubble chat-bubble--bot\">Bạn muốn kiểm tra thông tin gì về nhà kính? Nhập câu hỏi bên dưới rồi bấm Gửi.</div>\n    <div v-for=\"(item, index) in chat.messages\" :key=\"index\" class=\"chat-bubble\" :class=\"item.role === 'user' ? 'chat-bubble--user' : 'chat-bubble--bot'\">\n      <strong>{{ item.role === 'user' ? 'Bạn' : 'AgriGuard' }}</strong>\n      <div class=\"chatbot-text\">{{ item.text }}</div>\n      <small>{{ formatTime(item.atMs) }}</small>\n    </div>\n    <p v-if=\"chat.busy\" role=\"status\">Đang xử lý câu hỏi…</p>\n    <p v-if=\"chat.notice\" role=\"status\">{{ chat.notice }}</p>\n  </div>\n</template>\n<script>\nexport default {\n  computed: {\n    chat() {\n      const p = this.msg && this.msg.payload;\n      return p && Array.isArray(p.messages) ? p : {messages:[], busy:false, notice:''};\n    }\n  },\n  watch: {\n    msg() { this.$nextTick(() => { const box = this.$refs.messages; if (box) box.scrollTop = box.scrollHeight; }); }\n  },\n  mounted() { this.send({topic:'chatbot-ready'}); },\n  methods: {\n    formatTime(value) {\n      return Number.isFinite(value) ? new Date(value).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh', hour12:false}) : '';\n    }\n  }\n}\n</script>\n<style>\n.chatbot-messages { box-sizing:border-box; min-height:260px; max-height:560px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:16px; border:1px solid #d1d5db; border-radius:6px; background:#f9fafb; color:#1f2937; }\n.chatbot-messages .chat-bubble { max-width:90%; padding:10px 14px; border-radius:12px; line-height:1.45; overflow-wrap:anywhere; }\n.chatbot-messages .chatbot-text { white-space:pre-wrap; }\n.chatbot-messages .chat-bubble--bot { align-self:flex-start; background:#f3f4f6; border:1px solid #e5e7eb; }\n.chatbot-messages .chat-bubble--user { align-self:flex-end; background:#dcfce7; border:1px solid #bbf7d0; }\n.chatbot-messages small { display:block; margin-top:6px; opacity:0.75; }\n</style>\n",
         "noerr": 0,
         "storeOutMessages": false,
         "passthru": false,
@@ -1080,7 +1079,7 @@
         "type": "ui-button",
         "z": "2018daf54cde9dc2",
         "g": "3f8df89096eef763",
-        "group": "0d0699571c141e97",
+        "group": "839a9780e86cce10",
         "name": "buzzer-off-btn",
         "label": "Dừng còi",
         "order": 2,
@@ -1157,7 +1156,7 @@
         "z": "2018daf54cde9dc2",
         "g": "3f8df89096eef763",
         "name": "buzzer-command",
-        "func": "const action = msg.payload;\n\nif (action !== \"ON\" && action !== \"OFF\") {\n    node.error(\"Lệnh còi phải là ON hoặc OFF\", msg);\n    return null;\n}\n\n// Output 1: message gửi MQTT.\nconst commandMsg = {\n    topic: \"dev-kiet/agriguard/cmd/buzzer\",\n    payload: {\n        action,\n        issuedAtMs: Date.now(),\n        ttlMs: 5000\n    }\n};\n\n// Output 2: thông báo chờ và khởi động timeout.\nconst pendingMsg = {\n    payload: \"Đang chờ trạng thái phản hồi…\"\n};\n\nreturn [commandMsg, pendingMsg];",
+        "func": "const action = msg.payload;\n\nif (action !== \"ON\" && action !== \"OFF\") {\n    node.error(\"Lệnh còi phải là ON hoặc OFF\", msg);\n    return null;\n}\n\n// Output 1: message gửi MQTT.\nconst commandMsg = {\n    topic: \"agriguard/cmd/buzzer\",\n    qos: \"0\",\n    retain: false,\n    payload: {\n        action,\n        issuedAtMs: Date.now(),\n        ttlMs: 5000\n    }\n};\n\n// Output 2: thông báo chờ và khởi động timeout.\nconst pendingMsg = {\n    payload: \"Đang chờ trạng thái phản hồi…\"\n};\n\nreturn [commandMsg, pendingMsg];",
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
@@ -1199,12 +1198,12 @@
         "type": "ui-text",
         "z": "2018daf54cde9dc2",
         "g": "192240f07eba55c7",
-        "group": "0d0699571c141e97",
+        "group": "839a9780e86cce10",
         "order": 3,
         "width": "12",
         "height": "1",
         "name": "buzzer-status",
-        "label": "Trạng thái còi — thử bằng Inject",
+        "label": "Trạng thái còi",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
         "style": false,
@@ -1224,7 +1223,7 @@
         "type": "ui-text",
         "z": "2018daf54cde9dc2",
         "g": "0c22bae89da171ce",
-        "group": "0d0699571c141e97",
+        "group": "839a9780e86cce10",
         "order": 4,
         "width": "12",
         "height": "1",
@@ -1249,7 +1248,7 @@
         "type": "ui-text",
         "z": "2018daf54cde9dc2",
         "g": "dc08213fc940fe23",
-        "group": "0d0699571c141e97",
+        "group": "839a9780e86cce10",
         "order": 5,
         "width": "12",
         "height": "1",
@@ -1274,7 +1273,7 @@
         "type": "ui-text",
         "z": "2018daf54cde9dc2",
         "g": "3ebced62fa6f2624",
-        "group": "0d0699571c141e97",
+        "group": "839a9780e86cce10",
         "order": 6,
         "width": "12",
         "height": "1",
@@ -1326,7 +1325,7 @@
         "z": "2018daf54cde9dc2",
         "g": "aecd8b9970719634",
         "name": "buzzer-status-section",
-        "info": "Chỉ chấp nhận topic trạng thái còi, ringing boolean và năm reason đã chốt: CMD_ACCEPTED, AUTO_OFF, CMD_EXPIRED, CMD_INVALID, TIME_NOT_SYNCED. Bỏ retained, lỗi cấu trúc và reason lạ; các gói này không cập nhật UI hoặc reset timeout. ringing luôn là trạng thái thật, kể cả khi từ chối lệnh. UI hiển thị nguyên nhân phản hồi. Contract chưa có mã đối chiếu nên phản hồi không chứng minh đã xử lý riêng lệnh mới nhất.",
+        "info": "CB2 firmware dùng agriguard/status/buzzer. Nhận CMD_ACCEPTED, AUTO_OFF, CMD_EXPIRED, CMD_INVALID, TIME_NOT_SYNCED và STATE_SYNC. STATE_SYNC cập nhật trạng thái/độ mới, không reset timeout chờ xác nhận lệnh. Bỏ retained và gói sai schema. Phản hồi chưa có commandId nên không đối chiếu được từng lần bấm đồng thời. Inject trạng thái vẫn dùng dev-kiet/ để tách khỏi thiết bị thật; đã disable publisher giả lập.",
         "x": 350,
         "y": 1580,
         "wires": []
@@ -1337,7 +1336,7 @@
         "z": "2018daf54cde9dc2",
         "g": "aecd8b9970719634",
         "name": "buzzer-status-in",
-        "topic": "dev-kiet/agriguard/status/buzzer",
+        "topic": "agriguard/status/buzzer",
         "qos": "0",
         "datatype": "utf8",
         "broker": "08dcd28ef8337939",
@@ -1376,7 +1375,7 @@
         "z": "2018daf54cde9dc2",
         "g": "aecd8b9970719634",
         "name": "buzzer-status-process",
-        "func": "// Không coi retained là phản hồi mới của thiết bị.\nif (msg.retain === true) return null;\nif (msg.topic !== \"dev-kiet/agriguard/status/buzzer\" &&\n    msg.topic !== \"agriguard/status/buzzer\") {\n    node.error(\"Sai topic trạng thái còi\", msg);\n    return null;\n}\nconst reasons = {\n    CMD_ACCEPTED: \"Đã nhận lệnh hợp lệ\",\n    AUTO_OFF: \"Còi tự tắt sau thời gian giới hạn\",\n    CMD_EXPIRED: \"Từ chối lệnh đã hết hạn\",\n    CMD_INVALID: \"Từ chối lệnh không hợp lệ\",\n    TIME_NOT_SYNCED: \"Từ chối bật còi: ESP32 chưa đồng bộ giờ\"\n};\nconst state = msg.payload;\nif (state === null || typeof state !== \"object\" || Array.isArray(state) ||\n    typeof state.ringing !== \"boolean\" || typeof state.reason !== \"string\" ||\n    !Object.prototype.hasOwnProperty.call(reasons, state.reason)) {\n    node.error(\"Trạng thái còi sai ringing hoặc reason ngoài hợp đồng\", msg);\n    return null;\n}\n// ringing phản ánh trạng thái thực, kể cả khi thiết bị từ chối lệnh.\n// Không suy diễn ringing từ reason, không đổi payload dành cho NC4.\ndelete msg._client;\nmsg.receivedAtMs = Date.now();\nmsg.buzzerText = state.ringing ? \"Đang kêu\" : \"Đã tắt\";\nreturn [msg,\n    {payload: \"Vừa nhận trạng thái mới\"},\n    {payload: reasons[state.reason] + \" (\" + state.reason + \")\", reset: true}\n];",
+        "func": "// Không coi retained là phản hồi mới của thiết bị.\nif (msg.retain === true) return null;\nif (msg.topic !== \"dev-kiet/agriguard/status/buzzer\" &&\n    msg.topic !== \"agriguard/status/buzzer\") {\n    node.error(\"Sai topic trạng thái còi\", msg);\n    return null;\n}\nconst reasons = {\n    STATE_SYNC: \"Trạng thái định kỳ từ ESP32\",\n    CMD_ACCEPTED: \"Đã nhận lệnh hợp lệ\",\n    AUTO_OFF: \"Còi tự tắt sau thời gian giới hạn\",\n    CMD_EXPIRED: \"Từ chối lệnh đã hết hạn\",\n    CMD_INVALID: \"Từ chối lệnh không hợp lệ\",\n    TIME_NOT_SYNCED: \"Từ chối bật còi: ESP32 chưa đồng bộ giờ\"\n};\nconst state = msg.payload;\nif (state === null || typeof state !== \"object\" || Array.isArray(state) ||\n    typeof state.ringing !== \"boolean\" || typeof state.reason !== \"string\" ||\n    !Object.prototype.hasOwnProperty.call(reasons, state.reason)) {\n    node.error(\"Trạng thái còi sai ringing hoặc reason ngoài hợp đồng\", msg);\n    return null;\n}\n// ringing phản ánh trạng thái thực, kể cả khi thiết bị từ chối lệnh.\n// Không suy diễn ringing từ reason, không đổi payload dành cho NC4.\ndelete msg._client;\nmsg.receivedAtMs = Date.now();\nmsg.buzzerText = state.ringing ? \"Đang kêu\" : \"Đã tắt\";\nreturn [msg,\n    {payload: \"Vừa nhận trạng thái mới\"},\n    state.reason === \"STATE_SYNC\" ? null :\n    {payload: reasons[state.reason] + \" (\" + state.reason + \")\", reset: true}\n];",
         "outputs": 3,
         "timeout": 0,
         "noerr": 0,
@@ -1569,7 +1568,7 @@
         "z": "2018daf54cde9dc2",
         "g": "a232a3120ec801f5",
         "name": "buzzer-test-section",
-        "info": "Thử thủ công qua MQTT dev-kiet/; không nối tự động từ lệnh sang phản hồi và không chứng minh còi thật hoạt động. Các Inject không tự chạy, không lặp. buzzer-test-invalid-json cố ý bỏ qua JSON serializer để thử Catch. Vô hiệu hóa các Inject này trước khi tích hợp ESP32 thật.\nCác Inject không tên phía dưới lần lượt: AUTO_OFF, CMD_EXPIRED (ringing=true), CMD_INVALID (ringing=true), TIME_NOT_SYNCED, WRONG_REASON. Bốn reason hợp lệ phải hiện đúng nguyên nhân; hai gói từ chối có ringing=true vẫn hiện Đang kêu. WRONG_REASON phải đến buzzer-error-debug và không reset bộ đếm. Tất cả chỉ là gói trạng thái giả lập, không mô phỏng xử lý lệnh của ESP32.",
+        "info": "Thử thủ công qua MQTT dev-kiet/; không nối tự động từ lệnh sang phản hồi và không chứng minh còi thật hoạt động. Các Inject không tự chạy, không lặp. buzzer-test-invalid-json cố ý bỏ qua JSON serializer để thử Catch. Vô hiệu hóa các Inject này trước khi tích hợp ESP32 thật.\nCác Inject không tên phía dưới lần lượt: AUTO_OFF, CMD_EXPIRED (ringing=true), CMD_INVALID (ringing=true), TIME_NOT_SYNCED, WRONG_REASON. Bốn reason hợp lệ phải hiện đúng nguyên nhân; hai gói từ chối có ringing=true vẫn hiện Đang kêu. WRONG_REASON phải đến buzzer-error-debug và không reset bộ đếm. Tất cả chỉ là gói trạng thái giả lập, không mô phỏng xử lý lệnh của ESP32.\nTÍCH HỢP FIRMWARE CB2: publisher buzzer-test-status-out đã Disable để không trộn phản hồi giả với trạng thái mạch. Khi test UI độc lập, chỉ bật lại node này và chuyển buzzer-status-in về dev-kiet/agriguard/status/buzzer. Luôn trả lại cấu hình thật trước demo.",
         "x": 350,
         "y": 3370,
         "wires": []
@@ -1668,7 +1667,8 @@
         "broker": "08dcd28ef8337939",
         "x": 1450,
         "y": 3670,
-        "wires": []
+        "wires": [],
+        "d": true
     },
     {
         "id": "01052f350471e6d0",
@@ -1842,7 +1842,7 @@
         "once": true,
         "onceDelay": 0.1,
         "topic": "",
-        "payload": "Chưa có dữ liệu mái / chưa xác nhận",
+        "payload": "Chưa có dữ liệu mái",
         "payloadType": "str",
         "x": 1450,
         "y": 4470,
@@ -2926,33 +2926,9 @@
         "y": 7260,
         "wires": [
             [
-                "9ee5aac71ede8d1d",
                 "c43631a464260ba9"
             ]
         ]
-    },
-    {
-        "id": "9ee5aac71ede8d1d",
-        "type": "ui-text",
-        "z": "2018daf54cde9dc2",
-        "g": "8e340beb51b945a8",
-        "group": "0293aa18053e2ecf",
-        "order": 4,
-        "width": "12",
-        "height": "3",
-        "name": "chatbot-sample-preview",
-        "label": "Mẫu đối chiếu (bấm chatbot-test-preview để cập nhật)",
-        "format": "{{msg.payload}}",
-        "layout": "col-center",
-        "style": false,
-        "font": "",
-        "fontSize": 14,
-        "color": "#1f2937",
-        "wrapText": true,
-        "className": "",
-        "x": 2000,
-        "y": 7230,
-        "wires": []
     },
     {
         "id": "c43631a464260ba9",
@@ -3019,32 +2995,9 @@
         "y": 7820,
         "wires": [
             [
-                "daa5c3905c0fb667"
+                "a5e12b87048d63c2"
             ]
         ]
-    },
-    {
-        "id": "daa5c3905c0fb667",
-        "type": "ui-text",
-        "z": "2018daf54cde9dc2",
-        "g": "0129ebc5980f97e2",
-        "group": "0293aa18053e2ecf",
-        "order": 5,
-        "width": "12",
-        "height": "1",
-        "name": "chatbot-test-mode-status",
-        "label": "Chế độ",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 14,
-        "color": "#1f2937",
-        "wrapText": true,
-        "className": "",
-        "x": 1500,
-        "y": 7820,
-        "wires": []
     },
     {
         "id": "4176988a7c868fce",
@@ -3843,10 +3796,10 @@
         "tab": ""
     },
     {
-        "id": "0d0699571c141e97",
+        "id": "839a9780e86cce10",
         "type": "ui-group",
         "name": "Điều khiển còi",
-        "page": "ef15059393400ac1",
+        "page": "6c5447ce1bc52b7c",
         "width": "12",
         "height": 1,
         "order": 4,
@@ -3968,7 +3921,11 @@
         "willPayload": "",
         "willMsg": {},
         "userProps": "",
-        "sessionExpiry": ""
+        "sessionExpiry": "",
+        "credentials": {
+            "user": "${MQTT_USERNAME}",
+            "password": "${MQTT_PASSWORD}"
+        }
     },
     {
         "id": "6c5447ce1bc52b7c",
@@ -4073,7 +4030,9 @@
         "includeClientData": true,
         "acceptsClientConfig": [
             "ui-notification",
-            "ui-control"
+            "ui-control",
+            "ui-template",
+            "ui-text-input"
         ],
         "showPathInSidebar": false,
         "headerContent": "page",
@@ -4110,5 +4069,31 @@
         "modules": {
             "@flowfuse/node-red-dashboard": "1.36.0"
         }
+    },
+    {
+        "id": "17654f64bf974f91",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.36.0"
+        }
+    },
+    {
+        "id": "a5e12b87048d63c2",
+        "type": "debug",
+        "z": "2018daf54cde9dc2",
+        "g": "0129ebc5980f97e2",
+        "name": "chatbot-test-mode-debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1500,
+        "y": 7820,
+        "wires": []
     }
 ]
