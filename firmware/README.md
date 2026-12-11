@@ -1,6 +1,6 @@
 # Firmware ESP32 — Kiến trúc OOP phân tầng
 
-Đây là khung mã nguồn (scaffold) C++/Arduino trên PlatformIO cho mạch **Vietduino ESP32**. Mọi lớp đều mới ở dạng khung sườn (stub) để từng thành viên tự triển khai phần mình phụ trách, chưa kết nối linh kiện thật.
+Mã C++/Arduino trên PlatformIO cho mạch **Vietduino ESP32**. Nhánh **CB1** đã có đọc DHT11, đóng gói telemetry và giao tiếp Wi-Fi/MQTT TLS. Các lớp **CB2/NC1 của Kiệt vẫn có TODO**, không thuộc phạm vi hoàn thiện CB1/NC6. Chưa xác nhận đọc, kết nối mạng hoặc chạy trên linh kiện thật.
 
 ## 1. Cấu trúc thư mục chuẩn OOP & chống xung đột Git
 
@@ -53,4 +53,31 @@ firmware/
 ~/.platformio/penv/bin/pio run -d firmware
 ```
 
-> **Lưu ý an toàn phần cứng:** Các chân GPIO trong `AppConfig.h` đang để `-1` (chưa kích hoạt). Trước khi nạp lên mạch thật, phải đối chiếu đúng sơ đồ chân Vietduino ESP32, mức điện áp (3.3V / 5V) và hành trình cơ khí của mái che.
+> **Lưu ý an toàn phần cứng:** CB1 đang dùng `kDhtPin = 14` theo Bảo xác nhận; chân còi, servo và mưa vẫn là `-1` (chưa kích hoạt). Không gán thiết bị khác trùng GPIO14. Trước khi nạp, đối chiếu đúng board Vietduino ESP32, điện áp và sơ đồ chân thực tế; `esp32dev` là profile dự kiến, không phải xác nhận board đã đúng.
+
+## 5. Chuẩn bị riêng cho CB1 + NC6 trước khi nạp
+
+1. **Cấu hình cục bộ:** dùng `include/Secrets.example.h` làm mẫu để đối chiếu `include/Secrets.h` của chính mình. Không ghi đè cấu hình đã có hoặc gửi/chụp giá trị thật. Firmware không đọc được `node-red/.env`.
+2. **Wi-Fi:** điền SSID/mật khẩu của mạng mà ESP32 sẽ dùng (ESP32 cổ điển cần Wi-Fi 2.4GHz), cùng host MQTT, username/password, cổng TLS `8883`. Client ID ESP32 phải khác Node-RED (`agriguard-esp32-main` so với `agriguard-nodered-bao`).
+3. **TLS:** tải đúng CA từ Overview của deployment EMQX rồi đặt PEM trong `Secrets::kMqttRootCa` theo mẫu. Nếu CA/cấu hình thiếu, firmware từ chối khởi động mạng thay vì bỏ xác minh chứng chỉ. Đồng hồ phải đồng bộ trước khi bắt tay TLS.
+4. **DHT11 MKE-S14:** chân **SIG → GPIO14**, **GND → GND chung**; kiểm tra nhãn nguồn và điện áp theo đúng module/shield trước khi cắm. Không suy diễn nguồn của module từ thông số cảm biến DHT11 rời. [Trang MKE-S14](https://hshop.vn/cam-bien-do-am-nhiet-do-mke-s14-dht11-temperature-humidity-sensor) ghi nguồn module 5VDC và giao tiếp TTL3.3/5V; không đưa tín hiệu 5V trực tiếp vào GPIO ESP32 nếu chưa xác nhận mức logic.
+5. **Hợp đồng:** firmware gửi `agriguard/telemetry/dht11`, JSON `{ "tempC": 30.5, "humPct": 72, "seq": 1 }`, không retain. Node-RED phải subscribe đúng topic này, không phải topic thử cũ `bao/dht11`.
+6. **Node-RED:** khởi động bằng `cd node-red && npm start`, import bản export của Bảo nếu cần; xác nhận nhánh CB1 → NC6 → danh sách Dashboard. Kiểm tra trạng thái nối/tạm ngắt của HTTP Pushsafer trước khi chạy dữ liệu thật; bật gửi tự động chỉ khi chủ động chấp nhận sử dụng quota.
+
+### Kiểm tra trên phần cứng sau khi đã xác nhận cấu hình và dây
+
+```bash
+~/.platformio/penv/bin/pio run -d firmware -t upload
+~/.platformio/penv/bin/pio device monitor -d firmware -b 115200
+```
+
+- Nạp chỉ sau khi chọn đúng cổng USB/board; các lệnh trên chưa được thực hiện trên thiết bị trong giai đoạn kiểm tra phần mềm.
+- DHT gửi bản tin hợp lệ mỗi khoảng 2 giây; Dashboard hiện nhiệt/ẩm và cập nhật thời gian nhận. Mạng mất thì không xếp hàng phát lại số đo cũ như số đo mới.
+- Rút tín hiệu DHT hoặc ngắt ESP32: sau hơn 10 giây từ mẫu hợp lệ cuối, UI phải hiện dữ liệu quá hạn. Cắm lại và xác nhận UI hồi phục.
+- NC6 chỉ gọi Pushsafer khi đường HTTP được nối và qua được cooldown; không cần thử gửi thật lặp lại vì đã xác nhận iPhone nhận trong kiểm tra luồng mẫu.
+
+### Giới hạn xác nhận
+
+Build và kiểm thử offline không xác nhận SSID/mật khẩu/CA thật đúng, thiết bị đã được cấp quyền broker, Wi-Fi tại lớp có hoạt động hay cảm biến đấu đúng chân. `Secrets.h` tồn tại cũng không phải bằng chứng cấu hình hợp lệ. CB2/NC1 và các chức năng NC4/NC5/NC8/NC9 không được tuyên bố hoàn thiện bởi phần bàn giao CB1/NC6 này.
+
+Nguồn kỹ thuật: [EMQX ESP32 TLS](https://docs.emqx.com/en/cloud/latest/connect_to_deployments/esp32.html), [PubSubClient API](https://pubsubclient.knolleary.net/api).
