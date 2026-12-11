@@ -2,6 +2,9 @@
 
 #include "AppConfig.h"
 
+#include <math.h>
+#include <stdio.h>
+
 AgriGuardApp::AgriGuardApp(Print& log)
     : log_(log),
       dhtSensor_(AppConfig::Pins::kDhtPin, AppConfig::Timing::kDhtReadIntervalMs),
@@ -26,7 +29,7 @@ void AgriGuardApp::begin() {
     roofController_.begin();
     mqtt_.begin(&AgriGuardApp::onMqttMessage, this);
 
-    log_.println("AgriGuard OOP scaffold started; verify pins & Secrets.h before hardware run.");
+    log_.println("AgriGuard started; DHT telemetry requires valid Wi-Fi/MQTT/CA configuration.");
 }
 
 void AgriGuardApp::update() {
@@ -36,7 +39,18 @@ void AgriGuardApp::update() {
 
     // CB1 (Bảo): Đọc DHT11 mỗi 2s -> đóng gói JSON gửi MQTT
     if (dhtSensor_.poll(nowMs) && dhtSensor_.latest().valid) {
-        // TODO (Bảo - CB1): Format JSON từ `dhtSensor_.latest()` và gọi `mqtt_.publishJson(...)`
+        const DhtReading& reading = dhtSensor_.latest();
+        if (isfinite(reading.temp) && isfinite(reading.hum)) {
+            char payload[128];
+            const int length = snprintf(payload, sizeof(payload),
+                                        "{\"tempC\":%.1f,\"humPct\":%.1f,\"seq\":%lu}",
+                                        static_cast<double>(reading.temp),
+                                        static_cast<double>(reading.hum),
+                                        static_cast<unsigned long>(reading.seq));
+            if (length > 0 && static_cast<size_t>(length) < sizeof(payload)) {
+                mqtt_.publishJson(AppConfig::Topics::kTelemetryDht, payload);
+            }
+        }
     }
 
     // NC1 (Kiệt): Kiểm tra mưa/khô tự động đóng/mở mái -> nếu đổi trạng thái thì báo MQTT
