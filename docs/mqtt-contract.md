@@ -1,6 +1,6 @@
-# Hợp đồng giao tiếp MQTT (Bản dự thảo chờ nhóm chốt)
+# Hợp đồng giao tiếp MQTT
 
-Trước khi bắt tay viết code cho từng nhánh, **Bảo và Kiệt** rà soát và chốt chính thức các thông số dưới đây để cả Firmware C++ (`include/AppConfig.h`) lẫn các Tab Node-RED khớp nhau 100%.
+**CB1/NC6:** thống nhất topic tích hợp `agriguard/telemetry/dht11` và payload `tempC`, `humPct`, `seq` giữa firmware (`include/AppConfig.h`) và tab `[Bảo] AgriGuard`. Các hợp đồng CB2/NC1 bên dưới vẫn cần Kiệt xác nhận khi tích hợp; tài liệu này không tuyên bố các nhánh đó đã hoàn thiện.
 
 ## 1. Quy ước kết nối & Client ID
 
@@ -10,7 +10,7 @@ Trước khi bắt tay viết code cho từng nhánh, **Bảo và Kiệt** rà s
   - Node-RED máy Bảo: `agriguard-nodered-bao`
   - Node-RED máy Kiệt: `agriguard-nodered-kiet`
 
-## 2. Bảng Topic & Cấu trúc JSON dự kiến
+## 2. Bảng Topic & Cấu trúc JSON
 
 | Topic | Chiều truyền | Chức năng liên quan | Mẫu Payload JSON dự kiến | Ghi chú nghiệp vụ |
 | --- | --- | --- | --- | --- |
@@ -20,3 +20,11 @@ Trước khi bắt tay viết code cho từng nhánh, **Bảo và Kiệt** rà s
 | `agriguard/status/roof` | ESP32 → Node-RED | `NC1`, `NC4`, `NC8` | `{"state": "CLOSED", "commandedAngleDeg": 0, "isWet": true}` | Phản ánh góc đã ra lệnh tại ESP32 khi mưa ≥ 0.5s hoặc khô ≥ 30s |
 
 > **Lưu ý:** Khi đang thử nghiệm riêng ở nhà bằng node `Inject`, có thể thêm tiền tố `dev-bao/` hoặc `dev-kiet/` vào trước topic để không làm nhiễu máy của đồng đội.
+
+## 3. Quy tắc CB1/NC6 đang áp dụng
+
+- DHT11 được đọc mỗi 2 giây; chỉ gửi số đo hợp lệ, không gửi lại số đo cũ thay cho lỗi đọc mới.
+- Firmware xuất `tempC`/`humPct` dạng số hữu hạn và `seq` dạng số nguyên. Node-RED gắn `msg.receivedAt` theo thời điểm nhận, không dùng `millis()` trên ESP32 làm thời gian lịch.
+- Telemetry không `retain`; ngắt nguồn hoặc rút DHT phải dẫn tới báo quá hạn **sau 10 giây** kể từ bản tin hợp lệ cuối.
+- MQTT TLS cần kiểm tra CA và đồng hồ hệ thống đúng. Không dùng `setInsecure()` để bỏ kiểm tra chứng chỉ.
+- NC6 dùng ngưỡng mặc định `<15°C`, `>35°C`, `<40%`, `>85%`, có hysteresis và cooldown 10 phút. Mốc `lastAlertAt` trong node context có dự phòng `flow.nc6LastAlertAt`, giúp giữ khóa khi Function được deploy lại trong cùng tiến trình. Context bộ nhớ vẫn mất khi Node-RED khởi động lại; không coi đây là bảo đảm quota qua mọi lần restart. Không nối luồng mô phỏng vào đường Pushsafer thật nếu chưa chủ động cho phép tiêu hao quota.
