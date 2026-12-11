@@ -11,9 +11,10 @@ constexpr unsigned long kSerialBaud = 115200UL;
 constexpr unsigned long kLoopDelayMs = 10UL;
 
 namespace Pins {
-constexpr int kDhtPin = -1;     // Draft CAD: IO23 (Bảo xác nhận thực tế trước khi gán)
+constexpr int kDhtPin = 17;     // Draft CAD: IO23 (Bảo xác nhận thực tế trước khi gán)
 constexpr int kBuzzerPin = 25;  // Draft CAD: IO25 (Kiệt xác nhận thực tế trước khi gán)
 constexpr int kServoPin = 26;   // Draft CAD: IO26 (Kiệt xác nhận thực tế trước khi gán)
+constexpr int kServo2Pin = 14;  // Servo 2 test/dual-servo: IO14 (xác nhận thực tế trên Vietduino ESP32)
 constexpr int kRainDoPin = 27;  // Draft CAD: IO27 (Kiệt xác nhận thực tế trước khi gán)
 }  // namespace Pins
 
