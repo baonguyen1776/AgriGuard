@@ -4,7 +4,7 @@
         "type": "tab",
         "label": "[Kiet] Dev Simulator",
         "disabled": false,
-        "info": "Các group CB2, NC1, NC8 có group con theo nhánh xử lý. Đọc trái → phải. Link Out/In có tên nguồn/đích thay dây dài giữa các nhánh; bấm Link để lần theo kết nối. Không đổi code Function hoặc cấu hình Dashboard/MQTT.\n\n Inject trực tiếp + Gemini API. Dashboard: /dashboard/kiet-dashboard.\n\nDữ liệu: chatbot-test-dht11 / hot, roof-closed / open → chatbot-context. Nhận hợp lệ mới cập nhật timestamp; STALE khi quá 10s. Lịch sử cục bộ tối đa 2400 gói trong 1 giờ, reset khi module khởi tạo lại. Preview bấm thủ công, không tự cập nhật. MQTT và ThingSpeak Disable, để giai đoạn sau; chưa chốt field mapping.\n\nChat: message-input (Enter chỉ cập nhật draft) + send-btn → chatbot-session → chatbot-snapshot → chatbot-request → chatbot-http → chatbot-response → session → UI. Giữ nguyên ID widget gốc. Không có đường chat → MQTT Out. Câu hỏi <=1000 ký tự; 1 pending/socket; 20 tin/100 phiên/30 phút không hoạt động. Socket mới là phiên mới; đây không phải xác thực NC9.\n\nCấu hình: GEMINI_API_KEY và GEMINI_MODEL lấy qua env.get. HTTP 30s, watchdog chủ động 35s, không retry. Phản hồi muộn/trùng bị bỏ. Không log headers/key/raw error.\n\nManual test: xem docs/features/NC8.md. chatbot-mode-* chọn lỗi giả lập không gọi cloud, chatbot-mode-live quay lại Gemini thật; Deploy module test-mode reset về live. Không có phản hồi thành công giả. Preview và dataNote luôn ghi nguồn Inject mô phỏng. Chưa tự xác nhận gọi cloud thật khi chưa có cấu hình tài khoản.\n",
+        "info": "Các group CB2, NC1, NC8 có group con theo nhánh xử lý. Đọc trái → phải. Link Out/In có tên nguồn/đích thay dây dài giữa các nhánh; bấm Link để lần theo kết nối. Không đổi code Function hoặc cấu hình Dashboard/MQTT.\n\n Inject trực tiếp + Gemini API. Dashboard: /dashboard/kiet-dashboard.\n\nDữ liệu: chatbot-test-dht11 / hot, roof-closed / open → chatbot-context. Nhận hợp lệ mới cập nhật timestamp; STALE khi quá 10s. Lịch sử cục bộ tối đa 2400 gói trong 1 giờ, reset khi module khởi tạo lại. Preview bấm thủ công, không tự cập nhật. MQTT và ThingSpeak Disable, để giai đoạn sau; chưa chốt field mapping.\n\nChat: message-input (Enter chỉ cập nhật draft) + send-btn → chatbot-session → chatbot-snapshot → chatbot-request → chatbot-http → chatbot-response → session → UI. Giữ nguyên ID widget gốc. Không có đường chat → MQTT Out. Câu hỏi <=1000 ký tự; 1 pending/socket; 20 tin/100 phiên/30 phút không hoạt động. Socket mới là phiên mới; đây không phải xác thực NC9.\n\nCấu hình: GEMINI_API_KEY và GEMINI_MODEL lấy qua env.get. HTTP 30s, watchdog chủ động 35s, không retry. Phản hồi muộn/trùng bị bỏ. Không log headers/key/raw error.\n\nManual test: xem docs/features/NC8.md. chatbot-mode-* chọn lỗi giả lập không gọi cloud, chatbot-mode-live quay lại Gemini thật; Deploy module test-mode reset về live. Không có phản hồi thành công giả. Preview và dataNote luôn ghi nguồn Inject mô phỏng. Chưa tự xác nhận gọi cloud thật khi chưa có cấu hình tài khoản.\n\nNC4: group NC4.1–4 trong tab này. Mapping channel: field1 Temperature; field2 Humidity; field3 Rain Detected (1/0); field4 Roof Status (CLOSED=1, OPEN=0); field5 Buzzer Status (1/0). NC4_WRITE_ENABLED=false mặc định, NC4_DATA_SOURCE=mqtt/simulator. Chi tiết cấu hình và kiểm thử: docs/nc4-setup.md.\n",
         "env": []
     },
     {
@@ -3770,6 +3770,1050 @@
         "x": 1570,
         "y": 6070,
         "wires": []
+    },
+    {
+        "id": "5a9288ead3661fec",
+        "type": "group",
+        "z": "2018daf54cde9dc2",
+        "name": "NC4 — LƯU LỊCH SỬ THINGSPEAK",
+        "style": {
+            "label": true,
+            "stroke": "#b45309",
+            "fill": "#fff7ed",
+            "fill-opacity": "0.5",
+            "color": "#7c2d12"
+        },
+        "nodes": [
+            "24aaab926af94a32",
+            "ed37cd4be44f4547",
+            "c8d1da2263201291",
+            "49cafcdfa48b7a6e"
+        ],
+        "x": 180,
+        "y": 9240,
+        "w": 1360,
+        "h": 2280
+    },
+    {
+        "id": "24aaab926af94a32",
+        "type": "group",
+        "z": "2018daf54cde9dc2",
+        "g": "5a9288ead3661fec",
+        "name": "NC4.1 — MQTT / chuẩn hóa",
+        "style": {
+            "label": true,
+            "stroke": "#b45309",
+            "fill": "#fff7ed",
+            "fill-opacity": "0.5",
+            "color": "#7c2d12"
+        },
+        "nodes": [
+            "b0f5750078244897",
+            "a0cdb390f95d8ed5",
+            "d318f569c955aace",
+            "cb34444b225750e9",
+            "235327c5218df6b5",
+            "b3e368292ebdcd03",
+            "b21ae31ee6e05a18",
+            "abe94e537f3142e4"
+        ],
+        "x": 210,
+        "y": 9270,
+        "w": 1100,
+        "h": 410
+    },
+    {
+        "id": "ed37cd4be44f4547",
+        "type": "group",
+        "z": "2018daf54cde9dc2",
+        "g": "5a9288ead3661fec",
+        "name": "NC4.2 — Hàng đợi RAM / nhịp ghi / giám sát",
+        "style": {
+            "label": true,
+            "stroke": "#b45309",
+            "fill": "#fff7ed",
+            "fill-opacity": "0.5",
+            "color": "#7c2d12"
+        },
+        "nodes": [
+            "853316e1acba0024",
+            "565890101dcf2deb",
+            "975d2a9d09818c26",
+            "0efb453269de6651",
+            "79d3e360c97a0bae",
+            "d2eb95fbb4feb66e",
+            "55f07f8201d1bd2c"
+        ],
+        "x": 210,
+        "y": 9710,
+        "w": 1140,
+        "h": 370
+    },
+    {
+        "id": "c8d1da2263201291",
+        "type": "group",
+        "z": "2018daf54cde9dc2",
+        "g": "5a9288ead3661fec",
+        "name": "NC4.3 — ThingSpeak HTTP / mock lỗi",
+        "style": {
+            "label": true,
+            "stroke": "#b45309",
+            "fill": "#fff7ed",
+            "fill-opacity": "0.5",
+            "color": "#7c2d12"
+        },
+        "nodes": [
+            "edfdb927ee37705c",
+            "eda6e1af15c84137",
+            "5c8a686effc87251",
+            "5b14f637bb5e754d",
+            "ff9df3019b8780c9",
+            "d77a8977b54516e2",
+            "372de1352b6a3c4a",
+            "872365fa306f7f01",
+            "19f1a46e40da3c86",
+            "463f82888bdab7af",
+            "cf31f1fc07682521",
+            "c169c0c7eaeeabc3",
+            "56e625ae1922f65a",
+            "d6a95d252dce6a35",
+            "05ed3bb24d563d80"
+        ],
+        "x": 210,
+        "y": 10110,
+        "w": 1300,
+        "h": 770
+    },
+    {
+        "id": "49cafcdfa48b7a6e",
+        "type": "group",
+        "z": "2018daf54cde9dc2",
+        "g": "5a9288ead3661fec",
+        "name": "NC4.4 — Inject không cần ESP32",
+        "style": {
+            "label": true,
+            "stroke": "#b45309",
+            "fill": "#fff7ed",
+            "fill-opacity": "0.5",
+            "color": "#7c2d12"
+        },
+        "nodes": [
+            "4c640b5ab9facf6b",
+            "6722d12d361c1876",
+            "f6883b27a37c97bb",
+            "51b7c1af69d5059a",
+            "1bb47934617e3705",
+            "641f161b7943887d",
+            "e4a8e25e01c92e70",
+            "6d708c39fd8f1b06",
+            "58c1907c7bfc055c"
+        ],
+        "x": 210,
+        "y": 10930,
+        "w": 800,
+        "h": 560
+    },
+    {
+        "id": "b0f5750078244897",
+        "type": "comment",
+        "z": "2018daf54cde9dc2",
+        "g": "24aaab926af94a32",
+        "name": "NC4: MQTT → RAM queue → ThingSpeak (DRY_RUN mặc định)",
+        "x": 520,
+        "y": 9320,
+        "wires": [],
+        "info": "Xem docs/nc4-setup.md và docs/features/NC4.md. Một máy ghi cloud. Field 1 nhiệt độ, 2 độ ẩm, 3 mưa (1/0), 4 mái (đóng 1/mở 0), 5 còi (1/0). Timestamp nhận nằm trong status; không có dữ liệu thì bỏ trống field."
+    },
+    {
+        "id": "a0cdb390f95d8ed5",
+        "type": "mqtt in",
+        "z": "2018daf54cde9dc2",
+        "g": "24aaab926af94a32",
+        "name": "nc4-dht11-in",
+        "x": 360,
+        "y": 9400,
+        "wires": [
+            [
+                "235327c5218df6b5"
+            ]
+        ],
+        "topic": "agriguard/telemetry/dht11",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "08dcd28ef8337939",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0
+    },
+    {
+        "id": "d318f569c955aace",
+        "type": "mqtt in",
+        "z": "2018daf54cde9dc2",
+        "g": "24aaab926af94a32",
+        "name": "nc4-roof-in",
+        "x": 360,
+        "y": 9480,
+        "wires": [
+            [
+                "235327c5218df6b5"
+            ]
+        ],
+        "topic": "agriguard/status/roof",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "08dcd28ef8337939",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0
+    },
+    {
+        "id": "cb34444b225750e9",
+        "type": "mqtt in",
+        "z": "2018daf54cde9dc2",
+        "g": "24aaab926af94a32",
+        "name": "nc4-buzzer-in",
+        "x": 360,
+        "y": 9560,
+        "wires": [
+            [
+                "235327c5218df6b5"
+            ]
+        ],
+        "topic": "agriguard/status/buzzer",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "08dcd28ef8337939",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0
+    },
+    {
+        "id": "235327c5218df6b5",
+        "type": "function",
+        "z": "2018daf54cde9dc2",
+        "g": "24aaab926af94a32",
+        "name": "nc4-normalize",
+        "x": 780,
+        "y": 9480,
+        "wires": [
+            [
+                "b3e368292ebdcd03"
+            ],
+            [
+                "b21ae31ee6e05a18"
+            ]
+        ],
+        "func": "// Accept only the configured source; Inject never publishes device commands.\nconst source = String(env.get(\"NC4_DATA_SOURCE\") || \"mqtt\").trim().toLowerCase();\nif (source !== \"mqtt\" && source !== \"simulator\") {\n    node.status({fill:\"red\", shape:\"ring\", text:\"Sai NC4_DATA_SOURCE\"});\n    return null;\n}\nif (msg.retain === true) return null;\nconst prefix = source === \"simulator\" ? \"dev-kiet/\" : \"\";\nconst kinds = {\n    [prefix + \"agriguard/telemetry/dht11\"]:\"measurement\",\n    [prefix + \"agriguard/status/roof\"]:\"roof\",\n    [prefix + \"agriguard/status/buzzer\"]:\"buzzer\"\n};\nconst kind = kinds[msg.topic];\nif (!kind) return null;\nlet p = msg.payload;\ntry { if (typeof p === \"string\") p = JSON.parse(p); } catch (_) { p = null; }\nlet value;\nif (p && typeof p === \"object\" && !Array.isArray(p)) {\n    if (kind === \"measurement\" && Number.isFinite(p.tempC) && p.tempC >= -40 && p.tempC <= 80 &&\n        Number.isFinite(p.humPct) && p.humPct >= 0 && p.humPct <= 100 && Number.isSafeInteger(p.seq) && p.seq >= 0) {\n        value = {tempC:p.tempC, humPct:p.humPct, seq:p.seq};\n    } else if (kind === \"roof\" && typeof p.isWet === \"boolean\" &&\n        ((p.state === \"CLOSED\" && p.commandedAngleDeg === 0) || (p.state === \"OPEN\" && p.commandedAngleDeg === 50))) {\n        value = {state:p.state, commandedAngleDeg:p.commandedAngleDeg, isWet:p.isWet};\n    } else if (kind === \"buzzer\" && typeof p.ringing === \"boolean\" &&\n        [\"CMD_ACCEPTED\", \"CMD_EXPIRED\", \"CMD_INVALID\", \"TIME_NOT_SYNCED\", \"AUTO_OFF\", \"STATE_SYNC\"].includes(p.reason)) {\n        value = {ringing:p.ringing, reason:p.reason};\n    }\n}\nif (!value) {\n    node.status({fill:\"yellow\", shape:\"ring\", text:\"Bỏ qua payload sai \" + kind});\n    return [null, {payload:{status:\"INVALID_PAYLOAD\", kind, source}}];\n}\nnode.status({fill:\"green\", shape:\"dot\", text:kind + \" · \" + source});\nreturn [{nc4Action:\"input\", kind, value, source, receivedAtMs:Date.now()}, null];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": []
+    },
+    {
+        "id": "b3e368292ebdcd03",
+        "type": "link out",
+        "z": "2018daf54cde9dc2",
+        "g": "24aaab926af94a32",
+        "name": "Dữ liệu hợp lệ → hàng đợi",
+        "x": 1050,
+        "y": 9430,
+        "wires": [],
+        "mode": "link",
+        "links": [
+            "853316e1acba0024"
+        ]
+    },
+    {
+        "id": "b21ae31ee6e05a18",
+        "type": "debug",
+        "z": "2018daf54cde9dc2",
+        "g": "24aaab926af94a32",
+        "name": "nc4-invalid-payload",
+        "x": 1100,
+        "y": 9530,
+        "wires": [],
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg"
+    },
+    {
+        "id": "853316e1acba0024",
+        "type": "link in",
+        "z": "2018daf54cde9dc2",
+        "g": "ed37cd4be44f4547",
+        "name": "→ nc4-queue",
+        "x": 300,
+        "y": 9770,
+        "wires": [
+            [
+                "79d3e360c97a0bae"
+            ]
+        ],
+        "links": [
+            "b3e368292ebdcd03"
+        ]
+    },
+    {
+        "id": "565890101dcf2deb",
+        "type": "link in",
+        "z": "2018daf54cde9dc2",
+        "g": "ed37cd4be44f4547",
+        "name": "Kết quả HTTP/mock → nc4-queue",
+        "x": 300,
+        "y": 9850,
+        "wires": [
+            [
+                "79d3e360c97a0bae"
+            ]
+        ],
+        "links": [
+            "d77a8977b54516e2",
+            "872365fa306f7f01"
+        ]
+    },
+    {
+        "id": "975d2a9d09818c26",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "ed37cd4be44f4547",
+        "name": "nc4-tick (1s)",
+        "x": 400,
+        "y": 9930,
+        "wires": [
+            [
+                "79d3e360c97a0bae"
+            ]
+        ],
+        "props": [
+            {
+                "p": "nc4Action",
+                "v": "tick",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "nc4Action": "tick"
+    },
+    {
+        "id": "0efb453269de6651",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "ed37cd4be44f4547",
+        "name": "nc4-resume (sau khi sửa lỗi)",
+        "x": 400,
+        "y": 10010,
+        "wires": [
+            [
+                "79d3e360c97a0bae"
+            ]
+        ],
+        "props": [
+            {
+                "p": "nc4Action",
+                "v": "resume",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "nc4Action": "resume"
+    },
+    {
+        "id": "79d3e360c97a0bae",
+        "type": "function",
+        "z": "2018daf54cde9dc2",
+        "g": "ed37cd4be44f4547",
+        "name": "nc4-queue",
+        "x": 800,
+        "y": 9860,
+        "wires": [
+            [
+                "d2eb95fbb4feb66e"
+            ],
+            [
+                "55f07f8201d1bd2c"
+            ]
+        ],
+        "func": "// context.nc4 is a VM property: RAM only, never written through contextStorage.\nconst now = Date.now();\nconst WRITE_INTERVAL = 16000, SAMPLE_INTERVAL = 20000, MAX_QUEUE = 1000;\nif (!context.nc4) {\n    context.nc4 = {queue:[], latest:null, seen:{}, lastSampleAt:now, lastStamp:0,\n        nextRequestAt:now + WRITE_INTERVAL, inFlight:null, verified:false, paused:false,\n        run:now.toString(36) + \"-\" + Math.random().toString(36).slice(2,10), serial:0,\n        written:0, simulated:0, retries:0, droppedMeasurements:0, droppedEvents:0,\n        error:null, lastSuccess:null};\n}\nconst s = context.nc4;\nconst live = String(env.get(\"NC4_WRITE_ENABLED\") || \"false\").trim().toLowerCase() === \"true\";\nconst source = String(env.get(\"NC4_DATA_SOURCE\") || \"mqtt\").trim().toLowerCase();\nconst channel = String(env.get(\"THINGSPEAK_CHANNEL_ID\") || \"\").trim();\nconst readKey = String(env.get(\"THINGSPEAK_READ_API_KEY\") || \"\").trim();\nconst writeKey = String(env.get(\"THINGSPEAK_WRITE_API_KEY\") || \"\").trim();\nconst configured = /^\\d+$/.test(channel) && [readKey,writeKey].every(k => k && !/^your_/i.test(k));\nlet request = null;\nfunction report() {\n    const mode = live ? \"LIVE\" : \"DRY_RUN\";\n    const status = s.paused ? \"PAUSED\" : s.error ? \"RETRY\" : \"READY\";\n    node.status({fill:s.paused ? \"red\" : s.error ? \"yellow\" : live ? \"green\" : \"grey\",\n        shape:s.inFlight ? \"dot\" : \"ring\", text:mode + \" · \" + status + \" · queue \" + s.queue.length});\n    return [request, {payload:{mode, source, status, queueDepth:s.queue.length,\n        inFlight:s.inFlight ? s.inFlight.operation : null, written:s.written, simulated:s.simulated,\n        retries:s.retries, droppedMeasurements:s.droppedMeasurements, droppedEvents:s.droppedEvents,\n        lastSuccess:s.lastSuccess, error:s.error}}];\n}\nfunction retry(error, pause) {\n    s.error = error;\n    s.paused = Boolean(pause);\n    s.retries++;\n    s.nextRequestAt = now + Math.min(300000, WRITE_INTERVAL * 2 ** Math.min(s.retries - 1, 5));\n}\nfunction enqueue(kind, fields, receivedAtMs, extra) {\n    if (s.queue.length >= MAX_QUEUE) {\n        const i = s.queue.findIndex((r,index) => r.kind === \"measurement\" && !r.needsReconcile && !(index === 0 && s.inFlight && s.inFlight.operation !== \"preflight\"));\n        if (i >= 0) { s.queue.splice(i,1); s.droppedMeasurements++; }\n        else {\n            if (kind === \"measurement\") s.droppedMeasurements++; else s.droppedEvents++;\n            s.error = \"QUEUE_FULL\";\n            return false;\n        }\n    }\n    // ThingSpeak timestamps must be unique. Preserve exact receive time in status.\n    const stamp = Math.max(Math.floor(receivedAtMs / 1000) * 1000, s.lastStamp + 1000);\n    s.lastStamp = stamp;\n    const id = s.run + \":\" + (++s.serial);\n    s.queue.push({id, kind, fields, created_at:new Date(stamp).toISOString(), needsReconcile:false,\n        status:JSON.stringify({nc4:id, source, kind, receivedAt:new Date(receivedAtMs).toISOString(), ...extra})});\n    return true;\n}\nfunction accepted(entry) {\n    s.queue.shift();\n    if (live) s.written++; else s.simulated++;\n    s.lastSuccess = {entryId:entry.entry_id, at:new Date(now).toISOString(), mode:live ? \"LIVE\" : \"DRY_RUN\"};\n    s.retries = 0; s.error = null;\n    s.nextRequestAt = now + WRITE_INTERVAL;\n}\nfunction makeRequest(operation, payload, url, method) {\n    const token = s.run + \"/\" + (++s.serial);\n    s.inFlight = {token, operation, sentAt:now};\n    request = {nc4Action:\"response\", nc4Request:{token, operation, live}, method,\n        requestTimeout:8000, url, headers:{}, payload};\n    if (operation === \"write\") {\n        request.headers = {\"Content-Type\":\"application/json\"};\n        if (live) request.headers.THINGSPEAKAPIKEY = writeKey;\n    }\n}\nif (![\"mqtt\",\"simulator\"].includes(source) || (live && !configured)) {\n    s.error = \"NOT_CONFIGURED\"; s.paused = true;\n    return report();\n}\nif (msg.nc4Action === \"input\" && msg.source === source && Number.isFinite(msg.receivedAtMs) &&\n    msg.receivedAtMs <= now && msg.receivedAtMs >= now - 10000) {\n    const p = msg.value;\n    if (msg.kind === \"measurement\") {\n        s.latest = {...p, receivedAtMs:msg.receivedAtMs};\n    } else if (msg.kind === \"roof\") {\n        const signature = JSON.stringify(p);\n        if (s.seen.roof !== signature && enqueue(\"roof\", {field3:p.isWet ? 1 : 0, field4:p.state === \"CLOSED\" ? 1 : 0},\n            msg.receivedAtMs, {commandedAngleDeg:p.commandedAngleDeg})) s.seen.roof = signature;\n    } else if (msg.kind === \"buzzer\") {\n        // Heartbeat refreshes actual state but does not create a record every 2s.\n        if (s.seen.buzzer !== p.ringing || p.reason !== \"STATE_SYNC\") {\n            if (enqueue(\"buzzer\", {field5:p.ringing ? 1 : 0}, msg.receivedAtMs, {reason:p.reason})) s.seen.buzzer = p.ringing;\n        }\n    }\n}\nif (msg.nc4Action === \"response\" && s.inFlight && msg.nc4Request &&\n    msg.nc4Request.token === s.inFlight.token) {\n    const operation = s.inFlight.operation;\n    s.inFlight = null;\n    // Always wait after any request; duplicate HTTP/catch callbacks are ignored by token.\n    s.nextRequestAt = now + WRITE_INTERVAL;\n    let b = msg.payload;\n    try { if (typeof b === \"string\") b = JSON.parse(b); } catch (_) { b = null; }\n    const code = Number(msg.statusCode);\n    const ok = !msg.error && code === 200;\n    if (operation === \"preflight\") {\n        const labels = [\"Temperature\",\"Humidity\",\"Rain Detected\",\"Roof Status\",\"Buzzer Status\"];\n        const matches = b && b.channel && String(b.channel.id) === (live ? channel : \"dry-run\") &&\n            labels.every((label,i) => String(b.channel[\"field\" + (i+1)] || \"\").trim().toLowerCase() === label.toLowerCase());\n        if (ok && matches) { s.verified = true; s.retries = 0; s.error = null; }\n        else retry(ok ? \"CHANNEL_MAPPING_MISMATCH\" : \"PREFLIGHT_FAILED\", ok || code === 401 || code === 403);\n    } else if (operation === \"write\") {\n        const head = s.queue[0];\n        if (ok && b && Number.isSafeInteger(b.entry_id) && b.entry_id > 0 &&\n            String(b.channel_id) === (live ? channel : \"dry-run\")) accepted(b);\n        else {\n            // A timeout or response 0 can mean the entry was committed: read it before retrying.\n            if (head) head.needsReconcile = true;\n            const wrongChannel = ok && b && Number.isSafeInteger(b.entry_id) && b.entry_id > 0 &&\n                String(b.channel_id) !== (live ? channel : \"dry-run\");\n            retry(wrongChannel ? \"WRITE_CHANNEL_MISMATCH\" : code === 401 || code === 403 ? \"WRITE_UNAUTHORIZED\" :\n                ok && (b === 0 || b === \"0\") ? \"WRITE_REJECTED_0\" : \"WRITE_FAILED\",\n                wrongChannel || code === 401 || code === 403);\n        }\n    } else if (operation === \"reconcile\") {\n        const head = s.queue[0];\n        if (ok && b && b.channel && String(b.channel.id) === (live ? channel : \"dry-run\") && Array.isArray(b.feeds) && head) {\n            const sameTime = b.feeds.filter(r => Date.parse(r.created_at) === Date.parse(head.created_at));\n            const found = sameTime.find(r => r.status === head.status && Number.isSafeInteger(r.entry_id) && r.entry_id > 0);\n            if (found) accepted(found);\n            else if (sameTime.length) retry(\"TIMESTAMP_CONFLICT_CHECK_OTHER_WRITER\", true);\n            else { head.needsReconcile = false; s.error = null; }\n        } else retry(\"RECONCILE_FAILED\", code === 401 || code === 403);\n    }\n}\nif (msg.nc4Action === \"resume\") {\n    s.paused = false; s.verified = false; s.error = null; s.retries = 0;\n    s.nextRequestAt = Math.max(s.nextRequestAt, now + WRITE_INTERVAL);\n}\n// Sample latest valid telemetry every 20s, not every MQTT packet; never invent stale values.\nif (now - s.lastSampleAt >= SAMPLE_INTERVAL) {\n    s.lastSampleAt = now;\n    if (s.latest && now - s.latest.receivedAtMs <= 10000) enqueue(\"measurement\",\n        {field1:s.latest.tempC, field2:s.latest.humPct}, s.latest.receivedAtMs, {seq:s.latest.seq});\n}\nif (!s.paused && !s.inFlight && now >= s.nextRequestAt) {\n    if (!s.verified) {\n        makeRequest(\"preflight\", undefined, live ? \"https://api.thingspeak.com/channels/\" + channel +\n            \"/feeds.json?results=1&api_key=\" + encodeURIComponent(readKey) : \"https://api.thingspeak.com/dry-run\", \"GET\");\n    } else if (s.queue.length && Date.parse(s.queue[0].created_at) <= now) {\n        const head = s.queue[0];\n        if (head.needsReconcile) {\n            const stamp = head.created_at.slice(0,19).replace(\"T\",\" \");\n            makeRequest(\"reconcile\", undefined, live ? \"https://api.thingspeak.com/channels/\" + channel +\n                \"/feeds.json?start=\" + encodeURIComponent(stamp) + \"&end=\" + encodeURIComponent(stamp) +\n                \"&status=true&api_key=\" + encodeURIComponent(readKey) : \"https://api.thingspeak.com/dry-run\", \"GET\");\n            request.nc4Expected = {created_at:head.created_at};\n        } else {\n            makeRequest(\"write\", {created_at:head.created_at, ...head.fields, status:head.status}, \"https://api.thingspeak.com/update.json\", \"POST\");\n        }\n    }\n}\nreturn report();\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "delete context.nc4;",
+        "finalize": "delete context.nc4;",
+        "libs": [],
+        "outputLabels": [
+            "Yêu cầu HTTP / dry-run",
+            "Trạng thái đã loại khóa"
+        ]
+    },
+    {
+        "id": "d2eb95fbb4feb66e",
+        "type": "link out",
+        "z": "2018daf54cde9dc2",
+        "g": "ed37cd4be44f4547",
+        "name": "Hàng đợi → HTTP/mock",
+        "x": 1060,
+        "y": 9810,
+        "wires": [],
+        "mode": "link",
+        "links": [
+            "edfdb927ee37705c"
+        ]
+    },
+    {
+        "id": "55f07f8201d1bd2c",
+        "type": "debug",
+        "z": "2018daf54cde9dc2",
+        "g": "ed37cd4be44f4547",
+        "name": "nc4-status (không chứa key)",
+        "x": 1130,
+        "y": 9920,
+        "wires": [],
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg"
+    },
+    {
+        "id": "edfdb927ee37705c",
+        "type": "link in",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "→ nc4-transport",
+        "x": 290,
+        "y": 10200,
+        "wires": [
+            [
+                "eda6e1af15c84137"
+            ]
+        ],
+        "links": [
+            "d2eb95fbb4feb66e"
+        ]
+    },
+    {
+        "id": "eda6e1af15c84137",
+        "type": "function",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-transport",
+        "x": 510,
+        "y": 10200,
+        "wires": [
+            [
+                "5c8a686effc87251"
+            ],
+            [
+                "372de1352b6a3c4a"
+            ]
+        ],
+        "func": "// Only queue-created requests reach this node. DRY_RUN cannot reach the HTTP node.\nif (!msg.nc4Request) return null;\nreturn msg.nc4Request.live ? [msg,null] : [null,msg];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": []
+    },
+    {
+        "id": "5c8a686effc87251",
+        "type": "http request",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-thingspeak-http",
+        "x": 830,
+        "y": 10160,
+        "wires": [
+            [
+                "ff9df3019b8780c9"
+            ]
+        ],
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": true,
+        "headers": []
+    },
+    {
+        "id": "5b14f637bb5e754d",
+        "type": "catch",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-http-catch",
+        "x": 830,
+        "y": 10240,
+        "wires": [
+            [
+                "ff9df3019b8780c9"
+            ]
+        ],
+        "scope": [
+            "5c8a686effc87251"
+        ],
+        "uncaught": false
+    },
+    {
+        "id": "ff9df3019b8780c9",
+        "type": "function",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-http-response",
+        "x": 1160,
+        "y": 10200,
+        "wires": [
+            [
+                "d77a8977b54516e2"
+            ]
+        ],
+        "func": "// Never forward HTTP headers, URL, credentials, or raw error messages to Debug.\nreturn {nc4Action:\"response\", nc4Request:msg.nc4Request,\n    statusCode:msg.statusCode, payload:msg.payload, error:Boolean(msg.error)};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": []
+    },
+    {
+        "id": "d77a8977b54516e2",
+        "type": "link out",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "HTTP → hàng đợi",
+        "x": 1410,
+        "y": 10200,
+        "wires": [],
+        "mode": "link",
+        "links": [
+            "565890101dcf2deb"
+        ]
+    },
+    {
+        "id": "372de1352b6a3c4a",
+        "type": "function",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-mock-transport",
+        "x": 830,
+        "y": 10320,
+        "wires": [
+            [
+                "872365fa306f7f01"
+            ]
+        ],
+        "func": "if (!context.nc4Mock) context.nc4Mock = {mode:\"ok\", feeds:[], serial:0};\nconst s = context.nc4Mock;\nif (msg.nc4MockMode && [\"ok\",\"zero\",\"offline\",\"401\",\"500\",\"timeout\",\"lost-ack\"].includes(msg.nc4MockMode)) {\n    s.mode = msg.nc4MockMode;\n    node.status({fill:\"grey\",shape:\"ring\",text:\"DRY_RUN · \" + s.mode});\n    return null;\n}\nif (!msg.nc4Request || msg.nc4Request.live) return null;\nconst out = {nc4Action:\"response\",nc4Request:msg.nc4Request,statusCode:200};\nconst labels = {id:\"dry-run\",field1:\"Temperature\",field2:\"Humidity\",field3:\"Rain Detected\",field4:\"Roof Status\",field5:\"Buzzer Status\"};\nif (s.mode === \"offline\" || s.mode === \"timeout\") return {...out,statusCode:0,error:true};\nif (s.mode === \"401\" || s.mode === \"500\") return {...out,statusCode:Number(s.mode),payload:0};\nif (msg.nc4Request.operation === \"preflight\") return {...out,payload:{channel:labels,feeds:[]}};\nif (msg.nc4Request.operation === \"reconcile\") return {...out,payload:{channel:labels,feeds:s.feeds.filter(r=>r.created_at === msg.nc4Expected.created_at)}};\nif (s.mode === \"zero\") return {...out,payload:0};\nif (s.feeds.some(r => r.created_at === msg.payload.created_at)) return {...out,payload:0};\nconst row = {...msg.payload,channel_id:\"dry-run\",entry_id:++s.serial};\ns.feeds.push(row);\ns.feeds = s.feeds.slice(-1000);\nreturn s.mode === \"lost-ack\" ? {...out,statusCode:0,error:true} : {...out,payload:row};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": []
+    },
+    {
+        "id": "872365fa306f7f01",
+        "type": "link out",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "Dry-run → hàng đợi",
+        "x": 1100,
+        "y": 10320,
+        "wires": [],
+        "mode": "link",
+        "links": [
+            "565890101dcf2deb"
+        ]
+    },
+    {
+        "id": "19f1a46e40da3c86",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-mock-ok",
+        "x": 430,
+        "y": 10430,
+        "wires": [
+            [
+                "372de1352b6a3c4a"
+            ]
+        ],
+        "props": [
+            {
+                "p": "nc4MockMode",
+                "v": "ok",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "nc4MockMode": "ok"
+    },
+    {
+        "id": "463f82888bdab7af",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-mock-zero",
+        "x": 430,
+        "y": 10490,
+        "wires": [
+            [
+                "372de1352b6a3c4a"
+            ]
+        ],
+        "props": [
+            {
+                "p": "nc4MockMode",
+                "v": "zero",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "nc4MockMode": "zero"
+    },
+    {
+        "id": "cf31f1fc07682521",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-mock-offline",
+        "x": 430,
+        "y": 10550,
+        "wires": [
+            [
+                "372de1352b6a3c4a"
+            ]
+        ],
+        "props": [
+            {
+                "p": "nc4MockMode",
+                "v": "offline",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "nc4MockMode": "offline"
+    },
+    {
+        "id": "c169c0c7eaeeabc3",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-mock-401",
+        "x": 430,
+        "y": 10610,
+        "wires": [
+            [
+                "372de1352b6a3c4a"
+            ]
+        ],
+        "props": [
+            {
+                "p": "nc4MockMode",
+                "v": "401",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "nc4MockMode": "401"
+    },
+    {
+        "id": "56e625ae1922f65a",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-mock-500",
+        "x": 430,
+        "y": 10670,
+        "wires": [
+            [
+                "372de1352b6a3c4a"
+            ]
+        ],
+        "props": [
+            {
+                "p": "nc4MockMode",
+                "v": "500",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "nc4MockMode": "500"
+    },
+    {
+        "id": "d6a95d252dce6a35",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-mock-timeout",
+        "x": 430,
+        "y": 10730,
+        "wires": [
+            [
+                "372de1352b6a3c4a"
+            ]
+        ],
+        "props": [
+            {
+                "p": "nc4MockMode",
+                "v": "timeout",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "nc4MockMode": "timeout"
+    },
+    {
+        "id": "05ed3bb24d563d80",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "c8d1da2263201291",
+        "name": "nc4-mock-lost-ack",
+        "x": 430,
+        "y": 10790,
+        "wires": [
+            [
+                "372de1352b6a3c4a"
+            ]
+        ],
+        "props": [
+            {
+                "p": "nc4MockMode",
+                "v": "lost-ack",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "nc4MockMode": "lost-ack"
+    },
+    {
+        "id": "4c640b5ab9facf6b",
+        "type": "comment",
+        "z": "2018daf54cde9dc2",
+        "g": "49cafcdfa48b7a6e",
+        "name": "Inject trực tiếp: chỉ nhận khi NC4_DATA_SOURCE=simulator",
+        "x": 510,
+        "y": 10980,
+        "wires": []
+    },
+    {
+        "id": "6722d12d361c1876",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "49cafcdfa48b7a6e",
+        "name": "nc4-test-dht11",
+        "x": 430,
+        "y": 11060,
+        "wires": [
+            [
+                "58c1907c7bfc055c"
+            ]
+        ],
+        "props": [
+            {
+                "p": "topic",
+                "v": "dev-kiet/agriguard/telemetry/dht11",
+                "vt": "str"
+            },
+            {
+                "p": "payload",
+                "v": "{\"tempC\":30.5,\"humPct\":72,\"seq\":1}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/telemetry/dht11",
+        "payload": {
+            "tempC": 30.5,
+            "humPct": 72,
+            "seq": 1
+        }
+    },
+    {
+        "id": "f6883b27a37c97bb",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "49cafcdfa48b7a6e",
+        "name": "nc4-test-roof-wet",
+        "x": 430,
+        "y": 11120,
+        "wires": [
+            [
+                "58c1907c7bfc055c"
+            ]
+        ],
+        "props": [
+            {
+                "p": "topic",
+                "v": "dev-kiet/agriguard/status/roof",
+                "vt": "str"
+            },
+            {
+                "p": "payload",
+                "v": "{\"state\":\"CLOSED\",\"commandedAngleDeg\":0,\"isWet\":true}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/roof",
+        "payload": {
+            "state": "CLOSED",
+            "commandedAngleDeg": 0,
+            "isWet": true
+        }
+    },
+    {
+        "id": "51b7c1af69d5059a",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "49cafcdfa48b7a6e",
+        "name": "nc4-test-roof-dry",
+        "x": 430,
+        "y": 11180,
+        "wires": [
+            [
+                "58c1907c7bfc055c"
+            ]
+        ],
+        "props": [
+            {
+                "p": "topic",
+                "v": "dev-kiet/agriguard/status/roof",
+                "vt": "str"
+            },
+            {
+                "p": "payload",
+                "v": "{\"state\":\"OPEN\",\"commandedAngleDeg\":50,\"isWet\":false}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/roof",
+        "payload": {
+            "state": "OPEN",
+            "commandedAngleDeg": 50,
+            "isWet": false
+        }
+    },
+    {
+        "id": "1bb47934617e3705",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "49cafcdfa48b7a6e",
+        "name": "nc4-test-buzzer-on",
+        "x": 430,
+        "y": 11240,
+        "wires": [
+            [
+                "58c1907c7bfc055c"
+            ]
+        ],
+        "props": [
+            {
+                "p": "topic",
+                "v": "dev-kiet/agriguard/status/buzzer",
+                "vt": "str"
+            },
+            {
+                "p": "payload",
+                "v": "{\"ringing\":true,\"reason\":\"CMD_ACCEPTED\"}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": {
+            "ringing": true,
+            "reason": "CMD_ACCEPTED"
+        }
+    },
+    {
+        "id": "641f161b7943887d",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "49cafcdfa48b7a6e",
+        "name": "nc4-test-buzzer-auto-off",
+        "x": 430,
+        "y": 11300,
+        "wires": [
+            [
+                "58c1907c7bfc055c"
+            ]
+        ],
+        "props": [
+            {
+                "p": "topic",
+                "v": "dev-kiet/agriguard/status/buzzer",
+                "vt": "str"
+            },
+            {
+                "p": "payload",
+                "v": "{\"ringing\":false,\"reason\":\"AUTO_OFF\"}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": {
+            "ringing": false,
+            "reason": "AUTO_OFF"
+        }
+    },
+    {
+        "id": "e4a8e25e01c92e70",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "49cafcdfa48b7a6e",
+        "name": "nc4-test-buzzer-sync",
+        "x": 430,
+        "y": 11360,
+        "wires": [
+            [
+                "58c1907c7bfc055c"
+            ]
+        ],
+        "props": [
+            {
+                "p": "topic",
+                "v": "dev-kiet/agriguard/status/buzzer",
+                "vt": "str"
+            },
+            {
+                "p": "payload",
+                "v": "{\"ringing\":false,\"reason\":\"STATE_SYNC\"}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/status/buzzer",
+        "payload": {
+            "ringing": false,
+            "reason": "STATE_SYNC"
+        }
+    },
+    {
+        "id": "6d708c39fd8f1b06",
+        "type": "inject",
+        "z": "2018daf54cde9dc2",
+        "g": "49cafcdfa48b7a6e",
+        "name": "nc4-test-invalid",
+        "x": 430,
+        "y": 11420,
+        "wires": [
+            [
+                "58c1907c7bfc055c"
+            ]
+        ],
+        "props": [
+            {
+                "p": "topic",
+                "v": "dev-kiet/agriguard/telemetry/dht11",
+                "vt": "str"
+            },
+            {
+                "p": "payload",
+                "v": "{\"tempC\":\"bad\",\"humPct\":72,\"seq\":1}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "dev-kiet/agriguard/telemetry/dht11",
+        "payload": {
+            "tempC": "bad",
+            "humPct": 72,
+            "seq": 1
+        }
+    },
+    {
+        "id": "58c1907c7bfc055c",
+        "type": "link out",
+        "z": "2018daf54cde9dc2",
+        "g": "49cafcdfa48b7a6e",
+        "name": "Inject → chuẩn hóa",
+        "x": 780,
+        "y": 11240,
+        "wires": [],
+        "mode": "link",
+        "links": [
+            "abe94e537f3142e4"
+        ]
+    },
+    {
+        "id": "abe94e537f3142e4",
+        "type": "link in",
+        "z": "2018daf54cde9dc2",
+        "g": "24aaab926af94a32",
+        "name": "Inject trực tiếp → nc4-normalize",
+        "x": 570,
+        "y": 9620,
+        "wires": [
+            [
+                "235327c5218df6b5"
+            ]
+        ],
+        "links": [
+            "58c1907c7bfc055c"
+        ]
     },
     {
         "id": "0293aa18053e2ecf",
