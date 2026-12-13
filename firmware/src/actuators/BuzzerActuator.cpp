@@ -6,16 +6,19 @@ BuzzerActuator::BuzzerActuator(int pin, bool activeHigh)
     : pin_(pin), activeHigh_(activeHigh) {}
 
 void BuzzerActuator::begin() {
+    isOn_ = false;
     if (pin_ < 0) {
         return;
     }
-    // TODO (Kiệt - CB2): Cấu hình `pinMode(pin_, OUTPUT)` và đưa còi về trạng thái tắt ban đầu.
+    digitalWrite(pin_, activeHigh_ ? LOW : HIGH);
+    pinMode(pin_, OUTPUT);
 }
 
 void BuzzerActuator::setOn(bool on) {
-    isOn_ = on;
     if (pin_ < 0) {
+        isOn_ = false;
         return;
     }
-    // TODO (Kiệt - CB2): Xuất tín hiệu ra `pin_` theo `activeHigh_`.
+    digitalWrite(pin_, on == activeHigh_ ? HIGH : LOW);
+    isOn_ = on;
 }
