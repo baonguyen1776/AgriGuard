@@ -8,7 +8,9 @@
 #include "esp_crt_bundle.h"
 #include "esp_sntp.h"
 
-#if __has_include("Secrets.h")
+#if defined(AGRIGUARD_VERIFY_CONFIG)
+#include "Secrets.example.h"
+#elif __has_include("Secrets.h")
 #include "Secrets.h"
 #else
 #include "Secrets.example.h"
@@ -32,6 +34,7 @@ void MqttService::begin(MessageHandler handler, void* context) {
     handler_ = handler;
     context_ = context;
     if (!isConfigured(Secrets::kWifiSsid) || !isConfigured(Secrets::kMqttHost) ||
+        Secrets::kMqttPort != 8883 ||
         std::strstr(Secrets::kWifiPassword, "YOUR_") ||
         !isConfigured(Secrets::kMqttUsername) || !isConfigured(Secrets::kMqttPassword) ||
         !isConfigured(Secrets::kMqttClientId)) {
@@ -110,6 +113,7 @@ void MqttService::update(uint32_t nowMs) {
 }
 
 bool MqttService::publishJson(const char* topic, const char* jsonPayload) {
+    const uint32_t generation = generation_.load();
     if (!isConnected() || !outgoingQueue_ || !topic || !jsonPayload) return false;
     const size_t topicLength = std::strlen(topic);
     const size_t length = std::strlen(jsonPayload);
@@ -119,7 +123,7 @@ bool MqttService::publishJson(const char* topic, const char* jsonPayload) {
     std::memcpy(message.topic, topic, topicLength + 1);
     std::memcpy(message.payload, jsonPayload, length + 1);
     message.length = length;
-    message.generation = generation_.load();
+    message.generation = generation;
     message.queuedAtMs = millis();
     return xQueueSend(outgoingQueue_, &message, 0) == pdTRUE;
 }

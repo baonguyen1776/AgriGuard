@@ -24,16 +24,23 @@ private:
     static void onMqttMessage(const char* topic, const uint8_t* payload, size_t length, void* ctx);
     void handleInboundMessage(const char* topic, const uint8_t* payload, size_t length);
     void publishBuzzerStatus(uint32_t nowMs);
+    void updateRoof(uint32_t nowMs);
+    void publishDhtReading(const DhtReading& reading);
 
     Print& log_;
     DhtSensor dhtSensor_;
     RainSensor rainSensor_;
     BuzzerActuator buzzerActuator_;
-    ServoActuator servoActuator_;
+    ServoActuator servo1_;
+    ServoActuator servo2_;
     BuzzerController buzzerController_;
     RoofController roofController_;
     MqttService mqtt_;
     const char* pendingBuzzerReason_ = nullptr;
+    uint64_t pendingIssuedAtMs_ = 0;
+    uint32_t lastRoofStatusMs_ = 0;
+    uint32_t roofConnectionGeneration_ = 0;
+    bool roofPending_ = true;
     uint32_t lastBuzzerStatusMs_ = 0;
     uint32_t lastBuzzerStatusAttemptMs_ = 0;
     uint32_t lastConnectionGeneration_ = 0;

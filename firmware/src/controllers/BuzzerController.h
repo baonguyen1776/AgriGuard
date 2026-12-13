@@ -14,7 +14,7 @@ public:
 
     // Parse và kiểm tra lệnh trước khi đổi GPIO; thời gian do app truyền vào.
     CommandResult handleCommand(const uint8_t* payload, size_t length,
-                                uint64_t nowEpochMs, uint32_t nowMs);
+                                uint64_t nowEpochMs, uint32_t nowMs, uint64_t* issuedAtMs = nullptr);
     static const char* commandReason(CommandResult result);
     bool update(uint32_t nowMs);
     bool isRinging() const { return buzzer_.isOn(); }

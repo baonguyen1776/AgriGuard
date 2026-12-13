@@ -18,7 +18,8 @@ BuzzerController::BuzzerController(BuzzerActuator& buzzer, uint32_t maxDurationM
     : buzzer_(buzzer), maxDurationMs_(maxDurationMs) {}
 
 BuzzerController::CommandResult BuzzerController::handleCommand(
-    const uint8_t* payload, size_t length, uint64_t nowEpochMs, uint32_t nowMs) {
+    const uint8_t* payload, size_t length, uint64_t nowEpochMs, uint32_t nowMs, uint64_t* issuedAtMs) {
+    if (issuedAtMs) *issuedAtMs = 0;
     if (!payload || length == 0 || length > AppConfig::Mqtt::kMaxPayloadBytes ||
         std::memchr(payload, '\0', length)) {
         return CommandResult::Invalid;
@@ -48,6 +49,7 @@ BuzzerController::CommandResult BuzzerController::handleCommand(
     }
     const bool on = std::strcmp(action->valuestring, "ON") == 0;
     const uint64_t issuedMs = static_cast<uint64_t>(issued->valuedouble);
+    if (issuedAtMs) *issuedAtMs = issuedMs;
     const uint64_t ttlMs = static_cast<uint64_t>(ttl->valuedouble);
     cJSON_Delete(root);
 
