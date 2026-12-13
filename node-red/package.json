@@ -1,0 +1,10 @@
+{
+  "name": "agriguard-node-red",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Isolated Node-RED launcher for AgriGuard (loads .env and uses .runtime/)",
+  "scripts": {
+    "setup": "node start.mjs --setup-only",
+    "start": "node start.mjs"
+  }
+}
