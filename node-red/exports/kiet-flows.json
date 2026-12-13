@@ -20,39 +20,26 @@
             "color": "#1e293b"
         },
         "nodes": [
-            "1c57e65f7c14853a",
-            "999e4aefad220710",
-            "c9e71edc1a2ba240",
-            "c9e71edc1a2ba241",
-            "21b30e1c175d6b13",
-            "4814debdcc63de6f",
-            "44c74365c4a871de",
-            "0c14ba1a12b857ec",
-            "6bea809e886df074",
             "9e7e71fdde61cadc",
             "fd1668842c0f06b2",
             "3eb4a5ae0e7ee3d3",
             "61574256f07bb589",
             "38b1a27997331f37",
-            "0d9375a7073b4d61",
-            "c0350c340fadab51",
-            "08a9cd69dec5265d",
-            "304ec73362fb8acc",
-            "6f683ac47aaf0cd1",
-            "f8b6d225ce1df982",
+            "c9e71edc1a2ba241",
             "cac3e05e7a902c14",
-            "2508ae485d4b6426",
-            "e5651e025ea96ed9",
-            "78d5bf717a39a950",
-            "c017a66e0469c732",
-            "dd39da440b6a6a8e",
-            "fe838fb73dcf8d45",
-            "6d6b68c0bc647d64",
-            "f68ea5c00cb96fb8",
-            "b8b68b81285c5efc",
             "82d6233be7dcbeb7",
-            "46692982ffb8abea",
-            "cf302aa2065d168c"
+            "6f683ac47aaf0cd1",
+            "21b30e1c175d6b13",
+            "4814debdcc63de6f",
+            "44c74365c4a871de",
+            "0c14ba1a12b857ec",
+            "1c57e65f7c14853a",
+            "c9e71edc1a2ba240",
+            "dd39da440b6a6a8e",
+            "b8b68b81285c5efc",
+            "cf302aa2065d168c",
+            "08a9cd69dec5265d",
+            "304ec73362fb8acc"
         ],
         "x": 40,
         "y": 260,
@@ -175,7 +162,7 @@
         "name": "alert-btn",
         "label": "Bật còi",
         "order": 1,
-        "width": "6",
+        "width": "12",
         "height": "1",
         "emulateClick": false,
         "tooltip": "",
@@ -184,12 +171,12 @@
         "className": "",
         "icon": "",
         "iconPosition": "left",
-        "payload": "ON",
-        "payloadType": "str",
+        "payload": "buzzerAction",
+        "payloadType": "flow",
         "topic": "",
         "topicType": "str",
-        "buttonColor": "",
-        "textColor": "",
+        "buttonColor": "#616161",
+        "textColor": "#FFFFFF",
         "iconColor": "",
         "enableClick": true,
         "enablePointerdown": false,
@@ -198,8 +185,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 200,
-        "y": 320,
+        "x": 1020,
+        "y": 630,
         "wires": [
             [
                 "c9e71edc1a2ba240"
@@ -300,46 +287,6 @@
         ]
     },
     {
-        "id": "999e4aefad220710",
-        "type": "ui-button",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "group": "839a9780e86cce10",
-        "name": "buzzer-off-btn",
-        "label": "Dừng còi",
-        "order": 2,
-        "width": "6",
-        "height": "1",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "OFF",
-        "payloadType": "str",
-        "topic": "",
-        "topicType": "str",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 200,
-        "y": 390,
-        "wires": [
-            [
-                "c9e71edc1a2ba240"
-            ]
-        ]
-    },
-    {
         "id": "44c74365c4a871de",
         "type": "json",
         "z": "2018daf54cde9dc2",
@@ -348,8 +295,8 @@
         "property": "payload",
         "action": "str",
         "pretty": false,
-        "x": 980,
-        "y": 370,
+        "x": 1020,
+        "y": 550,
         "wires": [
             [
                 "0c14ba1a12b857ec"
@@ -371,8 +318,8 @@
         "correl": "",
         "expiry": "",
         "broker": "08dcd28ef8337939",
-        "x": 1320,
-        "y": 370,
+        "x": 1330,
+        "y": 550,
         "wires": []
     },
     {
@@ -381,23 +328,39 @@
         "z": "2018daf54cde9dc2",
         "g": "3fd9795962f651fc",
         "name": "buzzer-command",
-        "func": "const action = msg.payload;\nif (action !== \"ON\" && action !== \"OFF\") return null;\n\nconst now = Date.now();\nconst issuedAtMs = Math.max(now, (context.get(\"lastIssued\") || 0) + 1);\ncontext.set(\"lastIssued\", issuedAtMs);\nflow.set(\"buzzerPending\", {issuedAtMs, action, expiresAt:now + 5000});\nreturn [\n    {topic:\"agriguard/cmd/buzzer\", qos:\"0\", retain:false, payload:{action, issuedAtMs, ttlMs:5000}},\n    {payload:\"Đang chờ phản hồi lệnh \" + action + \"…\"}\n];",
-        "outputs": 2,
+        "func": "const ttl = 5000;\nconst maxAge = 10000;\nconst s = context.buzzer;\nconst now = Date.now();\nlet command, reply, freshness, connection;\n\nfunction fresh() {\n    return s.connected === true && s.lastSeen > 0 && Date.now() - s.lastSeen < maxAge;\n}\n\nfunction button() {\n    const ready = fresh();\n    const waiting = s.pending && !s.pending.observed;\n    const starting = waiting && s.pending.action === \"ON\";\n    const stopping = waiting && s.pending.action === \"OFF\";\n    const stop = ready && (s.ringing || starting || stopping);\n    const enabled = ready && !stopping;\n    const action = enabled ? (stop ? \"OFF\" : \"ON\") : \"\";\n    const buttonColor = !ready ? \"#616161\" : starting || stopping ? \"#B45309\" :\n        s.ringing ? \"#C62828\" : \"#2E7D32\";\n    flow.set(\"buzzerAction\", action);\n    return {enabled, buttonAction:action, ui_update:{\n        label:stop ? \"Dừng còi\" : \"Bật còi\", buttonColor, textColor:\"#FFFFFF\"\n    }};\n}\n\nif (msg.status) {\n    const online = msg.status.fill === \"green\";\n    s.connected = online;\n    connection = {payload:online ? \"Đã kết nối MQTT\" :\n        msg.status.fill === \"yellow\" ? \"Đang kết nối MQTT\" : \"Mất kết nối MQTT\"};\n    if (!online) {\n        clearTimeout(s.dataTimer);\n        s.lastSeen = 0;\n        freshness = {payload:\"Chờ dữ liệu mới sau khi kết nối lại\"};\n    }\n} else if (msg.topic === \"agriguard/status/buzzer\") {\n    if (s.connected === false) return null;\n    const p = msg.payload;\n    if (!fresh()) freshness = {payload:\"Đã nhận trạng thái mới từ ESP32\"};\n    s.connected = true;\n    s.lastSeen = msg.receivedAtMs;\n    s.ringing = p.ringing;\n    clearTimeout(s.dataTimer);\n    s.dataTimer = setTimeout(() => {\n        s.lastSeen = 0;\n        node.send([null, button(), null, {payload:\"Dữ liệu còi cũ sau 10 giây\"}]);\n    }, maxAge);\n\n    const pending = s.pending;\n    if (pending && now < pending.expiresAt) {\n        const expected = p.ringing === (pending.action === \"ON\");\n        // Đồng bộ nút theo trạng thái thực. Chỉ phản hồi khớp lệnh mới hủy bộ đếm.\n        if (expected || p.reason === \"AUTO_OFF\") pending.observed = true;\n        if (p.issuedAtMs === pending.issuedAtMs &&\n            p.reason !== \"STATE_SYNC\" && p.reason !== \"AUTO_OFF\" &&\n            (p.reason !== \"CMD_ACCEPTED\" || expected)) {\n            clearTimeout(s.commandTimer);\n            s.pending = null;\n            reply = {payload:{action:pending.action, issuedAtMs:p.issuedAtMs, reason:p.reason}};\n        }\n    }\n} else if (msg.topic === \"buzzer-init\") {\n    if (!fresh()) freshness = {payload:\"Chờ trạng thái từ ESP32\"};\n} else {\n    const action = msg.payload;\n    if (!fresh() || ![\"ON\", \"OFF\"].includes(action) || action !== flow.get(\"buzzerAction\")) {\n        return [null, button(), {payload:\"Bỏ qua thao tác khi trạng thái nút đã thay đổi\"}];\n    }\n    const issuedAtMs = Math.max(now, s.lastIssued + 1);\n    s.lastIssued = issuedAtMs;\n    s.pending = {action, issuedAtMs, expiresAt:now + ttl};\n    command = {topic:\"agriguard/cmd/buzzer\", qos:0, retain:false, payload:{action, issuedAtMs, ttlMs:ttl}};\n    reply = {payload:\"Đang chờ ESP32 xác nhận \" + action};\n    clearTimeout(s.commandTimer);\n    s.commandTimer = setTimeout(() => {\n        if (s.pending?.issuedAtMs !== issuedAtMs) return;\n        s.pending = null;\n        node.send([null, button(), {payload:\"Chưa có xác nhận \" + action + \" sau 5 giây\"}]);\n    }, ttl);\n}\nreturn [command, button(), reply, freshness, connection];",
+        "outputs": 5,
         "timeout": 0,
         "noerr": 0,
-        "initialize": "flow.set(\"buzzerPending\", null);",
+        "initialize": "context.buzzer = {lastSeen:0, lastIssued:0, pending:null};\nflow.set(\"buzzerAction\", \"\");",
         "finalize": "",
         "libs": [],
-        "x": 650,
-        "y": 350,
+        "x": 640,
+        "y": 635,
         "wires": [
             [
                 "44c74365c4a871de",
                 "4814debdcc63de6f"
             ],
             [
-                "6bea809e886df074"
+                "1c57e65f7c14853a"
+            ],
+            [
+                "dd39da440b6a6a8e"
+            ],
+            [
+                "b8b68b81285c5efc"
+            ],
+            [
+                "cf302aa2065d168c"
             ]
+        ],
+        "outputLabels": [
+            "Lệnh MQTT",
+            "Nút bật/dừng",
+            "Phản hồi",
+            "Độ mới dữ liệu",
+            "Kết nối MQTT"
         ]
     },
     {
@@ -414,135 +377,63 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 980,
-        "y": 310,
-        "wires": []
-    },
-    {
-        "id": "2508ae485d4b6426",
-        "type": "ui-text",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "group": "839a9780e86cce10",
-        "order": 3,
-        "width": "12",
-        "height": "1",
-        "name": "buzzer-status",
-        "label": "Trạng thái còi",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": true,
-        "className": "",
-        "value": "buzzerText",
-        "valueType": "msg",
-        "x": 940,
-        "y": 690,
+        "x": 1020,
+        "y": 475,
         "wires": []
     },
     {
         "id": "dd39da440b6a6a8e",
-        "type": "ui-text",
+        "type": "debug",
         "z": "2018daf54cde9dc2",
         "g": "3fd9795962f651fc",
-        "group": "839a9780e86cce10",
-        "order": 4,
-        "width": "12",
-        "height": "1",
-        "name": "buzzer-command-status",
-        "label": "Phản hồi",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": true,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 870,
-        "y": 780,
+        "name": "buzzer-reply-debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 710,
         "wires": []
     },
     {
         "id": "b8b68b81285c5efc",
-        "type": "ui-text",
+        "type": "debug",
         "z": "2018daf54cde9dc2",
         "g": "3fd9795962f651fc",
-        "group": "839a9780e86cce10",
-        "order": 5,
-        "width": "12",
-        "height": "1",
-        "name": "buzzer-data-status",
-        "label": "Độ mới dữ liệu",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": true,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 870,
-        "y": 900,
+        "name": "buzzer-freshness-debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 790,
         "wires": []
     },
     {
         "id": "cf302aa2065d168c",
-        "type": "ui-text",
+        "type": "debug",
         "z": "2018daf54cde9dc2",
         "g": "3fd9795962f651fc",
-        "group": "839a9780e86cce10",
-        "order": 6,
-        "width": "12",
-        "height": "1",
-        "name": "buzzer-mqtt-status",
-        "label": "Kết nối MQTT",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": true,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 870,
-        "y": 1000,
+        "name": "buzzer-mqtt-debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 870,
         "wires": []
-    },
-    {
-        "id": "78d5bf717a39a950",
-        "type": "trigger",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "buzzer-command-timeout",
-        "op1": "",
-        "op2": "Chưa nhận được trạng thái phản hồi sau 5 giây",
-        "op1type": "nul",
-        "op2type": "str",
-        "duration": "5",
-        "extend": true,
-        "overrideDelay": false,
-        "units": "s",
-        "reset": "",
-        "bytopic": "all",
-        "topic": "topic",
-        "outputs": 1,
-        "x": 360,
-        "y": 760,
-        "wires": [
-            [
-                "dd39da440b6a6a8e"
-            ]
-        ]
     },
     {
         "id": "9e7e71fdde61cadc",
@@ -559,7 +450,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 200,
-        "y": 510,
+        "y": 355,
         "wires": [
             [
                 "fd1668842c0f06b2"
@@ -576,7 +467,7 @@
         "action": "obj",
         "pretty": false,
         "x": 480,
-        "y": 510,
+        "y": 355,
         "wires": [
             [
                 "3eb4a5ae0e7ee3d3"
@@ -589,31 +480,23 @@
         "z": "2018daf54cde9dc2",
         "g": "3fd9795962f651fc",
         "name": "buzzer-status-process",
-        "func": "if (msg.retain === true || msg.topic !== \"agriguard/status/buzzer\") return null;\nconst reasons = {\n    STATE_SYNC: \"Trạng thái định kỳ từ ESP32\",\n    CMD_ACCEPTED: \"Đã nhận lệnh hợp lệ\",\n    AUTO_OFF: \"Còi tự tắt sau thời gian giới hạn\",\n    CMD_EXPIRED: \"Từ chối lệnh đã hết hạn\",\n    CMD_INVALID: \"Từ chối lệnh không hợp lệ\",\n    TIME_NOT_SYNCED: \"Từ chối bật còi: ESP32 chưa đồng bộ giờ\"\n};\nconst state = msg.payload;\nif (state === null || typeof state !== \"object\" || Array.isArray(state) ||\n    typeof state.ringing !== \"boolean\" || typeof state.reason !== \"string\" ||\n    !Object.prototype.hasOwnProperty.call(reasons, state.reason)) {\n    node.error(\"Trạng thái còi sai ringing hoặc reason ngoài hợp đồng\", msg);\n    return null;\n}\ndelete msg._client;\nmsg.receivedAtMs = Date.now();\nmsg.buzzerText = state.ringing ? \"Đang kêu\" : \"Đã tắt\";\nconst pending = flow.get(\"buzzerPending\");\nconst matches = pending &&\n    msg.receivedAtMs < pending.expiresAt && state.issuedAtMs === pending.issuedAtMs &&\n    state.reason !== \"STATE_SYNC\" && state.reason !== \"AUTO_OFF\" &&\n    (state.reason !== \"CMD_ACCEPTED\" || state.ringing === (pending.action === \"ON\"));\nif (matches) flow.set(\"buzzerPending\", null);\nreturn [msg, {payload:\"Vừa nhận trạng thái mới\"},\n    matches ? {payload:reasons[state.reason] + \" (\" + pending.action + \")\", reset:true} : null];",
-        "outputs": 3,
+        "func": "if (msg.retain === true || msg.topic !== \"agriguard/status/buzzer\") return null;\nconst p = msg.payload;\nconst reasons = [\"STATE_SYNC\", \"AUTO_OFF\", \"CMD_ACCEPTED\", \"CMD_EXPIRED\", \"CMD_INVALID\", \"TIME_NOT_SYNCED\"];\nif (typeof p?.ringing !== \"boolean\" || !reasons.includes(p.reason) ||\n    (p.reason === \"AUTO_OFF\" && p.ringing) ||\n    (p.issuedAtMs !== undefined && (!Number.isSafeInteger(p.issuedAtMs) || p.issuedAtMs <= 0))) {\n    node.error(\"Trạng thái còi không hợp lệ\", msg);\n    return null;\n}\nconst payload = {ringing:p.ringing, reason:p.reason};\nif (p.issuedAtMs !== undefined) payload.issuedAtMs = p.issuedAtMs;\nreturn {topic:msg.topic, payload, receivedAtMs:Date.now()};",
+        "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
         "x": 780,
-        "y": 510,
+        "y": 355,
         "wires": [
             [
                 "61574256f07bb589",
                 "38b1a27997331f37"
-            ],
-            [
-                "0d9375a7073b4d61"
-            ],
-            [
-                "c0350c340fadab51"
             ]
         ],
         "outputLabels": [
-            "Trạng thái còi → Dashboard và NC4",
-            "Độ mới",
-            "Phản hồi đúng lệnh"
+            "Trạng thái ESP32 hợp lệ"
         ]
     },
     {
@@ -631,34 +514,8 @@
         "statusVal": "",
         "statusType": "auto",
         "x": 1140,
-        "y": 460,
+        "y": 320,
         "wires": []
-    },
-    {
-        "id": "6d6b68c0bc647d64",
-        "type": "trigger",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "buzzer-data-timeout",
-        "op1": "",
-        "op2": "Dữ liệu cũ: hơn 10 giây chưa có cập nhật",
-        "op1type": "nul",
-        "op2type": "str",
-        "duration": "10",
-        "extend": true,
-        "overrideDelay": false,
-        "units": "s",
-        "reset": "",
-        "bytopic": "all",
-        "topic": "topic",
-        "outputs": 1,
-        "x": 360,
-        "y": 880,
-        "wires": [
-            [
-                "b8b68b81285c5efc"
-            ]
-        ]
     },
     {
         "id": "82d6233be7dcbeb7",
@@ -669,39 +526,11 @@
         "scope": [
             "9e7e71fdde61cadc"
         ],
-        "x": 200,
-        "y": 1000,
+        "x": 275,
+        "y": 680,
         "wires": [
             [
-                "46692982ffb8abea"
-            ]
-        ]
-    },
-    {
-        "id": "46692982ffb8abea",
-        "type": "change",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "buzzer-mqtt-text",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "status.text",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 500,
-        "y": 1000,
-        "wires": [
-            [
-                "cf302aa2065d168c"
+                "21b30e1c175d6b13"
             ]
         ]
     },
@@ -718,8 +547,8 @@
             "3eb4a5ae0e7ee3d3"
         ],
         "uncaught": false,
-        "x": 200,
-        "y": 600,
+        "x": 210,
+        "y": 970,
         "wires": [
             [
                 "304ec73362fb8acc"
@@ -740,8 +569,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 480,
-        "y": 600,
+        "x": 500,
+        "y": 970,
         "wires": []
     },
     {
@@ -752,31 +581,22 @@
         "name": "buzzer-init",
         "props": [
             {
-                "p": "payload"
-            },
-            {
-                "p": "buzzerText",
-                "v": "Chưa có dữ liệu / chưa xác nhận",
+                "p": "topic",
                 "vt": "str"
-            },
-            {
-                "p": "reset",
-                "v": "true",
-                "vt": "bool"
             }
         ],
         "repeat": "",
         "crontab": "",
         "once": true,
         "onceDelay": 0.1,
-        "topic": "",
-        "payload": "Chưa có dữ liệu / chưa xác nhận",
+        "topic": "buzzer-init",
+        "payload": "",
         "payloadType": "str",
-        "x": 200,
-        "y": 675,
+        "x": 275,
+        "y": 770,
         "wires": [
             [
-                "f8b6d225ce1df982"
+                "21b30e1c175d6b13"
             ]
         ]
     },
@@ -1241,73 +1061,19 @@
         "wires": []
     },
     {
-        "id": "c017a66e0469c732",
-        "type": "link in",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "→ buzzer-command-status",
-        "links": [
-            "6bea809e886df074",
-            "c0350c340fadab51",
-            "f8b6d225ce1df982"
-        ],
-        "x": 600,
-        "y": 810,
-        "wires": [
-            [
-                "dd39da440b6a6a8e"
-            ]
-        ]
-    },
-    {
-        "id": "e5651e025ea96ed9",
-        "type": "link in",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "→ buzzer-command-timeout",
-        "links": [
-            "6bea809e886df074",
-            "c0350c340fadab51",
-            "f8b6d225ce1df982"
-        ],
-        "x": 115,
-        "y": 760,
-        "wires": [
-            [
-                "78d5bf717a39a950"
-            ]
-        ]
-    },
-    {
-        "id": "6bea809e886df074",
-        "type": "link out",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "buzzer-command → buzzer-command-status, buzzer-command-timeout",
-        "mode": "link",
-        "links": [
-            "c017a66e0469c732",
-            "e5651e025ea96ed9"
-        ],
-        "x": 860,
-        "y": 420,
-        "wires": []
-    },
-    {
         "id": "cac3e05e7a902c14",
         "type": "link in",
         "z": "2018daf54cde9dc2",
         "g": "3fd9795962f651fc",
-        "name": "→ buzzer-status",
+        "name": "Trạng thái còi từ ESP32",
         "links": [
-            "38b1a27997331f37",
-            "f8b6d225ce1df982"
+            "38b1a27997331f37"
         ],
-        "x": 670,
-        "y": 690,
+        "x": 350,
+        "y": 590,
         "wires": [
             [
-                "2508ae485d4b6426"
+                "21b30e1c175d6b13"
             ]
         ]
     },
@@ -1316,98 +1082,14 @@
         "type": "link out",
         "z": "2018daf54cde9dc2",
         "g": "3fd9795962f651fc",
-        "name": "Còi → Dashboard và NC4",
+        "name": "Trạng thái còi → CB2 và NC4",
         "mode": "link",
         "links": [
             "cac3e05e7a902c14",
             "abe94e537f3142e4"
         ],
         "x": 1040,
-        "y": 520,
-        "wires": []
-    },
-    {
-        "id": "f68ea5c00cb96fb8",
-        "type": "link in",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "→ buzzer-data-status",
-        "links": [
-            "0d9375a7073b4d61",
-            "f8b6d225ce1df982"
-        ],
-        "x": 600,
-        "y": 930,
-        "wires": [
-            [
-                "b8b68b81285c5efc"
-            ]
-        ]
-    },
-    {
-        "id": "fe838fb73dcf8d45",
-        "type": "link in",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "→ buzzer-data-timeout",
-        "links": [
-            "0d9375a7073b4d61",
-            "f8b6d225ce1df982"
-        ],
-        "x": 115,
-        "y": 880,
-        "wires": [
-            [
-                "6d6b68c0bc647d64"
-            ]
-        ]
-    },
-    {
-        "id": "0d9375a7073b4d61",
-        "type": "link out",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "buzzer-status-process → buzzer-data-status, buzzer-data-timeout",
-        "mode": "link",
-        "links": [
-            "f68ea5c00cb96fb8",
-            "fe838fb73dcf8d45"
-        ],
-        "x": 1040,
-        "y": 580,
-        "wires": []
-    },
-    {
-        "id": "c0350c340fadab51",
-        "type": "link out",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "buzzer-status-process → buzzer-command-status, buzzer-command-timeout",
-        "mode": "link",
-        "links": [
-            "c017a66e0469c732",
-            "e5651e025ea96ed9"
-        ],
-        "x": 1040,
-        "y": 640,
-        "wires": []
-    },
-    {
-        "id": "f8b6d225ce1df982",
-        "type": "link out",
-        "z": "2018daf54cde9dc2",
-        "g": "3fd9795962f651fc",
-        "name": "buzzer-init → buzzer-status, buzzer-command-status, buzzer-command-timeout, buzzer-data-status, buzzer-data-timeout",
-        "mode": "link",
-        "links": [
-            "cac3e05e7a902c14",
-            "c017a66e0469c732",
-            "e5651e025ea96ed9",
-            "f68ea5c00cb96fb8",
-            "fe838fb73dcf8d45"
-        ],
-        "x": 405,
-        "y": 675,
+        "y": 395,
         "wires": []
     },
     {
@@ -2109,8 +1791,8 @@
         "z": "2018daf54cde9dc2",
         "g": "3fd9795962f651fc",
         "name": "Nút còi → NC9",
-        "x": 360,
-        "y": 350,
+        "x": 1250,
+        "y": 630,
         "wires": [],
         "links": [
             "a26d7aff65ef2931"
@@ -2123,8 +1805,8 @@
         "z": "2018daf54cde9dc2",
         "g": "3fd9795962f651fc",
         "name": "NC9 → lệnh còi",
-        "x": 460,
-        "y": 350,
+        "x": 350,
+        "y": 500,
         "wires": [
             [
                 "21b30e1c175d6b13"
@@ -2167,7 +1849,7 @@
                 "a26d7aff65ef2934"
             ]
         ],
-        "func": "const id = msg._client?.socketId;\nif (typeof id !== \"string\" || !id || ![\"ON\", \"OFF\"].includes(msg.payload)) return null;\nconst session = flow.get(\"nc9Sessions\")?.[id];\nconst saved = flow.get(\"nc9SavedSessions\")?.[session?.resumeHash];\nconst now = Date.now();\nconst deny = payload => [null, {_client:{socketId:id}, payload}];\nif (!session?.uid || !session.resumeHash || saved?.uid !== session.uid ||\n    saved.resumeHash !== session.resumeHash || !Number.isFinite(session.expiresAt) ||\n    !Number.isFinite(saved.expiresAt) || session.expiresAt <= now || saved.expiresAt <= now) {\n    return deny(\"Cần đăng nhập lại để điều khiển còi.\");\n}\nif (session.role !== \"operator\" || saved.role !== \"operator\" ||\n    session.allowControl !== true || saved.allowControl !== true) {\n    return deny(\"Tài khoản không có quyền điều khiển còi.\");\n}\nreturn [{payload:msg.payload}, null];",
+        "func": "const id = msg._client?.socketId;\nif (typeof id !== \"string\" || !id || ![\"ON\", \"OFF\"].includes(msg.payload)) return null;\nif (msg.buttonAction !== undefined && msg.buttonAction !== msg.payload) return null;\nconst session = flow.get(\"nc9Sessions\")?.[id];\nconst saved = flow.get(\"nc9SavedSessions\")?.[session?.resumeHash];\nconst now = Date.now();\nconst deny = payload => [null, {_client:{socketId:id}, payload}];\nif (!session?.uid || !session.resumeHash || saved?.uid !== session.uid ||\n    saved.resumeHash !== session.resumeHash || !Number.isFinite(session.expiresAt) ||\n    !Number.isFinite(saved.expiresAt) || session.expiresAt <= now || saved.expiresAt <= now) {\n    return deny(\"Cần đăng nhập lại để điều khiển còi.\");\n}\nif (session.role !== \"operator\" || saved.role !== \"operator\" ||\n    session.allowControl !== true || saved.allowControl !== true) {\n    return deny(\"Tài khoản không có quyền điều khiển còi.\");\n}\nreturn [{payload:msg.payload}, null];",
         "outputs": 2,
         "noerr": 0,
         "timeout": 0,
