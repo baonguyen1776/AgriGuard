@@ -18,6 +18,7 @@ compile_commands.json
 *_cred.json
 settings.local.js
 
-# Dependencies and OS files
+# Dependencies, local Node-RED runtime, and OS files
 node_modules/
+node-red/.runtime/
 .DS_Store
