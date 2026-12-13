@@ -6,6 +6,16 @@
 #include <cstdio>
 #include <cstring>
 
+namespace {
+// Omit the timestamp until SNTP has synchronized the ESP32 clock.
+void measurementTime(char (&field)[40], uint64_t measuredAtMs) {
+    if (measuredAtMs) {
+        std::snprintf(field, sizeof(field), ",\"measuredAtMs\":%llu",
+                      static_cast<unsigned long long>(measuredAtMs));
+    }
+}
+}  // namespace
+
 AgriGuardApp::AgriGuardApp(Print& log)
     : log_(log),
       dhtSensor_(AppConfig::Pins::kDhtPin, AppConfig::Timing::kDhtReadIntervalMs),
@@ -48,10 +58,12 @@ void AgriGuardApp::update() {
 
 void AgriGuardApp::publishDhtReading(const DhtReading& reading) {
     if (!reading.valid || !std::isfinite(reading.temp) || !std::isfinite(reading.hum)) return;
+    char timestamp[40] = {};
+    measurementTime(timestamp, mqtt_.unixTimeMs());
     char payload[128];
     const int length = std::snprintf(payload, sizeof(payload),
-        "{\"tempC\":%.1f,\"humPct\":%.1f,\"seq\":%lu}",
-        reading.temp, reading.hum, static_cast<unsigned long>(reading.seq));
+        "{\"tempC\":%.1f,\"humPct\":%.1f,\"seq\":%lu%s}",
+        reading.temp, reading.hum, static_cast<unsigned long>(reading.seq), timestamp);
     if (length > 0 && static_cast<size_t>(length) < sizeof(payload)) {
         mqtt_.publishJson(AppConfig::Topics::kTelemetryDht, payload);
     }
@@ -71,12 +83,15 @@ void AgriGuardApp::updateRoof(uint32_t nowMs) {
     if (!changed && !(mqtt_.isConnected() && due)) return;
 
     const bool closed = roofController_.isClosed();
+    char timestamp[40] = {};
+    measurementTime(timestamp, mqtt_.unixTimeMs());
     char payload[160];
     std::snprintf(payload, sizeof(payload),
-        "{\"state\":\"%s\",\"commandedAngleDeg\":%d,\"servo1AngleDeg\":%d,\"servo2AngleDeg\":%d,\"isWet\":%s}",
+        "{\"state\":\"%s\",\"commandedAngleDeg\":%d,\"servo1AngleDeg\":%d,\"servo2AngleDeg\":%d,\"isWet\":%s%s}",
         closed ? "CLOSED" : "OPEN",
         closed ? AppConfig::Roof::kClosedAngleDeg : AppConfig::Roof::kOpenAngleDeg,
-        servo1_.commandedAngle(), servo2_.commandedAngle(), roofController_.isWet() ? "true" : "false");
+        servo1_.commandedAngle(), servo2_.commandedAngle(), roofController_.isWet() ? "true" : "false",
+        timestamp);
     if (changed) {
         log_.print("[NC1] ");
         log_.println(payload);
