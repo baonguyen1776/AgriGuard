@@ -3,7 +3,7 @@
 ## Quy tắc cứng (Đọc kỹ nếu dùng AI hỗ trợ)
 - **KHÔNG** tạo thêm nhánh con (`foundation`, `simulator`...), làm duy nhất trên nhánh **`feat/bao`**.
 - **KHÔNG** tạo thêm file test giả, script phụ, hay Tab Simulator thừa thãi.
-- **KHÔNG** sửa file C++ của Kiệt (`RainSensor`, `Buzzer*`, `Roof*`) và **KHÔNG** commit đè `node-red/flows.json` khi chưa ghép bài cuối. CB1 hiện dùng `kDhtPin = 14` trong `AppConfig.h` theo Bảo xác nhận; các chân của Kiệt vẫn `-1`, không tự bật khi chưa chốt dây thật.
+- **KHÔNG** sửa file C++ của Kiệt (`RainSensor`, `Buzzer*`, `Roof*`) và **KHÔNG** commit đè `node-red/flows.json` khi chưa ghép bài cuối. **Ghi chú lịch sử trước tích hợp:** CB1 từng dùng `kDhtPin = 14`; các chân của Kiệt khi đó còn `-1`. **Bản ghép cuối:** người dùng đã chọn mapping `main`/Kiệt: DHT11 GPIO17, còi GPIO25, servo 1 GPIO26, servo 2 GPIO14, mưa DO GPIO27. Không dùng lại mapping cũ hoặc đấu DHT11 trùng servo 2 ở GPIO14; vẫn phải kiểm tra dây/nguồn thực tế trước khi nạp.
 - Mọi secret đọc từ `node-red/.env` (qua `${TEN_BIEN}` hoặc `env.get("TEN_BIEN")`). Pushsafer chỉ còn ~47 lượt free nên **cấm gọi lặp không có cooldown**.
 
 ---
