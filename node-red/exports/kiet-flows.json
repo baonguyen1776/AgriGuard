@@ -1790,7 +1790,8 @@
         "includeClientData": true,
         "acceptsClientConfig": [
             "ui-notification",
-            "ui-control"
+            "ui-control",
+            "ui-template"
         ],
         "showPathInSidebar": false,
         "headerContent": "page",
