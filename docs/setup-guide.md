@@ -46,11 +46,7 @@ Mô hình chuẩn của nhóm gồm **80% làm online độc lập ở nhà + 20
 
 2. **Cài đặt công cụ (Thống nhất cùng phiên bản giữa Bảo và Kiệt):**
    - Cài **Node.js LTS** và **Node-RED** (ghi lại đúng số phiên bản thực tế của hai máy để đối chiếu).
-   - Cài đúng gói giao diện Dashboard trong thư mục chạy Node-RED (`~/.node-red`):
-     ```bash
-     cd ~/.node-red
-     npm install @flowfuse/node-red-dashboard@1.36.0
-     ```
+   - Từ thư mục gốc, chạy `npm --prefix node-red run setup` để cài Dashboard trong `node-red/.runtime/`.
    - Cài extension **PlatformIO IDE** trên VS Code để biên dịch `firmware/`.
 
 3. **Tạo file cấu hình mật cục bộ (Tuyệt đối không đẩy lên Git):**
@@ -58,10 +54,9 @@ Mô hình chuẩn của nhóm gồm **80% làm online độc lập ở nhà + 20
    - **Cho Node-RED:** Xem danh sách tên biến trong `node-red/.env.example`, tạo file `.env` cục bộ (hoặc nạp biến môi trường khi chạy Node-RED). Trong Function node, luôn lấy khóa bằng `env.get("TEN_BIEN")` thay vì dán trực tiếp API key vào code.
    - Chia sẻ các khóa thật (MQTT, ThingSpeak, Pushsafer, Gemini, Firebase service account) qua kênh nhắn tin riêng an toàn; không chụp ảnh màn hình lộ key đưa vào báo cáo.
 
-4. **Chạy thử bản giao diện khung (Wireframe) lần đầu:**
-   - Khởi động `node-red` trên máy cá nhân, mở trình duyệt vào Editor (`http://127.0.0.1:1880`).
-   - Vào Menu → **Import** → chọn file `node-red/flows.json` (nên thử trên môi trường trống lần đầu).
-   - Kiểm tra không báo lỗi thiếu node lạ, bấm **Deploy** và mở `http://127.0.0.1:1880/dashboard` xác nhận khung giao diện hiển thị bình thường.
+4. **Chạy thử bản tích hợp lần đầu:**
+   - Từ thư mục gốc, chạy `npm --prefix node-red start`. Launcher nạp `node-red/flows.json` vào runtime riêng; không cần Import hay Deploy lại.
+   - Kiểm tra Editor (`http://127.0.0.1:1880`) và Dashboard (`http://127.0.0.1:1880/dashboard`).
 
 ---
 
@@ -118,7 +113,7 @@ Thống nhất chọn **1 laptop làm Máy Tích Hợp Chính** (ưu tiên máy 
    - Soát lại diff lần cuối (đảm bảo không lọt secret) → `commit` và `push` lên `main`.
 
 5. **Đồng bộ ngược về máy đồng đội:**
-   - Thành viên còn lại `git pull` nhánh `main` về → sao lưu flow cũ → xóa các tab cũ trong Editor để tránh trùng lặp → **Import** bản `node-red/flows.json` vừa pull về → gắn lại credentials cục bộ nếu cần → bấm **Deploy** kiểm tra chạy giống hệt máy tích hợp.
+   - Xuất thay đổi cần giữ từ Editor, dừng Node-RED, pull nhánh `main`, rồi chạy lại `npm --prefix node-red start` và tải lại Editor. Launcher [sao lưu và đồng bộ flow](../node-red/README.md) khi khởi động; không cần xóa tab hoặc Import lại.
 
 ---
 
@@ -138,7 +133,7 @@ Thống nhất chọn **1 laptop làm Máy Tích Hợp Chính** (ưu tiên máy 
 
 - [ ] Đã cài đúng phiên bản Node.js, Node-RED, `@flowfuse/node-red-dashboard` đã thống nhất và biên dịch thành công `firmware/` bằng PlatformIO.
 - [ ] Đã tự tạo `firmware/include/Secrets.h` và cấu hình biến môi trường Node-RED theo `node-red/.env.example` mà không làm lộ secret vào Git.
-- [ ] Đã Import bản tích hợp mới nhất `node-red/flows.json` và tự chạy thử được giao diện `/dashboard` trên chính laptop của mình.
+- [ ] Đã khởi động bản tích hợp mới nhất `node-red/flows.json` và tự chạy thử được giao diện `/dashboard` trên chính laptop của mình.
 - [ ] Hiểu và tự mở chỉ bài được khi giảng viên hỏi bất kỳ khâu nào thuộc chức năng mình phụ trách:
   - **Phần cứng & OOP:** Mở VS Code chỉ đúng lớp trong `firmware/src/` (`sensors/`, `actuators/`, `controllers/`, `app/`).
   - **Xử lý & Giao diện:** Mở **Node-RED Editor trên trình duyệt** chỉ đúng Tab, mở `MQTT node`, `Function node`, cửa sổ `Debug` và `UI node` *(không mở file `flows.json` thô để đọc code)*.

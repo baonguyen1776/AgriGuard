@@ -2,9 +2,13 @@
 
 ## 1. Hiện trạng
 
-`flows.json` hiện là **bản snapshot xuất từ wireframe mẫu**, gồm giao diện Dashboard (`/dashboard`), trang Sign Up, Sign In và các ô hiển thị giả lập. Các biểu đồ, nút bấm và khung đăng nhập hiện chưa nối MQTT hay dịch vụ thật.
+`node-red/flows.json` là **bản tích hợp dùng để khởi động**. Từ thư mục gốc AgriGuard, chạy `npm --prefix node-red start` (hoặc `npm start` trong `node-red/`). Sau khi pull bản mới, dừng tiến trình cũ bằng Ctrl+C, chạy lại lệnh và tải lại Editor. Launcher không tự pull Git hay thay đổi flow đang chạy.
 
-**Bản Bảo đang triển khai:** `exports/bao-flows.json` là export **Current flow / Formatted** của tab `[Bảo] AgriGuard`, đã nối CB1 + NC6. Subscribe `agriguard/telemetry/dht11`, nhận `{ tempC, humPct, seq }`; kiểm tra dữ liệu, hiển thị giờ nhận và quá hạn 10s. NC6 có danh sách tối đa 10 cảnh báo, hysteresis và cooldown 600000ms; đường gửi Pushsafer tự động đã nối. Node `CB1 - Chờ cảm biến` chỉ khởi tạo dòng trạng thái, không tạo số đo hoặc gọi API. Các node thử dư đã bỏ. Import bản export này nếu chạy ở máy mới; không ghi đè wireframe gốc để tích hợp thay đồng đội.
+Mỗi lần khởi động, launcher kiểm tra file nguồn và đồng bộ sang `.runtime/flows.json`. Nếu bản runtime khác, launcher sao lưu bản đó vào `.runtime/flows.json.<mã>.bak` trước khi thay thế. Nếu nguồn bị thiếu hoặc không hợp lệ, launcher dừng thay vì chạy bản cũ. `npm run setup` chỉ chuẩn bị môi trường, không thay thế runtime đã có.
+
+**Deploy trong Editor chỉ lưu vào runtime.** Trước khi khởi động lại, hãy xuất các thay đổi cần giữ. Trên máy tích hợp, dùng **Export → All flows → Formatted** để cập nhật `node-red/flows.json`. File trong `exports/` không được nạp tự động.
+
+**Bản Bảo đang triển khai:** `exports/bao-flows.json` là export **Current flow / Formatted** của tab `[Bảo] AgriGuard`, đã nối CB1 + NC6. Subscribe `agriguard/telemetry/dht11`, nhận `{ tempC, humPct, seq }`; kiểm tra dữ liệu, hiển thị giờ nhận và quá hạn 10s. NC6 có danh sách tối đa 10 cảnh báo, hysteresis và cooldown 600000ms; đường gửi Pushsafer tự động đã nối. Node `CB1 - Chờ cảm biến` chỉ khởi tạo dòng trạng thái, không tạo số đo hoặc gọi API. Các node thử dư đã bỏ. Chỉ Import bản export riêng khi ghép tab trên máy tích hợp.
 
 **Bằng chứng/giới hạn:** đã thử UI bằng mẫu an toàn và thấy cảnh báo quá hạn; đã gửi Pushsafer thành công lên iPhone đúng một lượt thử cuối. Chưa kiểm thử số đo từ ESP32 thật. Không bấm thử lại khi đường HTTP đang nối vì sẽ dùng quota. Cooldown dùng bộ nhớ context: mốc được giữ qua Deploy lại Function trong cùng tiến trình bằng `flow.nc6LastAlertAt`, nhưng không được bảo đảm sau khi khởi động lại Node-RED.
 
