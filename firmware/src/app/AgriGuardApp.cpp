@@ -71,18 +71,29 @@ void AgriGuardApp::publishDhtReading(const DhtReading& reading) {
 
 void AgriGuardApp::updateRoof(uint32_t nowMs) {
     const bool wasReady = roofController_.ready();
-    const bool changed = roofController_.update(nowMs);
+    const bool wasClosed = roofController_.isClosed();
+    const bool updated = roofController_.update(nowMs);
     if (!roofController_.ready()) {
         if (wasReady) log_.println("[NC1] Servo PWM failed, suspending roof status.");
         return;
     }
-    if (changed) roofPending_ = true;
+    // Keep sampling the raw input in RoofController. Only debounce rain-only reports,
+    // including the isWet value in heartbeats during chatter.
+    const bool closed = roofController_.isClosed();
+    const bool wet = roofController_.isWet();
+    if (updated) roofSignalSinceMs_ = nowMs;
+    const bool changed = !roofStatusInitialized_ || !wasReady || closed != wasClosed ||
+        (wet != roofStatusWet_ && nowMs - roofSignalSinceMs_ >= AppConfig::Timing::kRainStatusDebounceMs);
+    if (changed) {
+        roofStatusInitialized_ = true;
+        roofStatusWet_ = wet;
+        roofPending_ = true;
+    }
     const uint32_t generation = mqtt_.connectionGeneration();
     const bool due = roofPending_ || generation != roofConnectionGeneration_ ||
                      nowMs - lastRoofStatusMs_ >= AppConfig::Timing::kRoofStatusIntervalMs;
     if (!changed && !(mqtt_.isConnected() && due)) return;
 
-    const bool closed = roofController_.isClosed();
     char timestamp[40] = {};
     measurementTime(timestamp, mqtt_.unixTimeMs());
     char payload[160];
@@ -90,7 +101,7 @@ void AgriGuardApp::updateRoof(uint32_t nowMs) {
         "{\"state\":\"%s\",\"commandedAngleDeg\":%d,\"servo1AngleDeg\":%d,\"servo2AngleDeg\":%d,\"isWet\":%s%s}",
         closed ? "CLOSED" : "OPEN",
         closed ? AppConfig::Roof::kClosedAngleDeg : AppConfig::Roof::kOpenAngleDeg,
-        servo1_.commandedAngle(), servo2_.commandedAngle(), roofController_.isWet() ? "true" : "false",
+        servo1_.commandedAngle(), servo2_.commandedAngle(), roofStatusWet_ ? "true" : "false",
         timestamp);
     if (changed) {
         log_.print("[NC1] ");
