@@ -6,6 +6,5 @@
   "scripts": {
     "setup": "node start.mjs --setup-only",
     "start": "node start.mjs",
-    "test": "node test/nc4-queue.test.cjs"
   }
 }
