@@ -1,6 +1,6 @@
 [
     {
-        "id": "48768d170f3f4545",
+        "id": "66eca46b3de9bc7f",
         "type": "tab",
         "label": "[Bảo] AgriGuard",
         "disabled": false,
@@ -8,24 +8,24 @@
         "env": []
     },
     {
-        "id": "0a0e28fdea452cde",
+        "id": "b891ccc0e609907e",
         "type": "group",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
         "name": "CB1",
         "style": {
             "label": true
         },
         "nodes": [
-            "6840d6f7608b64a5",
-            "60e07eb1c90a5f7d",
-            "51b5c94078b354c8",
-            "5376fcac2ac5678b",
-            "1bbcfa2719856916",
-            "8b92d960b385c66d",
-            "0cbad906ba32201f",
-            "130324bf3f902d22",
-            "1988dee2e52f89b1",
-            "a3430e6953dcbac6"
+            "f068760b5359061a",
+            "d7e7b2febf1fde0c",
+            "237171f528056569",
+            "d9f6bc406326e041",
+            "c31aa713a7a3949f",
+            "75f90e190d9cfe5b",
+            "4ec2e64add5c8fdc",
+            "a43a31c7c22cc8a0",
+            "3f25b01af2ebb44e",
+            "d2d3766bef8fd6bc"
         ],
         "x": 194,
         "y": 19,
@@ -33,19 +33,19 @@
         "h": 462
     },
     {
-        "id": "ce9326683c9fac08",
+        "id": "a14123cd31e420e1",
         "type": "group",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
         "name": "NC6",
         "style": {
             "label": true
         },
         "nodes": [
-            "a8a27b43fcd9769f",
-            "2964145b6656eedb",
-            "999621dca1b13b02",
-            "1149cc07028c7307",
-            "2df43f06aa0c46e6"
+            "67ebe0e360fe051a",
+            "bb3c8d6337e1084e",
+            "cf6108937df89724",
+            "1e705e5711b5f6a9",
+            "0a97afc21f092997"
         ],
         "x": 854,
         "y": 579,
@@ -53,39 +53,39 @@
         "h": 202
     },
     {
-        "id": "b223495eebbda321",
+        "id": "b2b4885b2d491505",
         "type": "group",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
         "name": "NC9",
         "style": {
             "label": true
         },
         "nodes": [
-            "56de7abc8f2e5710",
-            "3ee28142a507650f",
-            "4d5ea22dce70b27a",
-            "6c99057bb37b7740",
-            "58c5e8a226e98312",
-            "117955744072e88e",
-            "1b82d5a410779961",
-            "5a424d71d9c9362c",
-            "abb6b9a56b4a9c0a",
-            "0de36a0ed44c7039",
-            "df1bb7c7ca21b952",
-            "23936364497d6f13",
-            "9f63df35732b5ddf",
-            "aa709bc851079bd3",
-            "bb4a601b54b345a4",
-            "3716bfa6c0774bcc",
-            "8668596e69182cb5",
-            "4ba99bf54412b7db",
-            "27ba735e712ff074",
-            "f0234ff5eca73f60",
-            "421f81259035623c",
-            "c405a356d1781348",
-            "7dc4e06f2c4792bf",
-            "268fdcd48f4ec6be",
-            "46f1642fc31dea96"
+            "0818a69efb5d509a",
+            "920df1e8b2d59787",
+            "4f6622f2c0587691",
+            "807ef9c3ef01400e",
+            "df27b3d9656cf91a",
+            "8e903b15145eb110",
+            "fe0b3c51e1e4bc68",
+            "6263aff6bd953886",
+            "850d91bc014e402f",
+            "b8410185c5894198",
+            "38b97d4cdfca7d7b",
+            "022869a2de268502",
+            "e8a46124b8381bd5",
+            "5a865972c68af3c3",
+            "b6311c02e8a0e687",
+            "7293d54fc8a246f7",
+            "23679062191d4385",
+            "6274803db2d945a7",
+            "fce86f09373b012b",
+            "53c35b5c96e582fa",
+            "0a11be89ef70572d",
+            "e08e89887af66a35",
+            "840bdcfda1bdf8ed",
+            "5cd5f70908c7256a",
+            "59643ef44de27b8e"
         ],
         "x": 174,
         "y": 1319,
@@ -93,317 +93,33 @@
         "h": 442
     },
     {
-        "id": "c57a48a1a4652870",
-        "type": "ui-base",
-        "name": "My Dashboard",
-        "path": "/dashboard",
-        "appIcon": "",
-        "includeClientData": true,
-        "acceptsClientConfig": [
-            "ui-notification",
-            "ui-control",
-            "ui-template"
-        ],
-        "showPathInSidebar": false,
-        "headerContent": "page",
-        "navigationStyle": "none",
-        "titleBarStyle": "default",
-        "showReconnectNotification": true,
-        "notificationDisplayTime": 1,
-        "showDisconnectNotification": true,
-        "allowInstall": false
-    },
-    {
-        "id": "03bf2651a5319164",
-        "type": "ui-theme",
-        "name": "Default Theme",
-        "colors": {
-            "surface": "#fcfcfd",
-            "primary": "#8cb99c",
-            "bgPage": "#f9f9fb",
-            "groupBg": "#ffffff",
-            "groupOutline": "#d9d9e0"
+        "id": "be60c2b0586fe78e",
+        "type": "group",
+        "z": "66eca46b3de9bc7f",
+        "name": "NC5",
+        "style": {
+            "label": true
         },
-        "sizes": {
-            "density": "default",
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
-    },
-    {
-        "id": "6c5447ce1bc52b7c",
-        "type": "ui-page",
-        "name": "Dashboard",
-        "ui": "c57a48a1a4652870",
-        "path": "/page1",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "03bf2651a5319164",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
+        "nodes": [
+            "5d1dff18aed9b423",
+            "96383984106957cd",
+            "07631a454e4a6e8e",
+            "d2a6f1e5ccca87c3",
+            "61144f53d04c2429",
+            "0b57bb8fa1b8bb6e",
+            "daebe509ac202ba8",
+            "7c7b42f88ea2c944"
         ],
-        "tabs": [],
-        "order": 1,
-        "className": "",
-        "visible": true,
-        "disabled": false
+        "x": 190.9940643310547,
+        "y": 919,
+        "w": 1655.0059356689453,
+        "h": 202
     },
     {
-        "id": "2f1dc0206d4eee4f",
-        "type": "ui-page",
-        "name": "Sign Up",
-        "ui": "c57a48a1a4652870",
-        "path": "/page2",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "03bf2651a5319164",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "order": 2,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "f49f6b490d778143",
-        "type": "ui-page",
-        "name": "Sign In",
-        "ui": "c57a48a1a4652870",
-        "path": "/page3",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "03bf2651a5319164",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "order": 3,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "8cb3eb7298b7cc26",
-        "type": "ui-group",
-        "name": "Trạng thái nhiệt/ẩm",
-        "page": "6c5447ce1bc52b7c",
-        "width": "12",
-        "height": 1,
-        "order": 1,
-        "showTitle": false,
-        "className": "bao-status",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "d31a2dd84c142a6f",
-        "type": "ui-group",
-        "name": "Nhiệt độ",
-        "page": "6c5447ce1bc52b7c",
-        "width": "4",
-        "height": 1,
-        "order": 2,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "42d4dd2524fa9791",
-        "type": "ui-group",
-        "name": "Độ ẩm",
-        "page": "6c5447ce1bc52b7c",
-        "width": "4",
-        "height": 1,
-        "order": 3,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "0a2a4fce924c95a3",
-        "type": "ui-group",
-        "name": "Biểu đồ",
-        "page": "6c5447ce1bc52b7c",
-        "width": "12",
-        "height": 1,
-        "order": 6,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "a472afce3718cf53",
-        "type": "ui-group",
-        "name": "Đăng kí",
-        "page": "2f1dc0206d4eee4f",
-        "width": "6",
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "signup-centered",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "25b4bb4d33557fad",
-        "type": "ui-group",
-        "name": "Đăng nhập",
-        "page": "f49f6b490d778143",
-        "width": 6,
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "signin-centered",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "10e67162f0b6bce2",
-        "type": "tls-config",
-        "name": "agriguard-mqtt-tls",
-        "certType": "files",
-        "cert": "",
-        "key": "",
-        "p12": "",
-        "p12name": "",
-        "ca": "",
-        "certname": "",
-        "keyname": "",
-        "caname": "emqxsl-ca.crt",
-        "servername": "${MQTT_BROKER_HOST}",
-        "verifyservercert": true,
-        "alpnprotocol": "",
-        "certEnv": "",
-        "keyEnv": "",
-        "caEnv": ""
-    },
-    {
-        "id": "49a80c87dd68a655",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "@flowfuse/node-red-dashboard": "1.36.0"
-        }
-    },
-    {
-        "id": "08dcd28ef8337939",
-        "type": "mqtt-broker",
-        "name": "agriguard-mqtt-broker",
-        "broker": "${MQTT_BROKER_HOST}",
-        "port": "${MQTT_BROKER_PORT}",
-        "tls": "10e67162f0b6bce2",
-        "clientid": "${MQTT_CLIENT_ID}",
-        "autoConnect": true,
-        "usetls": true,
-        "protocolVersion": 4,
-        "keepalive": 60,
-        "cleansession": true,
-        "autoUnsubscribe": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthRetain": "false",
-        "birthPayload": "",
-        "birthMsg": {},
-        "closeTopic": "",
-        "closeQos": "0",
-        "closeRetain": "false",
-        "closePayload": "",
-        "closeMsg": {},
-        "willTopic": "",
-        "willQos": "0",
-        "willRetain": "false",
-        "willPayload": "",
-        "willMsg": {},
-        "userProps": "",
-        "sessionExpiry": ""
-    },
-    {
-        "id": "6840d6f7608b64a5",
+        "id": "f068760b5359061a",
         "type": "ui-text",
-        "z": "48768d170f3f4545",
-        "g": "0a0e28fdea452cde",
+        "z": "66eca46b3de9bc7f",
+        "g": "b891ccc0e609907e",
         "group": "d31a2dd84c142a6f",
         "order": 1,
         "width": 0,
@@ -425,10 +141,10 @@
         "wires": []
     },
     {
-        "id": "60e07eb1c90a5f7d",
+        "id": "d7e7b2febf1fde0c",
         "type": "ui-text",
-        "z": "48768d170f3f4545",
-        "g": "0a0e28fdea452cde",
+        "z": "66eca46b3de9bc7f",
+        "g": "b891ccc0e609907e",
         "group": "42d4dd2524fa9791",
         "order": 1,
         "width": 0,
@@ -450,9 +166,10 @@
         "wires": []
     },
     {
-        "id": "b5b592e71a0ba739",
+        "id": "5d1dff18aed9b423",
         "type": "ui-chart",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
+        "g": "be60c2b0586fe78e",
         "group": "0a2a4fce924c95a3",
         "name": "temp-history-chart",
         "label": "Nhiệt độ (°C)",
@@ -509,14 +226,13 @@
         "y": 960,
         "wires": [
             []
-        ],
-        "g": "dd7535cb1e7de482"
+        ]
     },
     {
-        "id": "56de7abc8f2e5710",
+        "id": "0818a69efb5d509a",
         "type": "ui-form",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "signup-form",
         "group": "a472afce3718cf53",
         "label": "",
@@ -565,15 +281,15 @@
         "y": 1420,
         "wires": [
             [
-                "58c5e8a226e98312"
+                "df27b3d9656cf91a"
             ]
         ]
     },
     {
-        "id": "3ee28142a507650f",
+        "id": "920df1e8b2d59787",
         "type": "ui-template",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "group": "",
         "page": "2f1dc0206d4eee4f",
         "ui": "",
@@ -596,10 +312,10 @@
         ]
     },
     {
-        "id": "4d5ea22dce70b27a",
+        "id": "4f6622f2c0587691",
         "type": "ui-form",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "signin-form",
         "group": "25b4bb4d33557fad",
         "label": "",
@@ -640,15 +356,15 @@
         "y": 1620,
         "wires": [
             [
-                "9f63df35732b5ddf"
+                "e8a46124b8381bd5"
             ]
         ]
     },
     {
-        "id": "6c99057bb37b7740",
+        "id": "807ef9c3ef01400e",
         "type": "ui-template",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "group": "",
         "page": "f49f6b490d778143",
         "ui": "",
@@ -671,10 +387,10 @@
         ]
     },
     {
-        "id": "a8a27b43fcd9769f",
+        "id": "67ebe0e360fe051a",
         "type": "ui-template",
-        "z": "48768d170f3f4545",
-        "g": "ce9326683c9fac08",
+        "z": "66eca46b3de9bc7f",
+        "g": "a14123cd31e420e1",
         "group": "",
         "page": "6c5447ce1bc52b7c",
         "ui": "",
@@ -697,9 +413,10 @@
         ]
     },
     {
-        "id": "0b96f877fe561b83",
+        "id": "96383984106957cd",
         "type": "ui-button-group",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
+        "g": "be60c2b0586fe78e",
         "name": "duration-toggle",
         "group": "0a2a4fce924c95a3",
         "order": 2,
@@ -732,15 +449,15 @@
         "y": 1000,
         "wires": [
             [
-                "5597d834652a642d"
+                "61144f53d04c2429"
             ]
-        ],
-        "g": "dd7535cb1e7de482"
+        ]
     },
     {
-        "id": "013c325cff0dd705",
+        "id": "07631a454e4a6e8e",
         "type": "ui-chart",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
+        "g": "be60c2b0586fe78e",
         "group": "0a2a4fce924c95a3",
         "name": "hum-history-chart",
         "label": "Độ ẩm (%)",
@@ -797,14 +514,13 @@
         "y": 1020,
         "wires": [
             []
-        ],
-        "g": "dd7535cb1e7de482"
+        ]
     },
     {
-        "id": "51b5c94078b354c8",
+        "id": "237171f528056569",
         "type": "mqtt in",
-        "z": "48768d170f3f4545",
-        "g": "0a0e28fdea452cde",
+        "z": "66eca46b3de9bc7f",
+        "g": "b891ccc0e609907e",
         "name": "CB1 - Nhận nhiệt ẩm",
         "topic": "agriguard/telemetry/dht11",
         "qos": "2",
@@ -818,15 +534,15 @@
         "y": 240,
         "wires": [
             [
-                "1bbcfa2719856916"
+                "c31aa713a7a3949f"
             ]
         ]
     },
     {
-        "id": "5376fcac2ac5678b",
+        "id": "d9f6bc406326e041",
         "type": "inject",
-        "z": "48768d170f3f4545",
-        "g": "0a0e28fdea452cde",
+        "z": "66eca46b3de9bc7f",
+        "g": "b891ccc0e609907e",
         "name": "CB1 - Chờ cảm biến",
         "props": [
             {
@@ -848,15 +564,15 @@
         "y": 440,
         "wires": [
             [
-                "0cbad906ba32201f"
+                "4ec2e64add5c8fdc"
             ]
         ]
     },
     {
-        "id": "1bbcfa2719856916",
+        "id": "c31aa713a7a3949f",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "0a0e28fdea452cde",
+        "z": "66eca46b3de9bc7f",
+        "g": "b891ccc0e609907e",
         "name": "CB1 - Kiểm tra DHT",
         "func": "// Không coi gói MQTT lưu lại từ trước là số đo mới.\nif (msg.retain === true) {\n    node.warn(\"CB1: Bỏ qua bản tin retained, chờ số đo mới\");\n    return null;\n}\n\nconst data = msg.payload;\nif (!data || typeof data !== \"object\" || Array.isArray(data)) {\n    node.warn(\"CB1: Dữ liệu phải là đối tượng JSON\");\n    return null;\n}\nif (!Number.isFinite(data.tempC) || !Number.isFinite(data.humPct)\n    || data.humPct < 0 || data.humPct > 100) {\n    node.warn(\"CB1: Nhiệt độ hoặc độ ẩm không hợp lệ\");\n    return null;\n}\n\nmsg.receivedAt = Date.now();\nreturn msg;",
         "outputs": 1,
@@ -869,18 +585,18 @@
         "y": 240,
         "wires": [
             [
-                "8b92d960b385c66d",
-                "130324bf3f902d22",
-                "a3430e6953dcbac6",
-                "2964145b6656eedb"
+                "75f90e190d9cfe5b",
+                "a43a31c7c22cc8a0",
+                "d2d3766bef8fd6bc",
+                "bb3c8d6337e1084e"
             ]
         ]
     },
     {
-        "id": "8b92d960b385c66d",
+        "id": "75f90e190d9cfe5b",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "0a0e28fdea452cde",
+        "z": "66eca46b3de9bc7f",
+        "g": "b891ccc0e609907e",
         "name": "CB1 - Hiển thị",
         "func": "const { tempC, humPct } = msg.payload;\n\nreturn [\n    { ...msg, payload: tempC + \" °C\"},\n    { ...msg, payload: humPct + \" %\"}\n];",
         "outputs": 2,
@@ -893,19 +609,19 @@
         "y": 100,
         "wires": [
             [
-                "6840d6f7608b64a5"
+                "f068760b5359061a"
             ],
             [
-                "60e07eb1c90a5f7d"
+                "d7e7b2febf1fde0c"
             ]
         ]
     },
     {
-        "id": "0cbad906ba32201f",
+        "id": "4ec2e64add5c8fdc",
         "type": "ui-text",
-        "z": "48768d170f3f4545",
-        "g": "0a0e28fdea452cde",
-        "group": "8cb3eb7298b7cc26",
+        "z": "66eca46b3de9bc7f",
+        "g": "b891ccc0e609907e",
+        "group": "652421c5a9a9f718",
         "order": 1,
         "width": 0,
         "height": 0,
@@ -926,10 +642,10 @@
         "wires": []
     },
     {
-        "id": "130324bf3f902d22",
+        "id": "a43a31c7c22cc8a0",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "0a0e28fdea452cde",
+        "z": "66eca46b3de9bc7f",
+        "g": "b891ccc0e609907e",
         "name": "CB1 - TGian cập nhật",
         "func": "const time = new Date(msg.receivedAt).toLocaleTimeString(\n    \"vi-VN\", \n    { timeZone: \"Asia/Ho_Chi_Minh\"}\n);\n\nmsg.payload = \"Cập nhật: \" + time + \" - Dữ liệu mới\";\nreturn msg;",
         "outputs": 1,
@@ -942,15 +658,15 @@
         "y": 280,
         "wires": [
             [
-                "0cbad906ba32201f"
+                "4ec2e64add5c8fdc"
             ]
         ]
     },
     {
-        "id": "1988dee2e52f89b1",
+        "id": "3f25b01af2ebb44e",
         "type": "ui-template",
-        "z": "48768d170f3f4545",
-        "g": "0a0e28fdea452cde",
+        "z": "66eca46b3de9bc7f",
+        "g": "b891ccc0e609907e",
         "group": "",
         "page": "6c5447ce1bc52b7c",
         "ui": "",
@@ -973,10 +689,10 @@
         ]
     },
     {
-        "id": "a3430e6953dcbac6",
+        "id": "d2d3766bef8fd6bc",
         "type": "trigger",
-        "z": "48768d170f3f4545",
-        "g": "0a0e28fdea452cde",
+        "z": "66eca46b3de9bc7f",
+        "g": "b891ccc0e609907e",
         "name": "CB1 - Quá hạn 10s",
         "op1": "",
         "op2": "Dữ liệu đã quá hạn (10s)",
@@ -994,15 +710,15 @@
         "y": 360,
         "wires": [
             [
-                "0cbad906ba32201f"
+                "4ec2e64add5c8fdc"
             ]
         ]
     },
     {
-        "id": "2964145b6656eedb",
+        "id": "bb3c8d6337e1084e",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "ce9326683c9fac08",
+        "z": "66eca46b3de9bc7f",
+        "g": "a14123cd31e420e1",
         "name": "NC6 - Kiểm tra ngưỡng và Cooldown",
         "func": "const data = msg.payload;\nif (!data || !Number.isFinite(data.tempC) || !Number.isFinite(data.humPct)\n    || data.humPct < 0 || data.humPct > 100) {\n    node.warn(\"NC6: Dữ liệu nhiệt độ/độ ẩm không hợp lệ\");\n    return null;\n}\n\nconst temp = data.tempC;\nconst hum = data.humPct;\nconst now = Date.now();\nconst cooldown = 600000; // 10 phút\nconst outOfRange = temp < 15 || temp > 35 || hum < 40 || hum > 85;\nconst safe = temp >= 16 && temp <= 34 && hum >= 42 && hum <= 83;\n\nlet alertOn = context.get(\"alertActive\") === true;\nif (outOfRange) alertOn = true;\nelse if (safe) alertOn = false;\ncontext.set(\"alertActive\", alertOn);\n\n// Flow context giữ mốc khi Function được Deploy lại trong cùng tiến trình.\nconst lastAlert = context.get(\"lastAlertAt\") ?? flow.get(\"nc6LastAlertAt\");\nlet alertMsg = null;\nif (alertOn && (lastAlert === undefined || now - lastAlert >= cooldown)) {\n    const alert = {\n        title: \"Cảnh báo AgriGuard\",\n        message: \"Nhiệt độ: \" + temp + \" °C; độ ẩm: \" + hum + \" %. Trạng thái cảnh báo đang bật.\",\n        time: new Date(now).toISOString()\n    };\n    const saved = flow.get(\"notifications\");\n    const alerts = Array.isArray(saved) ? saved : [];\n    flow.set(\"notifications\", [alert, ...alerts].slice(0, 10));\n    context.set(\"lastAlertAt\", now);\n    flow.set(\"nc6LastAlertAt\", now);\n    alertMsg = { payload: alert };\n}\n\nnode.status({ fill: alertOn ? \"red\" : \"green\", shape: \"dot\",\n    text: alertOn ? \"Cảnh báo - cooldown 10 phút\" : \"Trong giới hạn\" });\nreturn [{ payload: flow.get(\"notifications\") || [] }, alertMsg];",
         "outputs": 2,
@@ -1015,18 +731,18 @@
         "y": 680,
         "wires": [
             [
-                "a8a27b43fcd9769f"
+                "67ebe0e360fe051a"
             ],
             [
-                "1149cc07028c7307"
+                "1e705e5711b5f6a9"
             ]
         ]
     },
     {
-        "id": "999621dca1b13b02",
+        "id": "cf6108937df89724",
         "type": "http request",
-        "z": "48768d170f3f4545",
-        "g": "ce9326683c9fac08",
+        "z": "66eca46b3de9bc7f",
+        "g": "a14123cd31e420e1",
         "name": "NC6 - Gửi Pushsafer",
         "method": "POST",
         "ret": "obj",
@@ -1043,15 +759,15 @@
         "y": 740,
         "wires": [
             [
-                "2df43f06aa0c46e6"
+                "0a97afc21f092997"
             ]
         ]
     },
     {
-        "id": "1149cc07028c7307",
+        "id": "1e705e5711b5f6a9",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "ce9326683c9fac08",
+        "z": "66eca46b3de9bc7f",
+        "g": "a14123cd31e420e1",
         "name": "NC6 - Setup Pushsafer",
         "func": "const key = env.get(\"PUSHSAFER_PRIVATE_KEY\");\nconst deviceId = env.get(\"PUSHSAFER_DEVICE_ID\");\nconst alert = msg.payload;\n\nif (!key || !deviceId) {\n    node.error(\"Thiếu cấu hình\");\n    return null;\n}\n\nmsg.headers = {\n    \"Content-Type\": \"application/x-www-form-urlencoded\"\n};\n\nmsg.payload = {\n    k: key,\n    d: deviceId,\n    t: alert.title,\n    m: alert.message\n};\n\nreturn msg;",
         "outputs": 1,
@@ -1064,15 +780,15 @@
         "y": 740,
         "wires": [
             [
-                "999621dca1b13b02"
+                "cf6108937df89724"
             ]
         ]
     },
     {
-        "id": "2df43f06aa0c46e6",
+        "id": "0a97afc21f092997",
         "type": "debug",
-        "z": "48768d170f3f4545",
-        "g": "ce9326683c9fac08",
+        "z": "66eca46b3de9bc7f",
+        "g": "a14123cd31e420e1",
         "name": "NC6 - Phản hồi Pushsafer",
         "active": true,
         "tosidebar": true,
@@ -1087,10 +803,10 @@
         "wires": []
     },
     {
-        "id": "58c5e8a226e98312",
+        "id": "df27b3d9656cf91a",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Kiểm tra đăng ký",
         "func": "const data = msg.payload || {}\nconst email = typeof data.email === \"string\" ? data.email.trim() : \"\";\nconst password = data.password;\nconst confirmPassword = data[\"confirm-password\"];\n\nlet error = \"\";\n\nif (!email) error = \"Vui lòng nhập email.\";\nelse if (typeof password !== \"string\" || password.length < 6) error = \"Mật khẩu phải có ít nhất 6 ký tự.\";\nelse if (password !== confirmPassword) error = \"Mật khẩu xác nhận không khớp.\";\n\nif (error) {\n    return [\n        null,\n        { _client: msg._client, payload: error }\n    ];\n}\n\nconst apiKey = env.get(\"FIREBASE_WEB_API_KEY\");\nconst projectId = env.get(\"FIREBASE_PROJECT_ID\");\nif (!apiKey || !projectId) {\n    return [\n        null,\n        {\n            _client: msg._client,\n            payload: \"Thiếu cấu hình Firebase Web API key.\"\n        }\n    ];\n}\n\nmsg.method = \"POST\";\nmsg.url =\n    \"https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=\"\n    + encodeURIComponent(apiKey);\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = { email, password, returnSecureToken: true };\nreturn [msg, null];",
         "outputs": 2,
@@ -1103,18 +819,18 @@
         "y": 1420,
         "wires": [
             [
-                "1b82d5a410779961"
+                "fe0b3c51e1e4bc68"
             ],
             [
-                "117955744072e88e"
+                "8e903b15145eb110"
             ]
         ]
     },
     {
-        "id": "117955744072e88e",
+        "id": "8e903b15145eb110",
         "type": "ui-template",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "group": "",
         "page": "2f1dc0206d4eee4f",
         "ui": "",
@@ -1137,10 +853,10 @@
         ]
     },
     {
-        "id": "1b82d5a410779961",
+        "id": "fe0b3c51e1e4bc68",
         "type": "http request",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Firebase đăng ký",
         "method": "POST",
         "ret": "obj",
@@ -1157,15 +873,15 @@
         "y": 1400,
         "wires": [
             [
-                "5a424d71d9c9362c"
+                "6263aff6bd953886"
             ]
         ]
     },
     {
-        "id": "5a424d71d9c9362c",
+        "id": "6263aff6bd953886",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Kết quả đăng ký",
         "func": "const result = msg.payload;\nconst message = typeof result?.error?.message === \"string\"\n    ? result.error.message : \"\";\nconst candidate = message.split(\" : \")[0];\nconst reason = result?.error?.details?.find(\n    item => typeof item?.reason === \"string\"\n)?.reason;\nconst safeCode = value => typeof value === \"string\"\n    && /^[A-Z][A-Z0-9_]{0,79}$/.test(value);\nlet code = safeCode(reason) ? reason\n    : safeCode(candidate) ? candidate : \"UNKNOWN_RESPONSE\";\nif (/API key not valid/i.test(message)) code = \"API_KEY_INVALID\";\nconst httpStatus = Number.isInteger(msg.statusCode)\n    ? msg.statusCode : \"NETWORK_ERROR\";\n\n// Chỉ lưu mã chẩn đoán, không lưu mật khẩu, API key hoặc token.\ncontext.set(\"lastResponse\", {\n    httpStatus, code, bodyType: typeof result\n});\n\nif (msg.statusCode === 200\n    && typeof result?.localId === \"string\" && result.localId\n    && typeof result?.idToken === \"string\" && result.idToken) {\n    node.status({ fill: \"green\", shape: \"dot\", text: \"Auth OK\" });\n    return [msg, null];\n}\n\nnode.status({\n    fill: \"red\", shape: \"dot\", text: \"HTTP \" + httpStatus + \" \" + code\n});\nconst errors = {\n    EMAIL_EXISTS: \"Email này đã được đăng ký.\",\n    INVALID_EMAIL: \"Email không hợp lệ.\",\n    WEAK_PASSWORD: \"Mật khẩu chưa đủ mạnh.\",\n    OPERATION_NOT_ALLOWED: \"Firebase chưa bật Email/Password.\",\n    TOO_MANY_ATTEMPTS_TRY_LATER: \"Quá nhiều lần thử. Hãy thử lại sau.\",\n    API_KEY_INVALID: \"Firebase từ chối API key: cần kiểm tra lại cấu hình Web API key.\",\n    API_KEY_SERVICE_BLOCKED: \"API key chưa được phép gọi Firebase Authentication.\",\n    API_KEY_HTTP_REFERRER_BLOCKED: \"Giới hạn referrer của API key không phù hợp với request từ Node-RED.\",\n    API_KEY_IP_ADDRESS_BLOCKED: \"Địa chỉ IP của Node-RED không được API key cho phép.\",\n    SERVICE_DISABLED: \"Dịch vụ Authentication cần thiết chưa được bật cho dự án.\"\n};\n\nreturn [\n    null,\n    {\n        _client: msg._client,\n        payload: errors[code]\n            || \"Chưa xác nhận được đăng ký (HTTP \" + httpStatus\n                + \", \" + code + \"). Cần kiểm tra phản hồi Firebase.\"\n    }\n];",
         "outputs": 2,
@@ -1178,18 +894,18 @@
         "y": 1400,
         "wires": [
             [
-                "abb6b9a56b4a9c0a"
+                "850d91bc014e402f"
             ],
             [
-                "117955744072e88e"
+                "8e903b15145eb110"
             ]
         ]
     },
     {
-        "id": "abb6b9a56b4a9c0a",
+        "id": "850d91bc014e402f",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Chuẩn bị hồ sơ",
         "func": "const account = msg.payload;\nconst projectId = env.get(\"FIREBASE_PROJECT_ID\");\n\nif (!projectId || !account?.localId || !account?.idToken || !account?.email) {\n    return [\n        null,\n        {\n            _client: msg._client,\n            payload: \"Có lỗi trong quá trình tạo hồ sơ tài khoản. Thử lại sau.\"\n        }\n    ];\n}\n\nconst request = {\n    _client: msg._client,\n    method: \"PATCH\",\n    url: \"https://firestore.googleapis.com/v1/projects/\"\n        + encodeURIComponent(projectId)\n        + \"/databases/(default)/documents/users/\"\n        + encodeURIComponent(account.localId)\n        + \"?currentDocument.exists=false\",\n    headers: {\n        \"Content-Type\": \"application/json\",\n        Authorization: \"Bearer \" + account.idToken\n    },\n    payload: {\n        fields: {\n            email: { stringValue: account.email },\n            role: { stringValue: \"operator\" },\n            allowControl: { booleanValue: true },\n            createdAt: {\n                timestampValue: new Date().toISOString()\n            }\n        }\n    }\n};\n\nreturn [request, null];",
         "outputs": 2,
@@ -1202,18 +918,18 @@
         "y": 1400,
         "wires": [
             [
-                "0de36a0ed44c7039"
+                "b8410185c5894198"
             ],
             [
-                "117955744072e88e"
+                "8e903b15145eb110"
             ]
         ]
     },
     {
-        "id": "0de36a0ed44c7039",
+        "id": "b8410185c5894198",
         "type": "http request",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Lưu hồ sơ",
         "method": "use",
         "ret": "obj",
@@ -1230,15 +946,15 @@
         "y": 1400,
         "wires": [
             [
-                "df1bb7c7ca21b952"
+                "38b97d4cdfca7d7b"
             ]
         ]
     },
     {
-        "id": "df1bb7c7ca21b952",
+        "id": "38b97d4cdfca7d7b",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Kết quả lưu hồ sơ",
         "func": "const profile = msg.payload;\n\nconst saved = msg.statusCode === 200\n    && typeof profile?.name === \"string\"\n    && typeof profile?.fields?.email?.stringValue === \"string\";\n\nif (saved) {\n    return [\n        {\n            _client: msg._client,\n            payload: \"Đăng ký thành công!\"\n        }, null\n    ];\n}\n\nreturn [\n    null,\n    {\n        _client: msg._client,\n        payload: \"Tài khoản đã được tạo nhưng chưa xác nhận lưu được hồ sơ. Đừng đăng ký lại ngay.\"\n    }\n];",
         "outputs": 2,
@@ -1251,18 +967,18 @@
         "y": 1400,
         "wires": [
             [
-                "23936364497d6f13"
+                "022869a2de268502"
             ],
             [
-                "117955744072e88e"
+                "8e903b15145eb110"
             ]
         ]
     },
     {
-        "id": "23936364497d6f13",
+        "id": "022869a2de268502",
         "type": "ui-notification",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "ui": "c57a48a1a4652870",
         "position": "center center",
         "colorDefault": true,
@@ -1284,10 +1000,10 @@
         ]
     },
     {
-        "id": "9f63df35732b5ddf",
+        "id": "e8a46124b8381bd5",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Kiểm tra đăng nhập",
         "func": "const data = msg.payload || {};\nconst email = typeof data.email === \"string\" ? data.email.trim() : \"\";\nconst password = data.password;\nconst apiKey = env.get(\"FIREBASE_WEB_API_KEY\");\nconst projectId = env.get(\"FIREBASE_PROJECT_ID\");\n\nlet error = \"\";\n\nif (!email) {\n    error = \"Vui lòng nhập email.\";\n} else if (typeof password !== \"string\" || !password) {\n    error = \"Vui lòng nhập mật khẩu.\";\n} else if (!apiKey || !projectId) {\n    error = \"Thiếu cấu hình.\";\n}\n\nif (error) {\n    return [\n        null,\n        { _client: msg._client, payload: error }\n    ];\n}\n\nmsg.method = \"POST\";\nmsg.url = \n    \"https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=\"\n    + encodeURIComponent(apiKey);\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    email, password, returnSecureToken: true\n}\n\nreturn [msg, null];",
         "outputs": 2,
@@ -1300,18 +1016,18 @@
         "y": 1620,
         "wires": [
             [
-                "bb4a601b54b345a4"
+                "b6311c02e8a0e687"
             ],
             [
-                "aa709bc851079bd3"
+                "5a865972c68af3c3"
             ]
         ]
     },
     {
-        "id": "aa709bc851079bd3",
+        "id": "5a865972c68af3c3",
         "type": "ui-template",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "group": "",
         "page": "f49f6b490d778143",
         "ui": "",
@@ -1334,10 +1050,10 @@
         ]
     },
     {
-        "id": "bb4a601b54b345a4",
+        "id": "b6311c02e8a0e687",
         "type": "http request",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Firebase Signin",
         "method": "use",
         "ret": "obj",
@@ -1354,15 +1070,15 @@
         "y": 1600,
         "wires": [
             [
-                "3716bfa6c0774bcc"
+                "7293d54fc8a246f7"
             ]
         ]
     },
     {
-        "id": "3716bfa6c0774bcc",
+        "id": "7293d54fc8a246f7",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Kết quả đăng nhập",
         "func": "const result = msg.payload;\n\nif (msg.statusCode === 200\n    && typeof result?.localId === \"string\" && result.localId\n    && typeof result?.idToken === \"string\" && result.idToken) {\n    return [msg, null];\n}\n\nconst message = typeof result?.error?.message === \"string\"\n    ? result.error.message : \"\";\nconst code = message.split(\" : \")[0];\n\nconst errors = {\n    INVALID_LOGIN_CREDENTIALS: \"Email hoặc mật khẩu không đúng.\",\n    EMAIL_NOT_FOUND: \"Email hoặc mật khẩu không đúng.\",\n    INVALID_PASSWORD: \"Email hoặc mật khẩu không đúng.\",\n    INVALID_EMAIL: \"Email không hợp lệ.\",\n    USER_DISABLED: \"Tài khoản đã bị vô hiệu hóa.\",\n    TOO_MANY_ATTEMPTS_TRY_LATER: \"Quá nhiều lần thử. Vui lòng thử lại sau.\",\n    OPERATION_NOT_ALLOWED: \"Firebase chưa bật.\",\n    API_KEY_INVALID: \"Cấu hình không hợp lệ.\"\n};\n\nreturn [\n    null,\n    {\n        _client: msg._client,\n        payload: errors[code] || \"Có lỗi xảy ra vui lòng kiểm tra kết nối và thử lại.\"\n    }\n];",
         "outputs": 2,
@@ -1375,18 +1091,18 @@
         "y": 1620,
         "wires": [
             [
-                "8668596e69182cb5"
+                "23679062191d4385"
             ],
             [
-                "aa709bc851079bd3"
+                "5a865972c68af3c3"
             ]
         ]
     },
     {
-        "id": "8668596e69182cb5",
+        "id": "23679062191d4385",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Đọc hồ sơ SignIn",
         "func": "const account = msg.payload;\nconst projectId = env.get(\"FIREBASE_PROJECT_ID\");\nconst tokenLife = Number(account?.expiresIn);\n\nif (!projectId || !account?.localId || !account?.idToken\n    || typeof account?.email !== \"string\" \n    || !Number.isFinite(tokenLife) || tokenLife <= 30\n) {\n    return [\n        null,\n        {\n            _client: msg._client,\n            payload: \"Đã có lỗi xảy ra vui lòng kiểm tra cấu hình.\"\n        }\n    ]\n}\n\nconst request = {\n    _client: msg._client,\n    _auth: {\n        uid: account.localId,\n        email: account.email,\n        idToken: account.idToken,\n        expiresAt: Date.now() + (Math.min(tokenLife, 3600) - 30) * 1000\n    },\n    method: \"GET\",\n    url: \"https://firestore.googleapis.com/v1/projects/\"\n        + encodeURIComponent(projectId)\n        + \"/databases/(default)/documents/users/\"\n        + encodeURIComponent(account.localId),\n    headers: {\n        Authorization: \"Bearer \" + account.idToken\n    }\n};\n\nreturn [request, null];",
         "outputs": 2,
@@ -1399,18 +1115,18 @@
         "y": 1620,
         "wires": [
             [
-                "4ba99bf54412b7db"
+                "6274803db2d945a7"
             ],
             [
-                "aa709bc851079bd3"
+                "5a865972c68af3c3"
             ]
         ]
     },
     {
-        "id": "4ba99bf54412b7db",
+        "id": "6274803db2d945a7",
         "type": "http request",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Firebase đọc hồ sơ",
         "method": "use",
         "ret": "obj",
@@ -1427,15 +1143,15 @@
         "y": 1620,
         "wires": [
             [
-                "27ba735e712ff074"
+                "fce86f09373b012b"
             ]
         ]
     },
     {
-        "id": "27ba735e712ff074",
+        "id": "fce86f09373b012b",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Kiểm tra hồ sơ",
         "func": "const profile = msg.payload;\nconst account = msg._auth;\nconst projectId = env.get(\"FIREBASE_PROJECT_ID\");\nconst fields = profile?.fields;\n\nconst expectedName = account?.uid && projectId\n    ? \"projects/\" + projectId\n    + \"/databases/(default)/documents/users/\"\n    + account.uid\n    : \"\";\n\nlet error = \"\";\n\nif (msg.statusCode === 404) {\n    error = \"Chưa có dữ liệu người dùng.\";\n} else if (msg.statusCode !== 200) {\n    error = \"Có lỗi truy cập quyền xảy ra.\";\n} else if (!expectedName\n    || profile?.name !== expectedName\n    || fields?.email?.stringValue !== account?.email\n    || fields?.role?.stringValue !== \"operator\"\n    || typeof fields?.allowControl?.booleanValue !== \"boolean\") {\n    error = \"Hồ sơ không hợp lệ.\";\n}\n\nif (error) {\n    return [\n        null,\n        { _client: msg._client, payload: error }\n    ];\n}\n\nreturn [msg, null];",
         "outputs": 2,
@@ -1448,18 +1164,18 @@
         "y": 1620,
         "wires": [
             [
-                "f0234ff5eca73f60"
+                "53c35b5c96e582fa"
             ],
             [
-                "aa709bc851079bd3"
+                "5a865972c68af3c3"
             ]
         ]
     },
     {
-        "id": "f0234ff5eca73f60",
+        "id": "53c35b5c96e582fa",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Kiểm tra phiên đăng nhập",
         "func": "const socketId = msg._client?.socketId;\nconst account = msg._auth;\nconst fields = msg.payload?.fields;\nconst now = Date.now();\n\n// Không xác định được trình duyệt -> k tạo đăng nhập\nif (typeof socketId !== \"string\" || !socketId) {\n    node.warn(\"Thiếu socket id.\");\n    return null;\n}\n\nif (!account?.uid || !account?.idToken\n    || !Number.isFinite(account?.expiresAt) || account.expiresAt <= now\n    || fields?.role?.stringValue !== \"operator\"\n    || typeof fields?.allowControl?.booleanValue !== \"boolean\"\n) {\n    return [\n        null,\n        {\n            _client: msg._client,\n            payload: \"Đăng nhập không thành công. Vui lòng thử lại.\"\n        }\n    ];\n}\n\nconst sessions = Object.assign(\n    Object.create(null),\n    global.get(\"nc9Sessions\") || {}\n)\n\nfor (const id of Object.keys(sessions)) {\n    const expiresAt = sessions[id]?.expiresAt;\n    if (!Number.isFinite(expiresAt) || expiresAt <= now) delete sessions[id];\n}\n\nconst resumeToken = crypto.randomBytes(32).toString(\"hex\");\nconst resumeHash = crypto.createHash(\"sha256\")\n    .update(resumeToken).digest(\"hex\");\n\nconst savedSessions = Object.assign(\n    Object.create(null),\n    global.get(\"nc9SavedSessions\") || {}\n);\n\n// Dọn các phiên khôi phục đã hết hạn.\nfor (const id of Object.keys(savedSessions)) {\n    const expiresAt = savedSessions[id]?.expiresAt;\n    if (!Number.isFinite(expiresAt) || expiresAt <= now) {\n        delete savedSessions[id];\n    }\n}\n\n// Đăng nhập lại thì thay mã phiên cũ của kết nối này.\nconst oldHash = sessions[socketId]?.resumeHash;\nif (oldHash) delete savedSessions[oldHash];\n\nsessions[socketId] = {\n    uid: account.uid,\n    email: account.email,\n    role: fields.role.stringValue,\n    allowControl: fields.allowControl.booleanValue,\n    idToken: account.idToken,\n    expiresAt: account.expiresAt,\n    resumeHash\n};\n\nsavedSessions[resumeHash] = { ...sessions[socketId] };\n\nglobal.set(\"nc9Sessions\", sessions);\nglobal.set(\"nc9SavedSessions\", savedSessions);\n\nreturn [\n    {\n        _client: { socketId },\n        payload: {\n            action: \"saveSession\",\n            token: resumeToken,\n            expiresAt: account.expiresAt\n        }\n    },\n    null\n];",
         "outputs": 2,
@@ -1477,18 +1193,18 @@
         "y": 1620,
         "wires": [
             [
-                "46f1642fc31dea96"
+                "59643ef44de27b8e"
             ],
             [
-                "aa709bc851079bd3"
+                "5a865972c68af3c3"
             ]
         ]
     },
     {
-        "id": "421f81259035623c",
+        "id": "0a11be89ef70572d",
         "type": "ui-control",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Control Dashboard",
         "ui": "c57a48a1a4652870",
         "events": "all",
@@ -1499,15 +1215,15 @@
         "y": 1620,
         "wires": [
             [
-                "c405a356d1781348"
+                "e08e89887af66a35"
             ]
         ]
     },
     {
-        "id": "c405a356d1781348",
+        "id": "e08e89887af66a35",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Kiểm tra khi mở ",
         "func": "const socketId = msg._client?.socketId || msg.socketid;\nif (typeof socketId !== \"string\" || !socketId) return null;\n\nconst now = Date.now();\nconst sessions = Object.assign(\n    Object.create(null), global.get(\"nc9Sessions\") || {}\n);\nconst savedSessions = Object.assign(\n    Object.create(null), global.get(\"nc9SavedSessions\") || {}\n);\n\nfunction valid(session) {\n    const saved = savedSessions[session?.resumeHash];\n    return typeof session?.uid === \"string\" && !!session.uid\n        && Number.isFinite(session.expiresAt)\n        && session.expiresAt > now\n        && saved?.uid === session.uid\n        && saved.resumeHash === session.resumeHash\n        && Number.isFinite(saved.expiresAt)\n        && saved.expiresAt > now;\n}\n\nfunction openDashboard() {\n    return {\n        _client: { socketId },\n        payload: { page: \"Dashboard\" }\n    };\n}\n\nfunction signInAgain(clearStored = false) {\n    delete sessions[socketId];\n    global.set(\"nc9Sessions\", sessions);\n    return {\n        _client: { socketId },\n        payload: clearStored\n            ? { page: \"Sign In\", action: \"clearSession\" }\n            : { page: \"Sign In\" }\n    };\n}\n\nif (msg.payload === \"lost\") {\n    delete sessions[socketId];\n    global.set(\"nc9Sessions\", sessions);\n    return null;\n}\n\nif (msg.topic === \"nc9-session\") {\n    const action = msg.payload?.action;\n\n    if (action === \"restoreSession\") {\n        if (valid(sessions[socketId])) return null;\n\n        const token = msg.payload.token;\n        if (typeof token !== \"string\"\n            || !/^[a-f0-9]{64}$/.test(token)) {\n            return signInAgain(true);\n        }\n\n        const hash = crypto.createHash(\"sha256\")\n            .update(token).digest(\"hex\");\n        const saved = savedSessions[hash];\n\n        if (!saved || saved.resumeHash !== hash || !valid(saved)) {\n            return signInAgain(true);\n        }\n\n        sessions[socketId] = { ...saved };\n        global.set(\"nc9Sessions\", sessions);\n        return openDashboard();\n    }\n\n    if (action === \"sessionSaved\") {\n        return valid(sessions[socketId])\n            ? openDashboard() : signInAgain(true);\n    }\n\n    return null;\n}\n\nif (msg.payload !== \"change\") return null;\nif (msg.name === \"Sign In\" || msg.name === \"Sign Up\") return null;\n\nreturn valid(sessions[socketId]) ? null : signInAgain();",
         "outputs": 1,
@@ -1525,16 +1241,16 @@
         "y": 1620,
         "wires": [
             [
-                "46f1642fc31dea96",
-                "421f81259035623c"
+                "59643ef44de27b8e",
+                "0a11be89ef70572d"
             ]
         ]
     },
     {
-        "id": "7dc4e06f2c4792bf",
+        "id": "840bdcfda1bdf8ed",
         "type": "function",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "name": "NC9 - Xoá phiên",
         "func": "if (msg.payload !== \"logout\") return null;\nconst socketId = msg._client?.socketId;\nif (typeof socketId !== \"string\" || !socketId) {\n    node.warn(\"Không nhận diện được -> đăng xuất\");\n    return null;\n}\n\nconst sessions = Object.assign(\n    Object.create(null), global.get(\"nc9Sessions\") || {}\n);\n\nconst savedSessions = Object.assign(\n    Object.create(null), global.get(\"nc9SavedSessions\") || {}\n);\n\nconst hash = sessions[socketId]?.resumeHash;\n\nif (typeof hash === \"string\" && hash) {\n    delete savedSessions[hash];\n    for (const id of Object.keys(sessions)) {\n        if (sessions[id]?.resumeHash === hash) {\n            delete sessions[id];\n        }\n    }\n}\ndelete sessions[socketId];\nglobal.set(\"nc9Sessions\", sessions);\nglobal.set(\"nc9SavedSessions\", savedSessions);\n\nreturn {\n    _client: { socketId },\n    payload: {\n        page: \"Sign In\",\n        action: \"clearSession\"\n    }\n};",
         "outputs": 1,
@@ -1547,16 +1263,16 @@
         "y": 1440,
         "wires": [
             [
-                "421f81259035623c",
-                "46f1642fc31dea96"
+                "0a11be89ef70572d",
+                "59643ef44de27b8e"
             ]
         ]
     },
     {
-        "id": "268fdcd48f4ec6be",
+        "id": "5cd5f70908c7256a",
         "type": "ui-template",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "group": "",
         "page": "6c5447ce1bc52b7c",
         "ui": "",
@@ -1576,15 +1292,15 @@
         "y": 1440,
         "wires": [
             [
-                "7dc4e06f2c4792bf"
+                "840bdcfda1bdf8ed"
             ]
         ]
     },
     {
-        "id": "46f1642fc31dea96",
+        "id": "59643ef44de27b8e",
         "type": "ui-template",
-        "z": "48768d170f3f4545",
-        "g": "b223495eebbda321",
+        "z": "66eca46b3de9bc7f",
+        "g": "b2b4885b2d491505",
         "group": "",
         "page": "",
         "ui": "c57a48a1a4652870",
@@ -1604,14 +1320,15 @@
         "y": 1500,
         "wires": [
             [
-                "c405a356d1781348"
+                "e08e89887af66a35"
             ]
         ]
     },
     {
-        "id": "76f8be00bc710b40",
+        "id": "d2a6f1e5ccca87c3",
         "type": "ui-text",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
+        "g": "be60c2b0586fe78e",
         "group": "0a2a4fce924c95a3",
         "order": 1,
         "width": 0,
@@ -1630,13 +1347,13 @@
         "valueType": "msg",
         "x": 1720,
         "y": 1080,
-        "wires": [],
-        "g": "dd7535cb1e7de482"
+        "wires": []
     },
     {
-        "id": "5597d834652a642d",
+        "id": "61144f53d04c2429",
         "type": "function",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
+        "g": "be60c2b0586fe78e",
         "name": "NC5 - Tạo truy vấn",
         "func": "const hours = msg.payload;\nconst requestId = msg._msgid;\nflow.set(\"nc5LatestRequestId\", requestId);\nconst nc5 = { requestId, hours };\nconst channelId = String(env.get(\"THINGSPEAK_CHANNEL_ID\") || \"\").trim();\nconst readKey = String(env.get(\"THINGSPEAK_READ_API_KEY\") || \"\").trim();\n\n\nfunction fail(text) {\n    return [null, {\n        nc5: { ...nc5, kind: \"error\" },\n        payload: text\n    }];\n}\n\nif (hours !== 1 && hours !== 24) { \n    return fail(\"Thời gian chọn không hợp lệ.\")\n};\nflow.set(\"nc5SelectedHours\", hours);\n\nif (!/^[1-9]\\d*$/.test(channelId) || !readKey) {\n    return fail(\"Lỗi cấu hình vui lòng thử lại.\");\n}\n\nconst request = {\n    _msgid: requestId,\n    nc5: { ...nc5, kind: \"response\" },\n    method: \"GET\",\n    requestTimeout: 15000,\n    url: `https://api.thingspeak.com/channels/${channelId}/feeds.json`\n        + `?api_key=${encodeURIComponent(readKey)}`\n        + `&minutes=${hours * 60}`\n};\n\nconst loading = {\n    nc5: { ...nc5, kind: \"loading\" },\n    payload: `Đang tải lịch sử ${hours} giờ…`\n};\n\nreturn [request, loading];",
         "outputs": 2,
@@ -1649,18 +1366,18 @@
         "y": 1000,
         "wires": [
             [
-                "c0d32fbde04b02f7"
+                "0b57bb8fa1b8bb6e"
             ],
             [
-                "2b5f97942e0b2903"
+                "daebe509ac202ba8"
             ]
-        ],
-        "g": "dd7535cb1e7de482"
+        ]
     },
     {
-        "id": "c0d32fbde04b02f7",
+        "id": "0b57bb8fa1b8bb6e",
         "type": "http request",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
+        "g": "be60c2b0586fe78e",
         "name": "NC5 - Đọc ThingSpeak",
         "method": "use",
         "ret": "obj",
@@ -1677,15 +1394,15 @@
         "y": 960,
         "wires": [
             [
-                "2b5f97942e0b2903"
+                "daebe509ac202ba8"
             ]
-        ],
-        "g": "dd7535cb1e7de482"
+        ]
     },
     {
-        "id": "2b5f97942e0b2903",
+        "id": "daebe509ac202ba8",
         "type": "function",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
+        "g": "be60c2b0586fe78e",
         "name": "NC5 - Kết quả lấy dữ liệu",
         "func": "// Chỉ nhận yêu cầu mới nhất được cập nhật Dashboard\nconst meta = msg.nc5;\n\nif (!meta || meta.requestId !== flow.get(\"nc5LatestRequestId\")) {\n    return null;\n}\n\nfunction clearCharts(text) {\n    return [\n        { topic: \"Nhiệt độ\", payload: [] },\n        { topic: \"Độ ẩm\", payload: [] },\n        { payload: text }\n    ];\n}\n\nif (meta.kind === \"loading\") {\n    return [null, null, { payload: msg.payload }];\n}\n\nif (meta.kind === \"error\") { return clearCharts(msg.payload); }\n\nif (!Number.isInteger(msg.statusCode)) {\n    return clearCharts(\"Lỗi kết nối vui lòng thử lại.\");\n}\n\nif (msg.statusCode !== 200) {\n    return clearCharts(`Lỗi HTTP ${msg.statusCode}.`);\n}\n\n// Lớp kiểm tra thứ 2 sau khi status = 200 OK\nconst body = msg.payload;\nif (!body || !Array.isArray(body.feeds)) {\n    return clearCharts(\"Lỗi dữ liệu không hợp lệ hoặc từ chối truy cập.\");\n}\nif (body.feeds.length === 0) {\n    return clearCharts(\n        `Không tìm thấy dữ liệu trong ${meta.hours} giờ qua.`\n    );\n}\n\nfunction readNumber(value, min, max) {\n    if (typeof value !== \"string\" && typeof value !== \"number\") {\n        return null;\n    }\n\n    if (String(value).trim() === \"\") { return null; }\n    \n    const number = Number(value);\n\n    return Number.isFinite(number) \n        && number >= min && number <= max ? number : null;\n}\n\nconst tempPoints = [];\nconst humPoints = [];\nfor (const feed of body.feeds) {\n    if (!feed || typeof feed.created_at !== \"string\") continue;\n    const timestamp = Date.parse(feed.created_at);\n    if (!Number.isFinite(timestamp)) continue;\n    const temperature = readNumber(feed.field1, -40, 88);\n    const humidity = readNumber(feed.field2, 0, 100);\n\n    if (temperature !== null) {\n        tempPoints.push( {timestamp, temperature});\n    }\n\n    if (humidity !== null) {\n        humPoints.push( {timestamp, humidity});\n    }\n}\n\ntempPoints.sort((a, b) => a.timestamp - b.timestamp);\nhumPoints.sort((a, b) => a.timestamp - b.timestamp);\nif (tempPoints.length === 0 && humPoints.length === 0) {\n    return clearCharts(\n        `Không có điểm nhiệt độ/độ ẩm hợp lệ trong ${meta.hours} giờ qua.`\n    );\n}\n\nreturn [\n    {\n        topic: \"Nhiệt độ\",\n        payload: tempPoints\n    },\n    {\n        topic: \"Độ ẩm\",\n        payload: humPoints\n    },\n    {\n        payload: `Đã tải ${meta.hours} giờ: `\n            + `${tempPoints.length} điểm nhiệt độ, `\n            + `${humPoints.length} điểm độ ẩm.`\n            + ` | Cập nhật lúc ${\n                new Date().toLocaleTimeString(\"vi-VN\", {\n                    timeZone: \"Asia/Ho_Chi_Minh\"\n                })\n            }`\n    }\n];",
         "outputs": 3,
@@ -1698,21 +1415,21 @@
         "y": 1020,
         "wires": [
             [
-                "b5b592e71a0ba739"
+                "5d1dff18aed9b423"
             ],
             [
-                "013c325cff0dd705"
+                "07631a454e4a6e8e"
             ],
             [
-                "76f8be00bc710b40"
+                "d2a6f1e5ccca87c3"
             ]
-        ],
-        "g": "dd7535cb1e7de482"
+        ]
     },
     {
-        "id": "e8a6cb65bd7394d5",
+        "id": "7c7b42f88ea2c944",
         "type": "inject",
-        "z": "48768d170f3f4545",
+        "z": "66eca46b3de9bc7f",
+        "g": "be60c2b0586fe78e",
         "name": "NC5 - Mặc định 1h",
         "props": [
             {
@@ -1734,32 +1451,344 @@
         "y": 996.3962230682373,
         "wires": [
             [
-                "0b96f877fe561b83"
+                "96383984106957cd"
             ]
-        ],
-        "g": "dd7535cb1e7de482"
+        ]
     },
     {
-        "id": "dd7535cb1e7de482",
-        "type": "group",
-        "z": "48768d170f3f4545",
-        "name": "NC5",
-        "style": {
-            "label": true
-        },
-        "nodes": [
-            "b5b592e71a0ba739",
-            "0b96f877fe561b83",
-            "013c325cff0dd705",
-            "76f8be00bc710b40",
-            "5597d834652a642d",
-            "c0d32fbde04b02f7",
-            "2b5f97942e0b2903",
-            "e8a6cb65bd7394d5"
+        "id": "f56ebbe31dc28be7",
+        "type": "inject",
+        "z": "66eca46b3de9bc7f",
+        "name": "NC6 - Test vượt ngưỡng",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
         ],
-        "x": 190.9940643310547,
-        "y": 919,
-        "w": 1655.0059356689453,
-        "h": 202
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"tempC\": 12.0, \"humPct\": 35.0}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 680,
+        "wires": [
+            [
+                "bb3c8d6337e1084e"
+            ]
+        ]
+    },
+    {
+        "id": "d31a2dd84c142a6f",
+        "type": "ui-group",
+        "name": "Nhiệt độ",
+        "page": "6c5447ce1bc52b7c",
+        "width": "4",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "42d4dd2524fa9791",
+        "type": "ui-group",
+        "name": "Độ ẩm",
+        "page": "6c5447ce1bc52b7c",
+        "width": "4",
+        "height": 1,
+        "order": 6,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0a2a4fce924c95a3",
+        "type": "ui-group",
+        "name": "Biểu đồ",
+        "page": "6c5447ce1bc52b7c",
+        "width": "12",
+        "height": 1,
+        "order": 9,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "a472afce3718cf53",
+        "type": "ui-group",
+        "name": "Đăng kí",
+        "page": "2f1dc0206d4eee4f",
+        "width": "6",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "signup-centered",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "2f1dc0206d4eee4f",
+        "type": "ui-page",
+        "name": "Sign Up",
+        "ui": "c57a48a1a4652870",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "03bf2651a5319164",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "25b4bb4d33557fad",
+        "type": "ui-group",
+        "name": "Đăng nhập",
+        "page": "f49f6b490d778143",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "signin-centered",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "f49f6b490d778143",
+        "type": "ui-page",
+        "name": "Sign In",
+        "ui": "c57a48a1a4652870",
+        "path": "/page3",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "03bf2651a5319164",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "6c5447ce1bc52b7c",
+        "type": "ui-page",
+        "name": "Dashboard",
+        "ui": "c57a48a1a4652870",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "03bf2651a5319164",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "08dcd28ef8337939",
+        "type": "mqtt-broker",
+        "name": "agriguard-mqtt-broker",
+        "broker": "${MQTT_BROKER_HOST}",
+        "port": "${MQTT_BROKER_PORT}",
+        "tls": "10e67162f0b6bce2",
+        "clientid": "${MQTT_CLIENT_ID}",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "652421c5a9a9f718",
+        "type": "ui-group",
+        "name": "Trạng thái nhiệt/ẩm",
+        "page": "6c5447ce1bc52b7c",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": false,
+        "className": "bao-status",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "c57a48a1a4652870",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control",
+            "ui-template"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "none",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "03bf2651a5319164",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#8cb99c",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "10e67162f0b6bce2",
+        "type": "tls-config",
+        "name": "agriguard-mqtt-tls",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "emqxsl-ca.crt",
+        "servername": "${MQTT_BROKER_HOST}",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "eece1dec048da073",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.36.0"
+        }
     }
 ]
