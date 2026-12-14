@@ -522,7 +522,7 @@
         "page": "6c5447ce1bc52b7c",
         "width": "6",
         "height": 1,
-        "order": 8,
+        "order": 7,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -680,7 +680,7 @@
         "group": "0a2a4fce924c95a3",
         "name": "temp-history-chart",
         "label": "Nhiệt độ (°C)",
-        "order": 2,
+        "order": 3,
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
@@ -729,11 +729,12 @@
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 1733.0059356689453,
-        "y": 923.6037769317627,
+        "x": 1730,
+        "y": 960,
         "wires": [
             []
-        ]
+        ],
+        "g": "dd7535cb1e7de482"
     },
     {
         "id": "56de7abc8f2e5710",
@@ -925,7 +926,7 @@
         "z": "48768d170f3f4545",
         "name": "duration-toggle",
         "group": "0a2a4fce924c95a3",
-        "order": 1,
+        "order": 2,
         "width": "0",
         "height": "0",
         "label": "Khoảng thời gian",
@@ -951,13 +952,14 @@
         ],
         "topic": "Dữ liệu mẫu",
         "topicType": "str",
-        "x": 603.0059356689453,
-        "y": 963.6037769317627,
+        "x": 600,
+        "y": 1000,
         "wires": [
             [
                 "5597d834652a642d"
             ]
-        ]
+        ],
+        "g": "dd7535cb1e7de482"
     },
     {
         "id": "013c325cff0dd705",
@@ -966,7 +968,7 @@
         "group": "0a2a4fce924c95a3",
         "name": "hum-history-chart",
         "label": "Độ ẩm (%)",
-        "order": 3,
+        "order": 4,
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
@@ -1015,11 +1017,12 @@
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 1733.0059356689453,
-        "y": 983.6037769317627,
+        "x": 1730,
+        "y": 1020,
         "wires": [
             []
-        ]
+        ],
+        "g": "dd7535cb1e7de482"
     },
     {
         "id": "51b5c94078b354c8",
@@ -1834,7 +1837,7 @@
         "type": "ui-text",
         "z": "48768d170f3f4545",
         "group": "0a2a4fce924c95a3",
-        "order": 0,
+        "order": 1,
         "width": 0,
         "height": 0,
         "name": "NC5 - Trạng thái",
@@ -1849,9 +1852,10 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1723.0059356689453,
-        "y": 1043.6037769317627,
-        "wires": []
+        "x": 1720,
+        "y": 1080,
+        "wires": [],
+        "g": "dd7535cb1e7de482"
     },
     {
         "id": "5597d834652a642d",
@@ -1865,8 +1869,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 813.0059356689453,
-        "y": 963.6037769317627,
+        "x": 810,
+        "y": 1000,
         "wires": [
             [
                 "c0d32fbde04b02f7"
@@ -1874,7 +1878,8 @@
             [
                 "2b5f97942e0b2903"
             ]
-        ]
+        ],
+        "g": "dd7535cb1e7de482"
     },
     {
         "id": "c0d32fbde04b02f7",
@@ -1892,13 +1897,14 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 1113.0059356689453,
-        "y": 923.6037769317627,
+        "x": 1110,
+        "y": 960,
         "wires": [
             [
                 "2b5f97942e0b2903"
             ]
-        ]
+        ],
+        "g": "dd7535cb1e7de482"
     },
     {
         "id": "2b5f97942e0b2903",
@@ -1912,8 +1918,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1433.0059356689453,
-        "y": 983.6037769317627,
+        "x": 1430,
+        "y": 1020,
         "wires": [
             [
                 "b5b592e71a0ba739"
@@ -1924,7 +1930,8 @@
             [
                 "76f8be00bc710b40"
             ]
-        ]
+        ],
+        "g": "dd7535cb1e7de482"
     },
     {
         "id": "e8a6cb65bd7394d5",
@@ -1947,13 +1954,14 @@
         "topic": "",
         "payload": "$flowContext(\"nc5SelectedHours\") = 24 ? 24 : 1",
         "payloadType": "jsonata",
-        "x": 340,
-        "y": 960,
+        "x": 336.9940643310547,
+        "y": 996.3962230682373,
         "wires": [
             [
                 "0b96f877fe561b83"
             ]
-        ]
+        ],
+        "g": "dd7535cb1e7de482"
     },
     {
         "id": "f80b6de0329f882c",
@@ -3480,5 +3488,28 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "dd7535cb1e7de482",
+        "type": "group",
+        "z": "48768d170f3f4545",
+        "name": "NC5",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "b5b592e71a0ba739",
+            "0b96f877fe561b83",
+            "013c325cff0dd705",
+            "76f8be00bc710b40",
+            "5597d834652a642d",
+            "c0d32fbde04b02f7",
+            "2b5f97942e0b2903",
+            "e8a6cb65bd7394d5"
+        ],
+        "x": 190.9940643310547,
+        "y": 919,
+        "w": 1655.0059356689453,
+        "h": 202
     }
 ]
