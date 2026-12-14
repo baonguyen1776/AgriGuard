@@ -1,4 +1,5 @@
 import { spawn, execSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,13 +34,46 @@ if (!fs.existsSync(dashboardModuleDir)) {
   execSync("npm install", { cwd: runtimeDir, stdio: "inherit" });
 }
 
-// 2. Nếu lần đầu chạy chưa có flows.json trong .runtime thì chép bản chuẩn từ repo sang
-if (!fs.existsSync(runtimeFlows) && fs.existsSync(seedFlows)) {
-  fs.copyFileSync(seedFlows, runtimeFlows);
-  console.log("[AgriGuard] Đã nạp bản giao diện khung ban đầu từ node-red/flows.json vào .runtime/");
+// 2. Mỗi lần chạy dùng flows.json trong repo; sao lưu bản Deploy cục bộ nếu khác.
+function syncFlows() {
+  const source = fs.readFileSync(seedFlows);
+  let nodes;
+  try {
+    nodes = JSON.parse(source.toString("utf8"));
+  } catch {
+    throw new Error("node-red/flows.json không phải JSON hợp lệ.");
+  }
+  const validNode = (node) => typeof node?.id === "string" && node.id.trim()
+    && typeof node.type === "string" && node.type.trim();
+  if (!Array.isArray(nodes) || !nodes.length || !nodes.every(validNode)
+      || new Set(nodes.map((node) => node.id)).size !== nodes.length) {
+    throw new Error("node-red/flows.json phải là mảng node không rỗng, có type và id duy nhất.");
+  }
+
+  const previous = fs.existsSync(runtimeFlows) ? fs.readFileSync(runtimeFlows) : null;
+  if (previous?.equals(source)) return;
+
+  const prefix = runtimeFlows + "." + randomUUID();
+  const options = { flag: "wx", mode: 0o600 };
+  if (previous) {
+    const backup = prefix + ".bak";
+    fs.writeFileSync(backup, previous, options);
+    console.log("[AgriGuard] Đã sao lưu flow cục bộ:", backup);
+  }
+  const temp = prefix + ".tmp";
+  try {
+    fs.writeFileSync(temp, source, options);
+    fs.renameSync(temp, runtimeFlows);
+  } catch (error) {
+    if (error.code !== "EEXIST") fs.rmSync(temp, { force: true });
+    throw error;
+  }
+  console.log("[AgriGuard] Đã đồng bộ node-red/flows.json vào .runtime/");
 }
 
-if (process.argv.includes("--setup-only")) {
+const setupOnly = process.argv.includes("--setup-only");
+if (!setupOnly || !fs.existsSync(runtimeFlows)) syncFlows();
+if (setupOnly) {
   console.log("[AgriGuard] Hoàn tất chuẩn bị môi trường Node-RED cục bộ!");
   process.exit(0);
 }

@@ -5,6 +5,7 @@
   "description": "Isolated Node-RED launcher for AgriGuard (loads .env and uses .runtime/)",
   "scripts": {
     "setup": "node start.mjs --setup-only",
-    "start": "node start.mjs"
+    "start": "node start.mjs",
+    "test": "node --test"
   }
 }
