@@ -21,6 +21,7 @@ constexpr uint32_t kDhtReadIntervalMs = 2000UL;      // CB1: đọc DHT11 mỗi 
 constexpr uint32_t kBuzzerMaxDurationMs = 3000UL;    // CB2: còi kêu tối đa 3 giây
 constexpr uint32_t kBuzzerStatusIntervalMs = 2000UL; // Heartbeat, gửi trạng thái còi định kì
 constexpr uint32_t kRoofStatusIntervalMs = 5000UL;
+constexpr uint32_t kRainStatusDebounceMs = 250UL;   // Chỉ lọc isWet khi báo trạng thái MQTT
 constexpr uint32_t kRainWetDebounceMs = 500UL;       // NC1: ướt liên tục 0.5 giây -> đóng mái
 constexpr uint32_t kRainDryDebounceMs = 30000UL;     // NC1: khô liên tục 30 giây -> mở mái
 }  // namespace Timing

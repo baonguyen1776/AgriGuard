@@ -40,6 +40,9 @@ private:
     uint64_t pendingIssuedAtMs_ = 0;
     uint32_t lastRoofStatusMs_ = 0;
     uint32_t roofConnectionGeneration_ = 0;
+    uint32_t roofSignalSinceMs_ = 0;
+    bool roofStatusInitialized_ = false;
+    bool roofStatusWet_ = false;
     bool roofPending_ = true;
     uint32_t lastBuzzerStatusMs_ = 0;
     uint32_t lastBuzzerStatusAttemptMs_ = 0;
