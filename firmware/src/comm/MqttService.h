@@ -1,53 +1,56 @@
 #pragma once
 
-#include <atomic>
 #include <stddef.h>
 #include <stdint.h>
+#include <atomic>
 
-#include <freertos/FreeRTOS.h>
-#include <freertos/queue.h>
-#include <freertos/task.h>
+#include "AppConfig.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "mqtt_client.h"
 
-// The network worker owns Wi-Fi, TLS and MQTT. update() only dispatches copied
-// inbound packets on the app thread, so reconnects cannot stall sensor/control work.
-// App-lifetime service: global AgriGuardApp owns it; call begin() once, do not
-// destroy/move the service while its network task is running.
+class Print;
+
+// [Dùng chung - Bảo & Kiệt thống nhất theo docs/mqtt-contract.md]
+// Trách nhiệm duy nhất (SRP): Duy trì kết nối Wi-Fi + MQTT Broker, gửi payload JSON
+// và chuyển tiếp gói lệnh nhận được về bộ điều phối.
 class MqttService {
 public:
     using MessageHandler = void (*)(const char* topic, const uint8_t* payload, size_t length, void* ctx);
 
-    MqttService() = default;
-    MqttService(const MqttService&) = delete;
-    MqttService& operator=(const MqttService&) = delete;
-
+    explicit MqttService(Print& log) : log_(log) {}
     void begin(MessageHandler handler = nullptr, void* context = nullptr);
     void update(uint32_t nowMs);
-    // True means accepted into the bounded queue, not broker delivery/QoS1 ACK.
     bool publishJson(const char* topic, const char* jsonPayload);
     bool isConnected() const { return connected_.load(); }
+    uint32_t connectionGeneration() const { return generation_.load(); }
+    uint64_t unixTimeMs() const;
 
 private:
-    static constexpr size_t kTopicSize = 128;
-    static constexpr size_t kPayloadSize = 256;
-    static constexpr uint32_t kPacketMaxAgeMs = 5000;
-    struct Packet {
-        char topic[kTopicSize];
-        uint8_t payload[kPayloadSize];
-        uint16_t length;
-        uint32_t queuedAt;
+    struct Message {
+        char topic[AppConfig::Mqtt::kMaxTopicBytes];
+        uint8_t payload[AppConfig::Mqtt::kMaxPayloadBytes + 1];
+        size_t length;
         uint32_t generation;
+        uint32_t queuedAtMs;
     };
+    static void onEvent(void* context, esp_event_base_t base, int32_t id, void* data);
+    static void transmitTask(void* context);
+    void handleEvent(esp_mqtt_event_handle_t event);
+    void receiveFragment(esp_mqtt_event_handle_t event);
+    void queueIncoming();
 
-    static void runWorker(void* context);
-    void networkLoop();
-    void discardPending();
-    void markDisconnected();
-
+    Print& log_;
     MessageHandler handler_ = nullptr;
     void* context_ = nullptr;
+    esp_mqtt_client_handle_t client_ = nullptr;
+    QueueHandle_t incomingQueue_ = nullptr;
+    QueueHandle_t outgoingQueue_ = nullptr;
     std::atomic<bool> connected_{false};
     std::atomic<uint32_t> generation_{0};
-    QueueHandle_t outgoing_ = nullptr;
-    QueueHandle_t incoming_ = nullptr;
-    TaskHandle_t worker_ = nullptr;
+    int subscriptionId_ = -1;
+    Message incoming_{}; // Chỉ MQTT task ghi; loop chỉ đọc bản sao từ FreeRTOS queue.
+    size_t fragmentBytes_ = 0;
+    size_t expectedBytes_ = 0;
+    bool receiving_ = false;
 };

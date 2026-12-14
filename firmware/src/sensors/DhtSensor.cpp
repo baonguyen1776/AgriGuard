@@ -1,7 +1,7 @@
 #include "sensors/DhtSensor.h"
 #include <math.h>
 
-DhtSensor::DhtSensor(int pin, uint32_t interval): 
+DhtSensor::DhtSensor(int pin, uint32_t interval):
     _pin(pin),
     _interval(interval),
     _dht(static_cast<uint8_t>(pin >= 0 ? pin : 0), DHT11) {}
