@@ -36,7 +36,7 @@ if (!fs.existsSync(dashboardModuleDir)) {
 // 2. Nếu lần đầu chạy chưa có flows.json trong .runtime thì chép bản chuẩn từ repo sang
 if (!fs.existsSync(runtimeFlows) && fs.existsSync(seedFlows)) {
   fs.copyFileSync(seedFlows, runtimeFlows);
-  console.log("[AgriGuard] Đã nạp bản giao diện khung ban đầu từ node-red/flows.json vào .runtime/");
+  console.log("[AgriGuard] Đã nạp flow tích hợp từ node-red/flows.json vào .runtime/");
 }
 
 if (process.argv.includes("--setup-only")) {
@@ -67,7 +67,15 @@ if (fs.existsSync(envPath)) {
 
 // 4. Khởi chạy Node-RED tách biệt trong .runtime (không đụng bài Lab cũ trong ~/.node-red)
 const cmd = process.platform === "win32" ? "node-red.cmd" : "node-red";
-const child = spawn(cmd, ["--userDir", runtimeDir, "flows.json"], {
+// Mặc định dùng RAM, chỉ lưu nhật ký sự kiện NC4/NC8 xuống đĩa.
+const child = spawn(cmd, [
+  "--userDir", runtimeDir,
+  "-D", "contextStorage.agriguardMemory.module=memory",
+  "-D", "contextStorage.agriguardEvents.module=localfilesystem",
+  "-D", "contextStorage.agriguardEvents.config.base=agriguard-events",
+  "-D", "contextStorage.agriguardEvents.config.flushInterval=5",
+  "flows.json",
+], {
   cwd: runtimeDir,
   env: childEnv,
   stdio: "inherit",
