@@ -2,7 +2,9 @@
 
 Mô hình giám sát môi trường và mái che tự động: **ESP32 (C++ OOP) ↔ MQTT ↔ Node-RED (Xử lý + Dashboard)**. Đồ án nhóm của **Bảo** và **Kiệt**.
 
-> **Hiện trạng:** `firmware/` là khung sườn OOP phân tầng đã biên dịch được nhưng chưa kết nối linh kiện thật; `node-red/flows.json` là bản xuất giao diện khung (wireframe) mẫu, chưa nối luồng MQTT, xác thực hay dịch vụ đám mây thực tế.
+> **Hiện trạng CB1 + NC6 (`feat/bao`):** firmware đã có đọc DHT11, gửi JSON qua Wi-Fi/MQTT TLS và đã build/kiểm thử offline. Tab `[Bảo] AgriGuard` trong `node-red/exports/bao-flows.json` đã có hiển thị, báo quá hạn 10s, cảnh báo ngưỡng/cooldown 10 phút và Pushsafer; gửi thử thực tế đã được xác nhận trên iPhone. Chưa kiểm chứng bằng ESP32/DHT thật; phải điền Wi-Fi trong `firmware/include/Secrets.h` và xác nhận board/dây trước khi nạp. `node-red/flows.json` vẫn là wireframe gốc, không phải bản tích hợp mới. Các chức năng khác chưa được coi là hoàn thành.
+
+> **NC9:** bản export hiện có đăng ký/đăng nhập Firebase REST, hồ sơ Firestore, phiên theo socket, khôi phục phiên trong cùng tab sau F5 và đăng xuất. Đây chưa phải lớp bảo vệ hoàn chỉnh cho dữ liệu Dashboard hay lệnh thiết bị; xem [trạng thái và giới hạn NC9](docs/features/NC9.md). NC5 vẫn chưa triển khai.
 
 ```text
 AgriGuard/
