@@ -13,12 +13,14 @@ void DhtSensor::begin() {
 
 bool DhtSensor::poll(uint32_t now) {
     if (_pin < 0) return false;
+    // Kiểm tra chu kỳ
     if (now - _lastRead < _interval) return false;
 
     _lastRead = now;
     float temp = _dht.readTemperature();
     float hum = _dht.readHumidity();
     _latest.readAt = now;
+   
     if (isnan(temp) || isnan(hum) || hum < 0 || hum > 100) {
         _latest.valid = false;
         return false;

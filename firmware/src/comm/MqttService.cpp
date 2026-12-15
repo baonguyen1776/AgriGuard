@@ -17,37 +17,43 @@
 #endif
 
 namespace {
-std::atomic<bool> clockSynced{false};
+std::atomic<bool> clockSynced{false};  ///< Đã đồng bộ giờ NTP
+
+/// Callback bật cờ khi đồng bộ xong giờ NTP
 void onTimeSync(struct timeval* value) {
-    clockSynced.store(value && static_cast<uint64_t>(value->tv_sec) * 1000 >=
-                                  AppConfig::Mqtt::kEarliestEpochMs);
+    clockSynced.store(
+        value && static_cast<uint64_t>(value->tv_sec) * 1000 >=
+        AppConfig::Mqtt::kEarliestEpochMs
+    );
 }
 
+/// Kiểm tra Secrets.h đã điền giá trị thật chưa
 bool isConfigured(const char* value) {
-    return value && *value && !std::strstr(value, "YOUR_") &&
-           !std::strstr(value, "your-deployment");
+    return value && *value 
+        && !std::strstr(value, "YOUR_") 
+        && !std::strstr(value, "your-deployment");
 }
 }  // namespace
 
 void MqttService::begin(MessageHandler handler, void* context) {
-    if (client_) return;
-    handler_ = handler;
-    context_ = context;
+    if (_client) return;
+    _handler = handler;
+    _context = context;
     if (!isConfigured(Secrets::kWifiSsid) || !isConfigured(Secrets::kMqttHost) ||
         Secrets::kMqttPort != 8883 ||
         std::strstr(Secrets::kWifiPassword, "YOUR_") ||
         !isConfigured(Secrets::kMqttUsername) || !isConfigured(Secrets::kMqttPassword) ||
         !isConfigured(Secrets::kMqttClientId)) {
-        log_.println("[MQTT] Configure firmware/include/Secrets.h before connecting.");
+        _log.println("[MQTT] Configure firmware/include/Secrets.h before connecting.");
         return;
     }
-    incomingQueue_ = xQueueCreate(8, sizeof(Message));
-    outgoingQueue_ = xQueueCreate(8, sizeof(Message));
-    if (!incomingQueue_ || !outgoingQueue_) {
-        if (incomingQueue_) vQueueDelete(incomingQueue_);
-        if (outgoingQueue_) vQueueDelete(outgoingQueue_);
-        incomingQueue_ = outgoingQueue_ = nullptr;
-        log_.println("[MQTT] Queue allocation failed.");
+    _incomingQueue = xQueueCreate(8, sizeof(Message));
+    _outgoingQueue = xQueueCreate(8, sizeof(Message));
+    if (!_incomingQueue || !_outgoingQueue) {
+        if (_incomingQueue) vQueueDelete(_incomingQueue);
+        if (_outgoingQueue) vQueueDelete(_outgoingQueue);
+        _incomingQueue = _outgoingQueue = nullptr;
+        _log.println("[MQTT] Queue allocation failed.");
         return;
     }
 
@@ -66,25 +72,28 @@ void MqttService::begin(MessageHandler handler, void* context) {
     config.network.timeout_ms = 5000;
     config.buffer.size = 1024;
     config.outbox.limit = 2048;
-    client_ = esp_mqtt_client_init(&config);
-    if (!client_ || esp_mqtt_client_register_event(client_, MQTT_EVENT_ANY,
-                                                  &MqttService::onEvent, this) != ESP_OK) {
-        if (client_) esp_mqtt_client_destroy(client_);
-        client_ = nullptr;
-        vQueueDelete(incomingQueue_);
-        vQueueDelete(outgoingQueue_);
-        incomingQueue_ = outgoingQueue_ = nullptr;
-        log_.println("[MQTT] Client initialization failed.");
+    _client = esp_mqtt_client_init(&config);
+    if (!_client || 
+        esp_mqtt_client_register_event(
+            _client, MQTT_EVENT_ANY,
+            &MqttService::onEvent, this
+        ) != ESP_OK) {
+        if (_client) esp_mqtt_client_destroy(_client);
+        _client = nullptr;
+        vQueueDelete(_incomingQueue);
+        vQueueDelete(_outgoingQueue);
+        _incomingQueue = _outgoingQueue = nullptr;
+        _log.println("[MQTT] Client initialization failed.");
         return;
     }
-    // Network writes may block; the dedicated task keeps them off the control loop.
+    // Tách gửi mạng sang task riêng để không làm treo vòng điều khiển chính
     if (xTaskCreate(&MqttService::transmitTask, "mqtt-tx", 4096, this, 1, nullptr) != pdPASS) {
-        esp_mqtt_client_destroy(client_);
-        client_ = nullptr;
-        vQueueDelete(incomingQueue_);
-        vQueueDelete(outgoingQueue_);
-        incomingQueue_ = outgoingQueue_ = nullptr;
-        log_.println("[MQTT] Transmit task creation failed.");
+        esp_mqtt_client_destroy(_client);
+        _client = nullptr;
+        vQueueDelete(_incomingQueue);
+        vQueueDelete(_outgoingQueue);
+        _incomingQueue = _outgoingQueue = nullptr;
+        _log.println("[MQTT] Transmit task creation failed.");
         return;
     }
     WiFi.persistent(false);
@@ -93,28 +102,28 @@ void MqttService::begin(MessageHandler handler, void* context) {
     WiFi.begin(Secrets::kWifiSsid, Secrets::kWifiPassword);
     esp_sntp_set_time_sync_notification_cb(&onTimeSync);
     configTime(0, 0, "pool.ntp.org", "time.google.com", "time.cloudflare.com");
-    if (esp_mqtt_client_start(client_) != ESP_OK) {
-        log_.println("[MQTT] Client start failed; restart device to retry.");
+    if (esp_mqtt_client_start(_client) != ESP_OK) {
+        _log.println("[MQTT] Client start failed; restart device to retry.");
         return;
     }
-    log_.println("[MQTT] Wi-Fi, SNTP and TLS MQTT started asynchronously.");
+    _log.println("[MQTT] Wi-Fi, SNTP and TLS MQTT started asynchronously.");
 }
 
 void MqttService::update(uint32_t nowMs) {
     (void)nowMs;
-    if (!incomingQueue_) return;
+    if (!_incomingQueue) return;
     Message message{};
-    // Bounded work per loop; GPIO and the 3s deadline stay on the Arduino task.
-    for (int i = 0; i < 4 && xQueueReceive(incomingQueue_, &message, 0) == pdTRUE; ++i) {
-        if (handler_ && isConnected() && message.generation == generation_.load()) {
-            handler_(message.topic, message.payload, message.length, context_);
+    // Tối đa 4 gói mỗi lượt để không trễ còi 3s và GPIO trên loop()
+    for (int i = 0; i < 4 && xQueueReceive(_incomingQueue, &message, 0) == pdTRUE; ++i) {
+        if (_handler && isConnected() && message.generation == _generation.load()) {
+            _handler(message.topic, message.payload, message.length, _context);
         }
     }
 }
 
 bool MqttService::publishJson(const char* topic, const char* jsonPayload) {
-    const uint32_t generation = generation_.load();
-    if (!isConnected() || !outgoingQueue_ || !topic || !jsonPayload) return false;
+    const uint32_t generation = _generation.load();
+    if (!isConnected() || !_outgoingQueue || !topic || !jsonPayload) return false;
     const size_t topicLength = std::strlen(topic);
     const size_t length = std::strlen(jsonPayload);
     if (topicLength == 0 || topicLength >= AppConfig::Mqtt::kMaxTopicBytes ||
@@ -125,7 +134,7 @@ bool MqttService::publishJson(const char* topic, const char* jsonPayload) {
     message.length = length;
     message.generation = generation;
     message.queuedAtMs = millis();
-    return xQueueSend(outgoingQueue_, &message, 0) == pdTRUE;
+    return xQueueSend(_outgoingQueue, &message, 0) == pdTRUE;
 }
 
 uint64_t MqttService::unixTimeMs() const {
@@ -139,14 +148,14 @@ void MqttService::transmitTask(void* context) {
     auto& self = *static_cast<MqttService*>(context);
     Message message{};
     for (;;) {
-        if (xQueueReceive(self.outgoingQueue_, &message, portMAX_DELAY) == pdTRUE &&
-            self.isConnected() && message.generation == self.generation_.load() &&
+        if (xQueueReceive(self._outgoingQueue, &message, portMAX_DELAY) == pdTRUE &&
+            self.isConnected() && message.generation == self._generation.load() &&
             static_cast<uint32_t>(millis() - message.queuedAtMs) < 1000) {
-            // QoS 0, no retain/outbox replay after reconnect; STATE_SYNC repairs loss.
-            if (esp_mqtt_client_publish(self.client_, message.topic,
+            // QoS 0, không retain; STATE_SYNC tự đồng bộ lại khi reconnect
+            if (esp_mqtt_client_publish(self._client, message.topic,
                     reinterpret_cast<const char*>(message.payload), message.length,
                     0, 0) < 0) {
-                self.log_.println("[MQTT] Status publish failed; heartbeat will retry state.");
+                self._log.println("[MQTT] Status publish failed; heartbeat will retry state.");
             }
         }
     }
@@ -159,70 +168,70 @@ void MqttService::onEvent(void* context, esp_event_base_t, int32_t, void* data) 
 void MqttService::handleEvent(esp_mqtt_event_handle_t event) {
     switch (event->event_id) {
         case MQTT_EVENT_CONNECTED:
-            connected_.store(false);
-            generation_.fetch_add(1);
-            receiving_ = false;
-            subscriptionId_ = esp_mqtt_client_subscribe(client_, AppConfig::Topics::kCmdBuzzer, 0);
-            log_.println("[MQTT] TLS connected; waiting for buzzer subscription.");
+            _connected.store(false);
+            _generation.fetch_add(1);
+            _receiving = false;
+            _subscriptionId = esp_mqtt_client_subscribe(_client, AppConfig::Topics::kCmdBuzzer, 0);
+            _log.println("[MQTT] TLS connected; waiting for buzzer subscription.");
             break;
         case MQTT_EVENT_SUBSCRIBED:
-            if (subscriptionId_ >= 0 && event->msg_id == subscriptionId_) {
-                connected_.store(true);
-                log_.println("[MQTT] Ready: subscribed agriguard/cmd/buzzer.");
+            if (_subscriptionId >= 0 && event->msg_id == _subscriptionId) {
+                _connected.store(true);
+                _log.println("[MQTT] Ready: subscribed agriguard/cmd/buzzer.");
             }
             break;
         case MQTT_EVENT_DISCONNECTED:
-            connected_.store(false);
-            receiving_ = false;
-            log_.println("[MQTT] Disconnected; local buzzer timer remains active.");
+            _connected.store(false);
+            _receiving = false;
+            _log.println("[MQTT] Disconnected; local buzzer timer remains active.");
             break;
         case MQTT_EVENT_DATA: receiveFragment(event); break;
         case MQTT_EVENT_ERROR:
-            log_.println("[MQTT] Connection error; check Wi-Fi, NTP, host, TLS CA and broker ACL.");
+            _log.println("[MQTT] Connection error; check Wi-Fi, NTP, host, TLS CA and broker ACL.");
             break;
         default: break;
     }
 }
 
 void MqttService::queueIncoming() {
-    if (xQueueSend(incomingQueue_, &incoming_, 0) != pdTRUE) {
-        log_.println("[MQTT] Command queue full; command dropped (no acknowledgement).");
+    if (xQueueSend(_incomingQueue, &_incoming, 0) != pdTRUE) {
+        _log.println("[MQTT] Command queue full; command dropped (no acknowledgement).");
     }
-    receiving_ = false;
+    _receiving = false;
 }
 
 void MqttService::receiveFragment(esp_mqtt_event_handle_t event) {
     if (event->current_data_offset == 0) {
-        receiving_ = false;
+        _receiving = false;
         const size_t topicLength = std::strlen(AppConfig::Topics::kCmdBuzzer);
         if (!event->topic || event->topic_len != static_cast<int>(topicLength) ||
             std::memcmp(event->topic, AppConfig::Topics::kCmdBuzzer, topicLength) != 0) return;
-        incoming_ = Message{};
-        std::memcpy(incoming_.topic, AppConfig::Topics::kCmdBuzzer, topicLength + 1);
-        incoming_.generation = generation_.load();
+        _incoming = Message{};
+        std::memcpy(_incoming.topic, AppConfig::Topics::kCmdBuzzer, topicLength + 1);
+        _incoming.generation = _generation.load();
         if (event->retain || event->total_data_len <= 0 ||
             event->total_data_len > static_cast<int>(AppConfig::Mqtt::kMaxPayloadBytes)) {
-            // length=0 is decoded as CMD_INVALID; a retained ON never reaches GPIO.
+            // Đặt length = 0 để từ chối gói rỗng/lỗi/retained (không kích hoạt còi)
             queueIncoming();
             return;
         }
-        expectedBytes_ = static_cast<size_t>(event->total_data_len);
-        fragmentBytes_ = 0;
-        receiving_ = true;
+        _expectedBytes = static_cast<size_t>(event->total_data_len);
+        _fragmentBytes = 0;
+        _receiving = true;
     }
-    if (!receiving_) return;
-    if (event->data_len < 0 || event->current_data_offset != static_cast<int>(fragmentBytes_) ||
-        event->total_data_len != static_cast<int>(expectedBytes_) ||
-        fragmentBytes_ + event->data_len > expectedBytes_ ||
+    if (!_receiving) return;
+    if (event->data_len < 0 || event->current_data_offset != static_cast<int>(_fragmentBytes) ||
+        event->total_data_len != static_cast<int>(_expectedBytes) ||
+        _fragmentBytes + event->data_len > _expectedBytes ||
         (event->data_len && !event->data)) {
-        incoming_.length = 0;
+        _incoming.length = 0;
         queueIncoming();
         return;
     }
-    if (event->data_len) std::memcpy(incoming_.payload + fragmentBytes_, event->data, event->data_len);
-    fragmentBytes_ += event->data_len;
-    if (fragmentBytes_ == expectedBytes_) {
-        incoming_.length = expectedBytes_;
+    if (event->data_len) std::memcpy(_incoming.payload + _fragmentBytes, event->data, event->data_len);
+    _fragmentBytes += event->data_len;
+    if (_fragmentBytes == _expectedBytes) {
+        _incoming.length = _expectedBytes;
         queueIncoming();
     }
 }
